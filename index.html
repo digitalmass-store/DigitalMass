@@ -7,6 +7,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       font-family: 'Inter', sans-serif;
       background-color: #070b14;
@@ -80,7 +83,10 @@
           <p class="text-[10px] tracking-[0.2em] text-slate-400 uppercase">Suscripciones • IA • Software</p>
         </div>
       </div>
-      <a href="#catalogo" class="hidden sm:inline-block text-sm text-slate-300 hover:text-white transition">Catálogo</a>
+      <nav class="hidden sm:flex items-center gap-6">
+        <a href="#catalogo" class="text-sm text-slate-300 hover:text-white transition">Catálogo</a>
+        <a href="#resenas" class="text-sm text-slate-300 hover:text-white transition">Reseñas</a>
+      </nav>
       <button onclick="openModal('Asesoría General')" class="btn-gradient text-white text-sm font-semibold px-5 py-2.5 rounded-full">
         Pedir ahora
       </button>
@@ -260,6 +266,77 @@
         <p class="text-slate-400 text-sm mt-2">Manejamos mucho más. Escríbenos y te cotizamos tu combo.</p>
         <button onclick="openModal('Otro servicio / Combo')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir catálogo</button>
       </div>
+    </div>
+  </section>
+
+  <!-- Sección de Reseñas / Recomendaciones -->
+  <section id="resenas" class="max-w-6xl mx-auto px-5 py-16">
+    <div class="text-center mb-10">
+      <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide glass text-emerald-300 border border-emerald-400/30 mb-4">
+        ⭐ Clientes Satisfechos
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-bold">Lo que dicen nuestros <span class="text-gradient">clientes</span></h2>
+      <p class="text-slate-400 mt-2">Compras reales, entrega rápida y soporte garantizado</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Reseña 1 -->
+      <div class="glass rounded-2xl p-6 border border-white/10 hover:border-cyan-400/40 transition flex flex-col justify-between">
+        <div>
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            "Excelente servicio, me activaron Google Gemini Plus en menos de 10 minutos y todo funcionando perfecto. Muy recomendados."
+          </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+          <div>
+            <p class="font-semibold text-white text-sm">Carlos M.</p>
+            <p class="text-xs text-slate-400">Google Gemini Plus</p>
+          </div>
+          <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">✓ Verificado</span>
+        </div>
+      </div>
+
+      <!-- Reseña 2 -->
+      <div class="glass rounded-2xl p-6 border border-white/10 hover:border-purple-400/40 transition flex flex-col justify-between">
+        <div>
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            "Buena atención por WhatsApp, me confirmaron disponibilidad de inmediato antes de pagar. 100% confiables."
+          </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+          <div>
+            <p class="font-semibold text-white text-sm">Laura G.</p>
+            <p class="text-xs text-slate-400">Canva Pro (12 Meses)</p>
+          </div>
+          <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">✓ Verificado</span>
+        </div>
+      </div>
+
+      <!-- Reseña 3 -->
+      <div class="glass rounded-2xl p-6 border border-white/10 hover:border-orange-400/40 transition flex flex-col justify-between">
+        <div>
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            "Compré mi licencia de Windows y un combo de streaming. Todo al día y siempre pendientes si uno tiene alguna duda."
+          </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+          <div>
+            <p class="font-semibold text-white text-sm">Andrés R.</p>
+            <p class="text-xs text-slate-400">Licencia Windows & Streaming</p>
+          </div>
+          <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">✓ Verificado</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón para dejar reseña -->
+    <div class="text-center mt-10">
+      <a href="https://wa.me/573128827585?text=Hola%20DIGITALMASS%2C%20quiero%20dejar%20mi%20rese%C3%B1a%20sobre%20mi%20compra%3A%20" target="_blank" class="inline-flex items-center gap-2 glass hover:bg-white/10 border border-white/15 text-slate-200 hover:text-white text-sm font-semibold px-6 py-3 rounded-full transition">
+        💬 ¿Ya compraste con nosotros? Déjanos tu reseña
+      </a>
     </div>
   </section>
 
