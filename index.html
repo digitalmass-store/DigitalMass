@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DIGITALMASS | Suscripciones, IA & Software</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
   <style>
     html {
       scroll-behavior: smooth;
@@ -58,17 +58,19 @@
       transform: translateY(-2px);
       box-shadow: 0 10px 25px -5px rgba(168, 85, 247, 0.5);
     }
-    .logo-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+    .logo-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-family: 'Space Grotesk', sans-serif;
       flex-shrink: 0;
-      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .canva-font {
+      font-family: 'Pacifico', cursive;
     }
   </style>
 </head>
@@ -188,8 +190,17 @@
       <div class="card glass rounded-2xl p-6 hover:border-purple-400/50 transition flex flex-col justify-between" data-category="ia">
         <div>
           <div class="flex items-center justify-between mb-4">
-            <div class="logo-badge bg-gradient-to-br from-blue-500 via-purple-500 to-cyan-400 text-white">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+            <div class="logo-box bg-[#0f172a]">
+              <svg width="36" height="36" viewBox="0 0 28 28" fill="none">
+                <defs>
+                  <linearGradient id="geminiGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#4285F4"/>
+                    <stop offset="50%" stop-color="#9B72CB"/>
+                    <stop offset="100%" stop-color="#D96570"/>
+                  </linearGradient>
+                </defs>
+                <path d="M14 2C14.5 8.5 19.5 13.5 26 14C19.5 14.5 14.5 19.5 14 26C13.5 19.5 8.5 14.5 2 14C8.5 13.5 13.5 8.5 14 2Z" fill="url(#geminiGrad)"/>
+              </svg>
             </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-purple-500/20 text-purple-300">IA • 12 MESES</span>
           </div>
@@ -204,8 +215,10 @@
       <div class="card glass rounded-2xl p-6 hover:border-emerald-400/50 transition flex flex-col justify-between" data-category="ia">
         <div>
           <div class="flex items-center justify-between mb-4">
-            <div class="logo-badge bg-gradient-to-br from-emerald-500 to-teal-700 text-white text-lg">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+            <div class="logo-box bg-[#0d1f1c]">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="#10a37f">
+                <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
+              </svg>
             </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">IA • 3 MESES</span>
           </div>
@@ -220,7 +233,11 @@
       <div class="card glass rounded-2xl p-6 border border-rose-500/30 opacity-80 flex flex-col justify-between" data-category="ia">
         <div>
           <div class="flex items-center justify-between mb-4">
-            <div class="logo-badge bg-slate-800 border border-white/10 text-amber-300/60 text-xl grayscale">AI</div>
+            <div class="logo-box bg-[#1b1918] grayscale">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="#d97757">
+                <path d="M12 2L13.5 9.2L19.8 5.2L15.8 11.5L22 13L15.8 14.5L19.8 20.8L13.5 16.8L12 22L10.5 16.8L4.2 20.8L8.2 14.5L2 13L8.2 11.5L4.2 5.2L10.5 9.2L12 2Z"/>
+              </svg>
+            </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-rose-500/20 text-rose-400 border border-rose-500/40">AGOTADO</span>
           </div>
           <h3 class="text-xl font-bold text-slate-300">Claude</h3>
@@ -235,8 +252,10 @@
       <div class="card glass rounded-2xl p-6 hover:border-green-400/50 transition flex flex-col justify-between" data-category="streaming">
         <div>
           <div class="flex items-center justify-between mb-4">
-            <div class="logo-badge bg-[#1DB954] text-black">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.42c-.18.3-.56.39-.86.21-2.36-1.44-5.33-1.77-8.83-.97-.34.08-.68-.13-.76-.47-.08-.34.13-.68.47-.76 3.83-.87 7.11-.5 9.77 1.13.3.18.39.56.21.86zm1.22-2.72c-.23.37-.71.49-1.08.26-2.7-1.66-6.82-2.14-10.01-1.17-.42.13-.86-.11-.99-.53-.13-.42.11-.86.53-.99 3.64-1.11 8.17-.57 11.29 1.35.37.23.49.71.26 1.08zm.11-2.83C14.68 8.95 9.33 8.77 6.23 9.71c-.5.15-1.02-.13-1.17-.63-.15-.5.13-1.02.63-1.17 3.55-1.08 9.46-.87 13.19 1.34.45.27.59.84.33 1.29-.26.44-.84.59-1.29.33z"/></svg>
+            <div class="logo-box bg-[#121212]">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="#1DB954">
+                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+              </svg>
             </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-green-500/20 text-green-300">MÚSICA • 3 MESES</span>
           </div>
@@ -251,7 +270,14 @@
       <div class="card glass rounded-2xl p-6 hover:border-sky-400/50 transition flex flex-col justify-between" data-category="streaming">
         <div>
           <div class="flex items-center justify-between mb-4">
-            <div class="logo-badge bg-gradient-to-br from-[#00A8E1] to-[#005f87] text-white text-sm tracking-tight">prime</div>
+            <div class="logo-box bg-[#0f171e] flex-col leading-none px-1">
+              <span class="text-[11px] font-bold text-[#00A8E1] tracking-tight">prime</span>
+              <span class="text-[10px] font-semibold text-white tracking-tight -mt-0.5">video</span>
+              <svg width="32" height="8" viewBox="0 0 40 10" fill="none" class="mt-0.5">
+                <path d="M4 2C12 8 24 8 34 2" stroke="#00A8E1" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M31 1.5L35 1.8L33.5 5.5" stroke="#00A8E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-sky-500/20 text-sky-300">STREAMING • 6 MESES</span>
           </div>
           <h3 class="text-xl font-bold text-white">Amazon Prime Video</h3>
@@ -265,7 +291,13 @@
       <div class="card glass rounded-2xl p-6 hover:border-red-500/50 transition flex flex-col justify-between" data-category="streaming">
         <div>
           <div class="flex items-center justify-between mb-4">
-            <div class="logo-badge bg-[#E50914] text-white text-2xl font-black">N</div>
+            <div class="logo-box bg-[#0a0a0a]">
+              <svg width="26" height="36" viewBox="0 0 111 192" fill="none">
+                <path d="M0 0h34.8v192H0V0z" fill="#B1060F"/>
+                <path d="M76.2 0H111v192H76.2V0z" fill="#B1060F"/>
+                <path d="M0 0h34.8l76.2 192H76.2L0 0z" fill="#E50914"/>
+              </svg>
+            </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-500/20 text-red-300">STREAMING • 30 DÍAS</span>
           </div>
           <h3 class="text-xl font-bold text-white">Netflix</h3>
@@ -279,7 +311,13 @@
       <div class="card glass rounded-2xl p-6 hover:border-blue-400/50 transition flex flex-col justify-between" data-category="streaming">
         <div>
           <div class="flex items-center justify-between mb-4">
-            <div class="logo-badge bg-gradient-to-br from-[#0063e5] to-[#040814] border border-blue-400/30 text-white text-lg">D+</div>
+            <div class="logo-box bg-gradient-to-br from-[#021b55] via-[#040d33] to-[#005cb9] relative overflow-hidden">
+              <svg width="46" height="32" viewBox="0 0 60 40" fill="none">
+                <path d="M8 18C18 4 42 4 50 18" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+                <text x="5" y="28" fill="#ffffff" font-size="13" font-weight="700" font-family="Georgia, serif">Disney</text>
+                <text x="45" y="27" fill="#60a5fa" font-size="14" font-weight="800">+</text>
+              </svg>
+            </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-blue-500/20 text-blue-300">STREAMING • 30 DÍAS</span>
           </div>
           <h3 class="text-xl font-bold text-white">Disney+</h3>
@@ -293,7 +331,9 @@
       <div class="card glass rounded-2xl p-6 hover:border-indigo-400/50 transition flex flex-col justify-between" data-category="streaming">
         <div>
           <div class="flex items-center justify-between mb-4">
-            <div class="logo-badge bg-gradient-to-br from-[#5822b4] to-[#002be7] text-white text-sm tracking-wide">MAX</div>
+            <div class="logo-box bg-gradient-to-br from-[#002be7] to-[#2e008b]">
+              <span class="text-white font-black text-lg tracking-tighter">m<span class="relative inline-flex items-center justify-center">a</span>x</span>
+            </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300">STREAMING • 30 DÍAS</span>
           </div>
           <h3 class="text-xl font-bold text-white">HBO Max</h3>
@@ -307,7 +347,11 @@
       <div class="card glass rounded-2xl p-6 hover:border-orange-400/50 transition flex flex-col justify-between" data-category="streaming">
         <div>
           <div class="flex items-center justify-between mb-4">
-            <div class="logo-badge bg-[#F47521] text-white text-xl font-black">CR</div>
+            <div class="logo-box bg-[#F47521]">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="#ffffff">
+                <path d="M2.933 13.467a10.55 10.55 0 1 1 21.067-.8V12c0-6.627-5.373-12-12-12S0 5.373 0 12s5.373 12 12 12h.8a10.617 10.617 0 0 1-9.867-10.533zM19.2 14a3.85 3.85 0 0 1-1.333-7.467A7.89 7.89 0 0 0 14 5.6a8.4 8.4 0 1 0 8.4 8.4 6.492 6.492 0 0 0-.133-1.6A3.415 3.415 0 0 1 19.2 14z"/>
+              </svg>
+            </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-orange-500/20 text-orange-300">ANIME • 30 DÍAS</span>
           </div>
           <h3 class="text-xl font-bold text-white">Crunchyroll</h3>
@@ -321,7 +365,11 @@
       <div class="card glass rounded-2xl p-6 hover:border-rose-400/50 transition flex flex-col justify-between" data-category="software">
         <div>
           <div class="flex items-center justify-between mb-4">
-            <div class="logo-badge bg-gradient-to-br from-[#D83B01] to-[#ff6b35] text-white text-sm">365</div>
+            <div class="logo-box bg-[#1e1210]">
+              <svg width="32" height="36" viewBox="0 0 24 24" fill="none">
+                <path d="M14.5 2L4 5.9V18.1L8 16.7V7.4L14.5 5.4V20L4 18.1L14.5 22L20 20.3V3.7L14.5 2Z" fill="#EA3E23"/>
+              </svg>
+            </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-orange-500/20 text-orange-300">SOFTWARE • 12 MESES</span>
           </div>
           <h3 class="text-xl font-bold text-white">Microsoft Office 365 Plus</h3>
@@ -335,7 +383,9 @@
       <div class="card glass rounded-2xl p-6 hover:border-cyan-400/50 transition flex flex-col justify-between" data-category="software">
         <div>
           <div class="flex items-center justify-between mb-4">
-            <div class="logo-badge bg-gradient-to-br from-[#00C4CC] to-[#7D2AE8] text-white text-sm italic">Canva</div>
+            <div class="logo-box bg-gradient-to-br from-[#00C4CC] via-[#3A7DF0] to-[#7D2AE8] rounded-full">
+              <span class="canva-font text-white text-[13px] tracking-wide">Canva</span>
+            </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300">DISEÑO • 12 MESES</span>
           </div>
           <h3 class="text-xl font-bold text-white">Canva Pro</h3>
@@ -349,7 +399,15 @@
       <div class="card glass rounded-2xl p-6 hover:border-lime-400/50 transition flex flex-col justify-between" data-category="software">
         <div>
           <div class="flex items-center justify-between mb-4">
-            <div class="logo-badge bg-[#58CC02] text-white text-xl font-black">D</div>
+            <div class="logo-box bg-[#58CC02]">
+              <svg width="38" height="32" viewBox="0 0 40 32" fill="none">
+                <ellipse cx="12" cy="14" rx="7" ry="8" fill="white"/>
+                <ellipse cx="28" cy="14" rx="7" ry="8" fill="white"/>
+                <circle cx="13" cy="14" r="3.5" fill="#2b2b2b"/>
+                <circle cx="27" cy="14" r="3.5" fill="#2b2b2b"/>
+                <path d="M16 20C18 18 22 18 24 20L20 25L16 20Z" fill="#FFC800"/>
+              </svg>
+            </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-lime-500/20 text-lime-300">EDUCACIÓN • 12 MESES</span>
           </div>
           <h3 class="text-xl font-bold text-white">Duolingo</h3>
@@ -364,8 +422,10 @@
         <div>
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center -space-x-2">
-              <div class="logo-badge bg-gradient-to-br from-[#0063e5] to-[#040814] border border-white/20 text-white text-sm">D+</div>
-              <div class="logo-badge bg-gradient-to-br from-[#00A8E1] to-[#005f87] border border-white/20 text-white text-[11px]">prime</div>
+              <div class="logo-box bg-gradient-to-br from-[#021b55] to-[#005cb9] text-white text-xs font-bold">Disney+</div>
+              <div class="logo-box bg-[#0f171e] text-[#00A8E1] text-[10px] font-bold flex-col leading-none">
+                <span>prime</span><span class="text-white">video</span>
+              </div>
             </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300">🔥 COMBO • 30 DÍAS</span>
           </div>
@@ -381,8 +441,18 @@
         <div>
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center -space-x-2">
-              <div class="logo-badge bg-[#E50914] border border-white/20 text-white text-xl font-black">N</div>
-              <div class="logo-badge bg-[#F47521] border border-white/20 text-white text-base font-black">CR</div>
+              <div class="logo-box bg-[#0a0a0a]">
+                <svg width="20" height="28" viewBox="0 0 111 192" fill="none">
+                  <path d="M0 0h34.8v192H0V0z" fill="#B1060F"/>
+                  <path d="M76.2 0H111v192H76.2V0z" fill="#B1060F"/>
+                  <path d="M0 0h34.8l76.2 192H76.2L0 0z" fill="#E50914"/>
+                </svg>
+              </div>
+              <div class="logo-box bg-[#F47521]">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff">
+                  <path d="M2.933 13.467a10.55 10.55 0 1 1 21.067-.8V12c0-6.627-5.373-12-12-12S0 5.373 0 12s5.373 12 12 12h.8a10.617 10.617 0 0 1-9.867-10.533zM19.2 14a3.85 3.85 0 0 1-1.333-7.467A7.89 7.89 0 0 0 14 5.6a8.4 8.4 0 1 0 8.4 8.4 6.492 6.492 0 0 0-.133-1.6A3.415 3.415 0 0 1 19.2 14z"/>
+                </svg>
+              </div>
             </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-orange-500/20 text-orange-300">🔥 COMBO • 30 DÍAS</span>
           </div>
@@ -398,8 +468,8 @@
         <div>
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center -space-x-2">
-              <div class="logo-badge bg-gradient-to-br from-orange-500 to-amber-500 border border-white/20 text-white text-xs font-black">WIN+</div>
-              <div class="logo-badge bg-gradient-to-br from-sky-600 to-blue-900 border border-white/20 text-white text-xs font-black">DGO</div>
+              <div class="logo-box bg-gradient-to-br from-[#ea580c] to-[#9a3412] text-white font-black italic text-sm">Win+</div>
+              <div class="logo-box bg-gradient-to-br from-[#0284c7] to-[#0f172a] text-white font-black text-xs tracking-wider">DGO</div>
             </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">⚽ FÚTBOL • 30 DÍAS</span>
           </div>
