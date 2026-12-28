@@ -24,14 +24,14 @@
       font-family: 'Space Grotesk', sans-serif;
     }
     .glass {
-      background: rgba(17, 24, 39, 0.65);
+      background: rgba(17, 24, 39, 0.68);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .neon-border {
       position: relative;
-      background: rgba(17, 24, 39, 0.85);
+      background: rgba(17, 24, 39, 0.88);
       border-radius: 1.25rem;
     }
     .neon-border::before {
@@ -57,6 +57,18 @@
       background-position: right center;
       transform: translateY(-2px);
       box-shadow: 0 10px 25px -5px rgba(168, 85, 247, 0.5);
+    }
+    .logo-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.6);
     }
   </style>
 </head>
@@ -85,6 +97,7 @@
       </div>
       <nav class="hidden sm:flex items-center gap-6">
         <a href="#catalogo" class="text-sm text-slate-300 hover:text-white transition">Catálogo</a>
+        <a href="#combos" class="text-sm text-slate-300 hover:text-white transition">Combos</a>
         <a href="#resenas" class="text-sm text-slate-300 hover:text-white transition">Reseñas</a>
       </nav>
       <button onclick="openModal('Asesoría General')" class="btn-gradient text-white text-sm font-semibold px-5 py-2.5 rounded-full">
@@ -94,7 +107,7 @@
   </header>
 
   <!-- Hero Section -->
-  <section class="max-w-6xl mx-auto px-5 pt-16 pb-12 text-center">
+  <section class="max-w-6xl mx-auto px-5 pt-14 pb-10 text-center">
     <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide glass text-cyan-300 border border-cyan-400/30 mb-6">
       ⚡ Entrega inmediata • Garantía total • Soporte 24/7
     </span>
@@ -102,7 +115,7 @@
       Tus plataformas favoritas en <span class="text-gradient">un solo lugar</span>
     </h1>
     <p class="mt-5 text-slate-300 text-lg max-w-2xl mx-auto">
-      Inteligencia Artificial, streaming, música y licencias originales de software al mejor precio. Más de 50 plataformas disponibles.
+      Inteligencia Artificial, streaming, música, educación y software original al mejor precio. Confirma disponibilidad por WhatsApp y activa en minutos.
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-4">
       <a href="#oferta" class="btn-gradient text-white font-semibold px-8 py-3.5 rounded-full text-base">
@@ -115,7 +128,7 @@
   </section>
 
   <!-- Oferta Estrella: Google Gemini Plus -->
-  <section id="oferta" class="max-w-5xl mx-auto px-5 py-10">
+  <section id="oferta" class="max-w-5xl mx-auto px-5 py-8">
     <div class="neon-border p-8 sm:p-10 shadow-2xl">
       <div class="grid md:grid-cols-2 gap-8 items-center">
         <div>
@@ -139,14 +152,14 @@
           <button onclick="openModal('Google Gemini PLUS - 12 Meses ($28.000)')" class="btn-gradient w-full text-white font-bold py-3.5 rounded-xl text-base">
             ¡Quiero Gemini Plus!
           </button>
-          <p class="text-xs text-slate-400 mt-4">También disponible: Canva, Duolingo y Crunchyroll (12 meses)</p>
+          <p class="text-xs text-slate-400 mt-4">¡Pregunta siempre disponibilidad antes de pagar!</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Aviso importante de disponibilidad -->
-  <section class="max-w-4xl mx-auto px-5 pt-6">
+  <section class="max-w-4xl mx-auto px-5 pt-4 pb-2">
     <div class="glass rounded-2xl p-4 sm:p-5 border border-amber-400/40 bg-amber-500/10 flex items-center gap-4 text-left">
       <span class="text-2xl sm:text-3xl shrink-0">⚠️</span>
       <p class="text-sm sm:text-base text-amber-100 leading-snug">
@@ -159,118 +172,249 @@
   <section id="catalogo" class="max-w-6xl mx-auto px-5 py-12">
     <div class="text-center mb-10">
       <h2 class="text-3xl sm:text-4xl font-bold">Nuestro <span class="text-gradient">Catálogo</span></h2>
-      <p class="text-slate-400 mt-2">Filtra por categoría y confirma disponibilidad antes de pagar</p>
+      <p class="text-slate-400 mt-2">Precios en pesos colombianos (COP). Filtra por categoría y pide por WhatsApp</p>
       <div class="flex flex-wrap justify-center gap-2 mt-6">
         <button onclick="filterCards('all', this)" class="filter-btn active px-5 py-2 rounded-full text-sm font-semibold btn-gradient text-white">Todos</button>
         <button onclick="filterCards('ia', this)" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold glass text-slate-300 hover:text-white">IA</button>
         <button onclick="filterCards('streaming', this)" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold glass text-slate-300 hover:text-white">Streaming & Música</button>
-        <button onclick="filterCards('software', this)" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold glass text-slate-300 hover:text-white">Software & Licencias</button>
+        <button onclick="filterCards('combos', this)" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold glass text-slate-300 hover:text-white">Combos</button>
+        <button onclick="filterCards('software', this)" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold glass text-slate-300 hover:text-white">Software & Educación</button>
       </div>
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="cards-grid">
-      <!-- IA - CLAUDE AGOTADO -->
-      <div class="card glass rounded-2xl p-6 border border-rose-500/30 opacity-80 transition" data-category="ia">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300">IA</span>
+
+      <!-- 1. Google Gemini Plus -->
+      <div class="card glass rounded-2xl p-6 hover:border-purple-400/50 transition flex flex-col justify-between" data-category="ia">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="logo-badge bg-gradient-to-br from-blue-500 via-purple-500 to-cyan-400 text-white">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-purple-500/20 text-purple-300">IA • 12 MESES</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Google Gemini Plus</h3>
+          <p class="text-slate-400 text-sm mt-1">IA avanzada + 400 GB en la nube e integración con Google.</p>
+          <p class="text-3xl font-bold text-white mt-4">$28.000 <span class="text-xs font-normal text-slate-400">COP / 12 meses</span></p>
+        </div>
+        <button onclick="openModal('Google Gemini Plus - 12 Meses ($28.000)')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir por WhatsApp</button>
+      </div>
+
+      <!-- 2. ChatGPT Go -->
+      <div class="card glass rounded-2xl p-6 hover:border-emerald-400/50 transition flex flex-col justify-between" data-category="ia">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="logo-badge bg-gradient-to-br from-emerald-500 to-teal-700 text-white text-lg">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">IA • 3 MESES</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">ChatGPT Go</h3>
+          <p class="text-slate-400 text-sm mt-1">Asistente de IA ideal para redacción, estudio y productividad.</p>
+          <p class="text-3xl font-bold text-white mt-4">$35.000 <span class="text-xs font-normal text-slate-400">COP / 3 meses</span></p>
+        </div>
+        <button onclick="openModal('ChatGPT Go - 3 Meses ($35.000)')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir por WhatsApp</button>
+      </div>
+
+      <!-- 3. Claude (AGOTADO) -->
+      <div class="card glass rounded-2xl p-6 border border-rose-500/30 opacity-80 flex flex-col justify-between" data-category="ia">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="logo-badge bg-slate-800 border border-white/10 text-amber-300/60 text-xl grayscale">AI</div>
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-rose-500/20 text-rose-400 border border-rose-500/40">AGOTADO</span>
           </div>
-          <span class="text-2xl grayscale">🤖</span>
+          <h3 class="text-xl font-bold text-slate-300">Claude</h3>
+          <p class="text-slate-400 text-sm mt-1">Temporalmente agotado. Escríbenos para avisarte cuando haya stock.</p>
         </div>
-        <h3 class="text-xl font-bold text-slate-300">Claude</h3>
-        <p class="text-slate-400 text-sm mt-2">Temporalmente agotado. Escríbenos para avisarte apenas haya stock.</p>
         <button disabled class="mt-5 w-full bg-white/5 border border-white/10 py-2.5 rounded-xl text-sm font-semibold text-rose-300 cursor-not-allowed">
           Agotado por el momento
         </button>
       </div>
 
-      <div class="card glass rounded-2xl p-6 hover:border-purple-400/50 transition" data-category="ia">
-        <div class="flex items-center justify-between mb-4">
-          <span class="text-xs font-bold px-2.5 py-1 rounded bg-purple-500/20 text-purple-300">IA</span>
-          <span class="text-2xl">✨</span>
+      <!-- 4. Spotify Premium -->
+      <div class="card glass rounded-2xl p-6 hover:border-green-400/50 transition flex flex-col justify-between" data-category="streaming">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="logo-badge bg-[#1DB954] text-black">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.42c-.18.3-.56.39-.86.21-2.36-1.44-5.33-1.77-8.83-.97-.34.08-.68-.13-.76-.47-.08-.34.13-.68.47-.76 3.83-.87 7.11-.5 9.77 1.13.3.18.39.56.21.86zm1.22-2.72c-.23.37-.71.49-1.08.26-2.7-1.66-6.82-2.14-10.01-1.17-.42.13-.86-.11-.99-.53-.13-.42.11-.86.53-.99 3.64-1.11 8.17-.57 11.29 1.35.37.23.49.71.26 1.08zm.11-2.83C14.68 8.95 9.33 8.77 6.23 9.71c-.5.15-1.02-.13-1.17-.63-.15-.5.13-1.02.63-1.17 3.55-1.08 9.46-.87 13.19 1.34.45.27.59.84.33 1.29-.26.44-.84.59-1.29.33z"/></svg>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-green-500/20 text-green-300">MÚSICA • 3 MESES</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Spotify Premium</h3>
+          <p class="text-slate-400 text-sm mt-1">Música y podcasts sin anuncios y con descargas offline.</p>
+          <p class="text-3xl font-bold text-white mt-4">$15.000 <span class="text-xs font-normal text-slate-400">COP / 3 meses</span></p>
         </div>
-        <h3 class="text-xl font-bold">Google Gemini Plus</h3>
-        <p class="text-slate-400 text-sm mt-2">12 meses + 400 GB en la nube e integración con Google Workspace.</p>
-        <button onclick="openModal('Google Gemini PLUS ($28.000)')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir por $28.000</button>
+        <button onclick="openModal('Spotify Premium - 3 Meses ($15.000)')" class="mt-5 w-full glass hover:bg-green-500/20 border border-green-400/30 py-2.5 rounded-xl text-sm font-semibold text-green-300 transition">Consultar disponibilidad</button>
       </div>
 
-      <!-- Streaming -->
-      <div class="card glass rounded-2xl p-6 hover:border-rose-400/50 transition" data-category="streaming">
-        <div class="flex items-center justify-between mb-4">
-          <span class="text-xs font-bold px-2.5 py-1 rounded bg-rose-500/20 text-rose-300">STREAMING</span>
-          <span class="text-2xl">🎬</span>
+      <!-- 5. Amazon Prime Video -->
+      <div class="card glass rounded-2xl p-6 hover:border-sky-400/50 transition flex flex-col justify-between" data-category="streaming">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="logo-badge bg-gradient-to-br from-[#00A8E1] to-[#005f87] text-white text-sm tracking-tight">prime</div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-sky-500/20 text-sky-300">STREAMING • 6 MESES</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Amazon Prime Video</h3>
+          <p class="text-slate-400 text-sm mt-1">Series originales, películas y entretenimiento sin límites.</p>
+          <p class="text-3xl font-bold text-white mt-4">$18.000 <span class="text-xs font-normal text-slate-400">COP / 6 meses</span></p>
         </div>
-        <h3 class="text-xl font-bold">Netflix</h3>
-        <p class="text-slate-400 text-sm mt-2">Películas, series y estrenos en alta definición con garantía.</p>
-        <button onclick="openModal('Netflix')" class="mt-5 w-full glass hover:bg-white/10 py-2.5 rounded-xl text-sm font-semibold text-rose-300 transition">Consultar disponibilidad</button>
+        <button onclick="openModal('Amazon Prime Video - 6 Meses ($18.000)')" class="mt-5 w-full glass hover:bg-sky-500/20 border border-sky-400/30 py-2.5 rounded-xl text-sm font-semibold text-sky-300 transition">Consultar disponibilidad</button>
       </div>
 
-      <div class="card glass rounded-2xl p-6 hover:border-sky-400/50 transition" data-category="streaming">
-        <div class="flex items-center justify-between mb-4">
-          <span class="text-xs font-bold px-2.5 py-1 rounded bg-sky-500/20 text-sky-300">STREAMING</span>
-          <span class="text-2xl">📺</span>
+      <!-- 6. Netflix -->
+      <div class="card glass rounded-2xl p-6 hover:border-red-500/50 transition flex flex-col justify-between" data-category="streaming">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="logo-badge bg-[#E50914] text-white text-2xl font-black">N</div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-500/20 text-red-300">STREAMING • 30 DÍAS</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Netflix</h3>
+          <p class="text-slate-400 text-sm mt-1">Películas, series y estrenos en alta definición con garantía.</p>
+          <p class="text-3xl font-bold text-white mt-4">$12.000 <span class="text-xs font-normal text-slate-400">COP / 30 días</span></p>
         </div>
-        <h3 class="text-xl font-bold">Amazon Prime Video</h3>
-        <p class="text-slate-400 text-sm mt-2">Series originales, películas y entretenimiento sin límites.</p>
-        <button onclick="openModal('Amazon Prime Video')" class="mt-5 w-full glass hover:bg-white/10 py-2.5 rounded-xl text-sm font-semibold text-sky-300 transition">Consultar disponibilidad</button>
+        <button onclick="openModal('Netflix - 30 Días ($12.000)')" class="mt-5 w-full glass hover:bg-red-500/20 border border-red-500/30 py-2.5 rounded-xl text-sm font-semibold text-red-300 transition">Consultar disponibilidad</button>
       </div>
 
-      <div class="card glass rounded-2xl p-6 hover:border-emerald-400/50 transition" data-category="streaming">
-        <div class="flex items-center justify-between mb-4">
-          <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">MÚSICA</span>
-          <span class="text-2xl">🎧</span>
+      <!-- 7. Disney+ -->
+      <div class="card glass rounded-2xl p-6 hover:border-blue-400/50 transition flex flex-col justify-between" data-category="streaming">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="logo-badge bg-gradient-to-br from-[#0063e5] to-[#040814] border border-blue-400/30 text-white text-lg">D+</div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-blue-500/20 text-blue-300">STREAMING • 30 DÍAS</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Disney+</h3>
+          <p class="text-slate-400 text-sm mt-1">Disney, Pixar, Marvel, Star Wars, National Geographic y ESPN.</p>
+          <p class="text-3xl font-bold text-white mt-4">$10.000 <span class="text-xs font-normal text-slate-400">COP / 30 días</span></p>
         </div>
-        <h3 class="text-xl font-bold">Spotify</h3>
-        <p class="text-slate-400 text-sm mt-2">Música y podcasts sin anuncios y con descargas offline.</p>
-        <button onclick="openModal('Spotify')" class="mt-5 w-full glass hover:bg-white/10 py-2.5 rounded-xl text-sm font-semibold text-emerald-300 transition">Consultar disponibilidad</button>
+        <button onclick="openModal('Disney+ - 30 Días ($10.000)')" class="mt-5 w-full glass hover:bg-blue-500/20 border border-blue-400/30 py-2.5 rounded-xl text-sm font-semibold text-blue-300 transition">Consultar disponibilidad</button>
       </div>
 
-      <div class="card glass rounded-2xl p-6 hover:border-orange-400/50 transition" data-category="streaming">
-        <div class="flex items-center justify-between mb-4">
-          <span class="text-xs font-bold px-2.5 py-1 rounded bg-orange-500/20 text-orange-300">ANIME</span>
-          <span class="text-2xl">🔥</span>
+      <!-- 8. HBO Max -->
+      <div class="card glass rounded-2xl p-6 hover:border-indigo-400/50 transition flex flex-col justify-between" data-category="streaming">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="logo-badge bg-gradient-to-br from-[#5822b4] to-[#002be7] text-white text-sm tracking-wide">MAX</div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300">STREAMING • 30 DÍAS</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">HBO Max</h3>
+          <p class="text-slate-400 text-sm mt-1">Series icónicas, estrenos de cine, DC y entretenimiento premium.</p>
+          <p class="text-3xl font-bold text-white mt-4">$10.000 <span class="text-xs font-normal text-slate-400">COP / 30 días</span></p>
         </div>
-        <h3 class="text-xl font-bold">Crunchyroll</h3>
-        <p class="text-slate-400 text-sm mt-2">Todo el anime en simulcast y sin publicidad.</p>
-        <button onclick="openModal('Crunchyroll')" class="mt-5 w-full glass hover:bg-white/10 py-2.5 rounded-xl text-sm font-semibold text-orange-300 transition">Consultar disponibilidad</button>
+        <button onclick="openModal('HBO Max - 30 Días ($10.000)')" class="mt-5 w-full glass hover:bg-indigo-500/20 border border-indigo-400/30 py-2.5 rounded-xl text-sm font-semibold text-indigo-300 transition">Consultar disponibilidad</button>
       </div>
 
-      <!-- Software -->
-      <div class="card glass rounded-2xl p-6 hover:border-blue-400/50 transition" data-category="software">
-        <div class="flex items-center justify-between mb-4">
-          <span class="text-xs font-bold px-2.5 py-1 rounded bg-blue-500/20 text-blue-300">SOFTWARE</span>
-          <span class="text-2xl">🔑</span>
+      <!-- 9. Crunchyroll -->
+      <div class="card glass rounded-2xl p-6 hover:border-orange-400/50 transition flex flex-col justify-between" data-category="streaming">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="logo-badge bg-[#F47521] text-white text-xl font-black">CR</div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-orange-500/20 text-orange-300">ANIME • 30 DÍAS</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Crunchyroll</h3>
+          <p class="text-slate-400 text-sm mt-1">Todo el anime en simulcast, HD y sin publicidad.</p>
+          <p class="text-3xl font-bold text-white mt-4">$18.000 <span class="text-xs font-normal text-slate-400">COP / 30 días</span></p>
         </div>
-        <h3 class="text-xl font-bold">Licencias Windows</h3>
-        <p class="text-slate-400 text-sm mt-2">Activación original y segura para tu PC o portátil.</p>
-        <button onclick="openModal('Licencia Windows')" class="mt-5 w-full glass hover:bg-white/10 py-2.5 rounded-xl text-sm font-semibold text-blue-300 transition">Consultar disponibilidad</button>
+        <button onclick="openModal('Crunchyroll - 30 Días ($18.000)')" class="mt-5 w-full glass hover:bg-orange-500/20 border border-orange-400/30 py-2.5 rounded-xl text-sm font-semibold text-orange-300 transition">Consultar disponibilidad</button>
       </div>
 
-      <div class="card glass rounded-2xl p-6 hover:border-fuchsia-400/50 transition" data-category="software">
-        <div class="flex items-center justify-between mb-4">
-          <span class="text-xs font-bold px-2.5 py-1 rounded bg-fuchsia-500/20 text-fuchsia-300">DISEÑO & EDUCACIÓN</span>
-          <span class="text-2xl">🎨</span>
+      <!-- 10. Microsoft Office 365 Plus -->
+      <div class="card glass rounded-2xl p-6 hover:border-rose-400/50 transition flex flex-col justify-between" data-category="software">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="logo-badge bg-gradient-to-br from-[#D83B01] to-[#ff6b35] text-white text-sm">365</div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-orange-500/20 text-orange-300">SOFTWARE • 12 MESES</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Microsoft Office 365 Plus</h3>
+          <p class="text-slate-400 text-sm mt-1">Word, Excel, PowerPoint y más herramientas originales por 1 año.</p>
+          <p class="text-3xl font-bold text-white mt-4">$13.000 <span class="text-xs font-normal text-slate-400">COP / 12 meses</span></p>
         </div>
-        <h3 class="text-xl font-bold">Canva & Duolingo</h3>
-        <p class="text-slate-400 text-sm mt-2">Planes de 12 meses para diseño profesional y aprendizaje de idiomas.</p>
-        <button onclick="openModal('Canva / Duolingo 12 Meses')" class="mt-5 w-full glass hover:bg-white/10 py-2.5 rounded-xl text-sm font-semibold text-fuchsia-300 transition">Consultar disponibilidad</button>
+        <button onclick="openModal('Microsoft Office 365 Plus - 12 Meses ($13.000)')" class="mt-5 w-full glass hover:bg-orange-500/20 border border-orange-400/30 py-2.5 rounded-xl text-sm font-semibold text-orange-300 transition">Consultar disponibilidad</button>
       </div>
 
-      <div class="card glass rounded-2xl p-6 hover:border-white/30 transition" data-category="all">
-        <div class="flex items-center justify-between mb-4">
-          <span class="text-xs font-bold px-2.5 py-1 rounded bg-white/10 text-slate-200">+50 PLATAFORMAS</span>
-          <span class="text-2xl">🚀</span>
+      <!-- 11. Canva Pro -->
+      <div class="card glass rounded-2xl p-6 hover:border-cyan-400/50 transition flex flex-col justify-between" data-category="software">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="logo-badge bg-gradient-to-br from-[#00C4CC] to-[#7D2AE8] text-white text-sm italic">Canva</div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300">DISEÑO • 12 MESES</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Canva Pro</h3>
+          <p class="text-slate-400 text-sm mt-1">Plantillas premium, quitafondos y recursos gráficos sin límites.</p>
+          <p class="text-3xl font-bold text-white mt-4">$20.000 <span class="text-xs font-normal text-slate-400">COP / 12 meses</span></p>
         </div>
-        <h3 class="text-xl font-bold">¿Buscas otra app?</h3>
-        <p class="text-slate-400 text-sm mt-2">Manejamos mucho más. Escríbenos y te cotizamos tu combo.</p>
-        <button onclick="openModal('Otro servicio / Combo')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir catálogo</button>
+        <button onclick="openModal('Canva Pro - 12 Meses ($20.000)')" class="mt-5 w-full glass hover:bg-cyan-500/20 border border-cyan-400/30 py-2.5 rounded-xl text-sm font-semibold text-cyan-300 transition">Consultar disponibilidad</button>
       </div>
+
+      <!-- 12. Duolingo -->
+      <div class="card glass rounded-2xl p-6 hover:border-lime-400/50 transition flex flex-col justify-between" data-category="software">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="logo-badge bg-[#58CC02] text-white text-xl font-black">D</div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-lime-500/20 text-lime-300">EDUCACIÓN • 12 MESES</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Duolingo</h3>
+          <p class="text-slate-400 text-sm mt-1">Aprende idiomas sin anuncios y con vidas ilimitadas por 1 año.</p>
+          <p class="text-3xl font-bold text-white mt-4">$15.000 <span class="text-xs font-normal text-slate-400">COP / 12 meses</span></p>
+        </div>
+        <button onclick="openModal('Duolingo - 12 Meses ($15.000)')" class="mt-5 w-full glass hover:bg-lime-500/20 border border-lime-400/30 py-2.5 rounded-xl text-sm font-semibold text-lime-300 transition">Consultar disponibilidad</button>
+      </div>
+
+      <!-- COMBO 1: Disney+ Premium + Amazon Prime -->
+      <div id="combos" class="card glass rounded-2xl p-6 border border-cyan-400/30 hover:border-cyan-400/60 transition flex flex-col justify-between" data-category="combos">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center -space-x-2">
+              <div class="logo-badge bg-gradient-to-br from-[#0063e5] to-[#040814] border border-white/20 text-white text-sm">D+</div>
+              <div class="logo-badge bg-gradient-to-br from-[#00A8E1] to-[#005f87] border border-white/20 text-white text-[11px]">prime</div>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300">🔥 COMBO • 30 DÍAS</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Disney+ Premium + Amazon Prime</h3>
+          <p class="text-slate-400 text-sm mt-1">Doble entretenimiento con deportes, series y películas en un solo combo.</p>
+          <p class="text-3xl font-bold text-white mt-4">$20.000 <span class="text-xs font-normal text-slate-400">COP / 30 días</span></p>
+        </div>
+        <button onclick="openModal('Combo Disney+ Premium + Amazon Prime - 30 Días ($20.000)')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir Combo</button>
+      </div>
+
+      <!-- COMBO 2: Netflix + Crunchyroll -->
+      <div class="card glass rounded-2xl p-6 border border-orange-400/30 hover:border-orange-400/60 transition flex flex-col justify-between" data-category="combos">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center -space-x-2">
+              <div class="logo-badge bg-[#E50914] border border-white/20 text-white text-xl font-black">N</div>
+              <div class="logo-badge bg-[#F47521] border border-white/20 text-white text-base font-black">CR</div>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-orange-500/20 text-orange-300">🔥 COMBO • 30 DÍAS</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Netflix + Crunchyroll</h3>
+          <p class="text-slate-400 text-sm mt-1">Lo mejor en series, cine y anime en simulcast sin anuncios.</p>
+          <p class="text-3xl font-bold text-white mt-4">$23.000 <span class="text-xs font-normal text-slate-400">COP / 30 días</span></p>
+        </div>
+        <button onclick="openModal('Combo Netflix + Crunchyroll - 30 Días ($23.000)')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir Combo</button>
+      </div>
+
+      <!-- COMBO 3: Win Sports+ + DIRECTV GO -->
+      <div class="card glass rounded-2xl p-6 border border-emerald-400/30 hover:border-emerald-400/60 transition flex flex-col justify-between" data-category="combos">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center -space-x-2">
+              <div class="logo-badge bg-gradient-to-br from-orange-500 to-amber-500 border border-white/20 text-white text-xs font-black">WIN+</div>
+              <div class="logo-badge bg-gradient-to-br from-sky-600 to-blue-900 border border-white/20 text-white text-xs font-black">DGO</div>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">⚽ FÚTBOL • 30 DÍAS</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Win Sports+ + DIRECTV GO</h3>
+          <p class="text-slate-400 text-sm mt-1">Todo el fútbol profesional colombiano, deportes y TV en vivo.</p>
+          <p class="text-3xl font-bold text-white mt-4">$25.000 <span class="text-xs font-normal text-slate-400">COP / 30 días</span></p>
+        </div>
+        <button onclick="openModal('Combo Win Sports+ + DIRECTV GO - 30 Días ($25.000)')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir Combo</button>
+      </div>
+
     </div>
   </section>
 
   <!-- Sección de Reseñas / Recomendaciones -->
-  <section id="resenas" class="max-w-6xl mx-auto px-5 py-16">
+  <section id="resenas" class="max-w-6xl mx-auto px-5 py-14">
     <div class="text-center mb-10">
       <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide glass text-emerald-300 border border-emerald-400/30 mb-4">
         ⭐ Clientes Satisfechos
@@ -280,7 +424,6 @@
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Reseña 1 -->
       <div class="glass rounded-2xl p-6 border border-white/10 hover:border-cyan-400/40 transition flex flex-col justify-between">
         <div>
           <div class="text-amber-400 text-sm mb-3">★★★★★</div>
@@ -297,7 +440,6 @@
         </div>
       </div>
 
-      <!-- Reseña 2 -->
       <div class="glass rounded-2xl p-6 border border-white/10 hover:border-purple-400/40 transition flex flex-col justify-between">
         <div>
           <div class="text-amber-400 text-sm mb-3">★★★★★</div>
@@ -314,25 +456,23 @@
         </div>
       </div>
 
-      <!-- Reseña 3 -->
       <div class="glass rounded-2xl p-6 border border-white/10 hover:border-orange-400/40 transition flex flex-col justify-between">
         <div>
           <div class="text-amber-400 text-sm mb-3">★★★★★</div>
           <p class="text-slate-300 text-sm leading-relaxed">
-            "Compré mi licencia de Windows y un combo de streaming. Todo al día y siempre pendientes si uno tiene alguna duda."
+            "Pedí el combo de Win y DGO para los partidos y todo excelente. Muy rápida la entrega y siempre atentos."
           </p>
         </div>
         <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
           <div>
             <p class="font-semibold text-white text-sm">Andrés R.</p>
-            <p class="text-xs text-slate-400">Licencia Windows & Streaming</p>
+            <p class="text-xs text-slate-400">Combo Win+ & DGO</p>
           </div>
           <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">✓ Verificado</span>
         </div>
       </div>
     </div>
 
-    <!-- Botón para dejar reseña -->
     <div class="text-center mt-10">
       <a href="https://wa.me/573128827585?text=Hola%20DIGITALMASS%2C%20quiero%20dejar%20mi%20rese%C3%B1a%20sobre%20mi%20compra%3A%20" target="_blank" class="inline-flex items-center gap-2 glass hover:bg-white/10 border border-white/15 text-slate-200 hover:text-white text-sm font-semibold px-6 py-3 rounded-full transition">
         💬 ¿Ya compraste con nosotros? Déjanos tu reseña
@@ -399,8 +539,8 @@
     function filterCards(category, clickedButton) {
       const cards = document.querySelectorAll("#cards-grid .card");
       cards.forEach(card => {
-        if (category === "all" || card.dataset.category === category || card.dataset.category === "all") {
-          card.style.display = "block";
+        if (category === "all" || card.dataset.category === category) {
+          card.style.display = "flex";
         } else {
           card.style.display = "none";
         }
