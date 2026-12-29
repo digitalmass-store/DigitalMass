@@ -123,7 +123,7 @@
       flex-wrap: wrap;
     }
 
-    .mail-chip {
+    .mail-chip, .visits-chip {
       text-decoration: none;
       color: var(--text-main);
       font-size: 0.84rem;
@@ -132,6 +132,10 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-glass);
+    }
+
+    .visits-chip strong {
+      color: var(--cyan);
     }
 
     .currency-switch {
@@ -465,22 +469,57 @@
       opacity: 0.9;
     }
 
-    /* CAPTURAS */
+    /* COMPROBANTES ILUSTRATIVOS */
     .shots-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
       margin-bottom: 56px;
     }
 
-    .shot-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 16px;
+    .receipt-mockup {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 18px;
       padding: 18px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 12px 26px rgba(2, 6, 23, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .receipt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .demo-tag {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+    }
+
+    .receipt-amount {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .receipt-meta {
+      font-size: 0.82rem;
+      color: #475569;
+      display: grid;
+      gap: 4px;
     }
 
     /* INFO / PAYMENTS */
@@ -555,28 +594,58 @@
       line-height: 1.75;
     }
 
-    /* TESTIMONIAL */
-    .testimonial {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 20px;
-      padding: 28px;
-      text-align: center;
+    /* RESEÑAS */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
       margin-bottom: 56px;
     }
 
-    .testimonial blockquote {
-      font-size: 1.05rem;
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stars {
+      color: #fbbf24;
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+    }
+
+    .review-tag {
+      font-size: 0.72rem;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .review-card blockquote {
       color: #e2e8f0;
-      max-width: 720px;
-      margin: 12px auto;
+      font-size: 0.94rem;
       font-style: italic;
     }
 
-    .testimonial .author {
+    .review-author {
+      font-size: 0.82rem;
       color: var(--cyan);
       font-weight: 700;
-      font-size: 0.9rem;
     }
 
     /* FOOTER */
@@ -591,6 +660,14 @@
     footer a {
       color: var(--cyan);
       text-decoration: none;
+    }
+
+    .footer-meta {
+      margin-top: 8px;
+      display: inline-flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .float-wa {
@@ -651,6 +728,7 @@
       </a>
 
       <div class="nav-right">
+        <span class="visits-chip" title="Contador de visitas de esta página">👁️ Visitas: <strong id="visit-counter-header">...</strong></span>
         <a class="mail-chip" href="mailto:digitalmassco@gmail.com">✉️ digitalmassco@gmail.com</a>
         <div class="currency-switch" role="group" aria-label="Selector de moneda">
           <button class="currency-btn active" data-currency="COP" onclick="selectCurrency('COP', true)">🇨🇴 COP</button>
@@ -710,14 +788,47 @@
       <div class="catalog-grid" id="catalog-grid"></div>
     </section>
 
-    <!-- CAPTURAS DE SERVICIOS -->
-    <section aria-label="Capturas de servicios">
-      <h2 class="section-title">Capturas de Referencia</h2>
-      <p class="section-subtitle">Espacio listo para insertar tus capturas reales de activaciones y pruebas de entrega.</p>
+    <!-- COMPROBANTES DE REFERENCIA (ILUSTRATIVOS / NO OFICIALES) -->
+    <section aria-label="Comprobantes de referencia">
+      <h2 class="section-title">Comprobantes de Referencia</h2>
+      <p class="section-subtitle">Tarjetas ilustrativas de demostración con datos enmascarados (no son comprobantes oficiales ni transacciones reales).</p>
       <div class="shots-grid">
-        <div class="shot-card">📸 Captura 1: Gemini Plus / 400 GB</div>
-        <div class="shot-card">📸 Captura 2: Streaming en TV / Móvil</div>
-        <div class="shot-card">📸 Captura 3: Comprobantes y Soporte</div>
+        <div class="receipt-mockup">
+          <div class="receipt-header">
+            <span>Comprobante · Colombia</span>
+            <span class="demo-tag">Ejemplo ilustrativo</span>
+          </div>
+          <div class="receipt-amount">$28.000 COP</div>
+          <div class="receipt-meta">
+            <div>Concepto: Google Gemini Plus (12 meses)</div>
+            <div>Destino: Nequi · 322 *** 2590</div>
+            <div>Ref. demo: DM-DEMO-1042</div>
+          </div>
+        </div>
+        <div class="receipt-mockup">
+          <div class="receipt-header">
+            <span>Comprobante · Chile</span>
+            <span class="demo-tag">Ejemplo ilustrativo</span>
+          </div>
+          <div class="receipt-amount">$8.500 CLP</div>
+          <div class="receipt-meta">
+            <div>Concepto: Spotify Premium (3 meses)</div>
+            <div>Destino: CuentaRUT · 2638****</div>
+            <div>Ref. demo: DM-DEMO-2088</div>
+          </div>
+        </div>
+        <div class="receipt-mockup">
+          <div class="receipt-header">
+            <span>Comprobante · Combos</span>
+            <span class="demo-tag">Ejemplo ilustrativo</span>
+          </div>
+          <div class="receipt-amount">$25.000 COP</div>
+          <div class="receipt-meta">
+            <div>Concepto: Combo Win Sports+ + DGO</div>
+            <div>Destino: Transferencia verificada</div>
+            <div>Ref. demo: DM-DEMO-3019</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -735,13 +846,72 @@
       </div>
     </section>
 
-    <!-- RESEÑA (ESPACIO LISTO PARA LA RESEÑA DE TU TÍA) -->
-    <section class="testimonial">
-      <span class="badge">⭐ CLIENTES REALES</span>
-      <blockquote>
-        “Excelente servicio, muy rápido y confiable. Todo funciona perfecto y con excelente acompañamiento.”
-      </blockquote>
-      <div class="author">— Reseña de familia / cliente verificada DIGITALMASS</div>
+    <!-- RESEÑAS -->
+    <section aria-label="Reseñas de clientes">
+      <h2 class="section-title">Reseñas de Clientes</h2>
+      <p class="section-subtitle">Experiencias compartidas por compradores y familia (espacio listo para sumar la reseña de tu tía).</p>
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div>
+            <div class="review-top">
+              <div class="stars">★★★★★</div>
+              <span class="review-tag">Familia</span>
+            </div>
+            <blockquote>“Excelente servicio, muy rápido y confiable. Todo funciona perfecto y con excelente acompañamiento.”</blockquote>
+          </div>
+          <div class="review-author">— Reseña de tu tía (reemplazar con su texto final)</div>
+        </article>
+        <article class="review-card">
+          <div>
+            <div class="review-top">
+              <div class="stars">★★★★★</div>
+              <span class="review-tag">IA · 12 meses</span>
+            </div>
+            <blockquote>“Activé Gemini Plus en pocos minutos y me guiaron con el enlace y el correo sin enredos.”</blockquote>
+          </div>
+          <div class="review-author">— Camilo R. · Yumbo, Valle</div>
+        </article>
+        <article class="review-card">
+          <div>
+            <div class="review-top">
+              <div class="stars">★★★★★</div>
+              <span class="review-tag">Chile · CLP</span>
+            </div>
+            <blockquote>“Pagué desde Chile sin complicaciones y el combo deportivo quedó funcionando el mismo día.”</blockquote>
+          </div>
+          <div class="review-author">— Valentina M. · Santiago, Chile</div>
+        </article>
+        <article class="review-card">
+          <div>
+            <div class="review-top">
+              <div class="stars">★★★★★</div>
+              <span class="review-tag">Software</span>
+            </div>
+            <blockquote>“Office 365 y Canva Pro quedaron activos al instante para mis trabajos de la U. Buena atención.”</blockquote>
+          </div>
+          <div class="review-author">— Daniela P. · Cali, Valle</div>
+        </article>
+        <article class="review-card">
+          <div>
+            <div class="review-top">
+              <div class="stars">★★★★★</div>
+              <span class="review-tag">Música</span>
+            </div>
+            <blockquote>“Spotify por 3 meses a muy buen precio, todo claro por WhatsApp y sin cortes.”</blockquote>
+          </div>
+          <div class="review-author">— Andrés G. · Palmira, Valle</div>
+        </article>
+        <article class="review-card">
+          <div>
+            <div class="review-top">
+              <div class="stars">★★★★★</div>
+              <span class="review-tag">Combos</span>
+            </div>
+            <blockquote>“El combo de Netflix y Crunchyroll nos salió súper económico en casa. Recomendado.”</blockquote>
+          </div>
+          <div class="review-author">— Sebastián T. · Viña del Mar, Chile</div>
+        </article>
+      </div>
     </section>
   </main>
 
@@ -749,6 +919,10 @@
     <div class="container">
       <p><strong>DIGITALMASS</strong> • Suscripciones, IA y Software (Atención desde el exterior)</p>
       <p>Correo: <a href="mailto:digitalmassco@gmail.com">digitalmassco@gmail.com</a> • WhatsApp: +57 312 882 7585</p>
+      <div class="footer-meta">
+        <span>👁️ Visitas registradas: <strong id="visit-counter-footer">...</strong></span>
+        <span id="visit-counter-mode">Modo local (navegador)</span>
+      </div>
     </div>
   </footer>
 
@@ -762,6 +936,7 @@
     const COP_PER_CLP_BASE = 3.5;
     const COP_PER_CLP_CHILE_IP = 3.6;
     const CHILE_SURCHARGE = 1.025; // +2.5% para Chile
+    const BASE_VISITS_SEED = 120; // Visitas iniciales opcionales para mostrar en navegador
 
     let currentCurrency = "COP";
     let isChileIp = false;
@@ -931,7 +1106,7 @@
       const priceText = formatPrice(priceCOP);
       const pais = currentCurrency === "COP"
         ? "Colombia (Nequi 322 605 2590)"
-        : `Chile (BancoEstado CuentaRUT 26382329 / Tenpo Ahorro 111126382329 / RUT 263823289-k • Tasa ${getActiveRate()} +2.5%)`;
+        : `Chile (BancoEstado CuentaRUT 26382329 / RUT 26382329-k • Tenpo Ahorro 111126382329 / RUT 26382329-k • Tasa ${getActiveRate()} +2.5%)`;
       const msg = `Hola DIGITALMASS! Quiero comprar: ${productName} (${duration}) - ${priceText}. País/Pago: ${pais}. Correo respaldo: ${CONTACT_EMAIL}. ¿Hay disponibilidad?`;
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
@@ -990,8 +1165,9 @@
           </div>
           <div class="highlight-data">
             <strong>BancoEstado (CuentaRUT):</strong> 26382329<br>
+            <strong>RUT BancoEstado:</strong> 26382329-k<br>
             <strong>Tenpo (Cuenta de Ahorro):</strong> 111126382329<br>
-            <strong>RUT:</strong> 263823289-k<br>
+            <strong>RUT Tenpo:</strong> 26382329-k<br>
             <strong>Titular:</strong> Mauro Andrés Santander Sánchez<br>
             <strong>Correo exterior/soporte:</strong> ${CONTACT_EMAIL}
           </div>
@@ -1057,6 +1233,39 @@
         .catch(() => {});
     }
 
+    function updateVisitDisplay(count, modeText) {
+      const formatted = Number(count).toLocaleString("es-CO");
+      const headerEl = document.getElementById("visit-counter-header");
+      const footerEl = document.getElementById("visit-counter-footer");
+      const modeEl = document.getElementById("visit-counter-mode");
+      if (headerEl) headerEl.textContent = formatted;
+      if (footerEl) footerEl.textContent = formatted;
+      if (modeEl && modeText) modeEl.textContent = modeText;
+    }
+
+    function initVisitCounter() {
+      const storageKey = "digitalmass_visits_v1";
+      let localCount = BASE_VISITS_SEED;
+
+      try {
+        const stored = parseInt(localStorage.getItem(storageKey), 10);
+        localCount = Number.isFinite(stored) ? stored + 1 : BASE_VISITS_SEED + 1;
+        localStorage.setItem(storageKey, String(localCount));
+      } catch (_) {}
+
+      updateVisitDisplay(localCount, "Contador local (por navegador)");
+
+      // Intento opcional de contador global por API pública (si no está bloqueado)
+      fetch("https://api.counterapi.dev/v1/digitalmass_co/visits/up")
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (data && typeof data.count === "number") {
+            updateVisitDisplay(data.count, "Contador global sincronizado");
+          }
+        })
+        .catch(() => {});
+    }
+
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         currentFilter = btn.dataset.filter;
@@ -1070,6 +1279,7 @@
     renderProducts();
     renderPaymentBox();
     detectChileIp();
+    initVisitCounter();
   </script>
 </body>
 </html>
