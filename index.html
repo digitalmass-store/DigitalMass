@@ -128,7 +128,7 @@
     .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 
     .product-logo-box {
-      width: 148px; height: 52px; border-radius: 12px; overflow: hidden;
+      width: 156px; height: 52px; border-radius: 12px; overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.22); flex-shrink: 0;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
     }
@@ -162,7 +162,6 @@
     .bank-card svg { width: 100%; height: 100%; display: block; }
     .highlight-data { background: rgba(6, 11, 25, 0.75); border: 1px dashed rgba(34, 211, 238, 0.4); border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; line-height: 1.7; }
 
-    /* Ventana / Banner Modal al hacer clic en cada producto */
     .product-modal-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center; padding: 18px; z-index: 300;
@@ -184,17 +183,10 @@
       color: var(--cyan); margin-bottom: 6px;
     }
 
-    /* Galería de imágenes del producto dentro del banner */
-    .modal-gallery {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
-    }
-    .gallery-item {
-      border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #050a18;
-    }
+    .modal-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .gallery-item { border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.16); background: #050a18; }
     .gallery-item svg { width: 100%; height: 130px; display: block; }
 
-    /* Video de YouTube dentro del banner */
     .video-frame-wrap {
       width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.18); background: #020617;
@@ -319,7 +311,6 @@
     </section>
   </main>
 
-  <!-- Ventana / Banner del Producto -->
   <div class="product-modal-backdrop" id="product-modal" onclick="if(event.target.id==='product-modal')closeModal()">
     <div class="product-modal">
       <button type="button" class="modal-close" aria-label="Cerrar" onclick="closeModal()">✕</button>
@@ -380,21 +371,22 @@
     let currency = "COP", filter = "all";
 
     function makeLogoSvg(bg, fg, title, subtitle) {
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 100">
-        <rect width="280" height="100" rx="14" fill="${bg}"/>
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100">
+        <rect width="300" height="100" rx="14" fill="${bg}"/>
         <circle cx="48" cy="50" r="22" fill="${fg}" opacity="0.18"/>
         <circle cx="48" cy="50" r="10" fill="${fg}"/>
-        <text x="84" y="48" fill="${fg}" font-family="Arial,sans-serif" font-size="25" font-weight="900">${title}</text>
-        <text x="84" y="72" fill="${fg}" opacity="0.85" font-family="Arial,sans-serif" font-size="13" font-weight="700">${subtitle}</text>
+        <text x="82" y="48" fill="${fg}" font-family="Arial,sans-serif" font-size="23" font-weight="900">${title}</text>
+        <text x="82" y="72" fill="${fg}" opacity="0.85" font-family="Arial,sans-serif" font-size="13" font-weight="700">${subtitle}</text>
       </svg>`;
     }
 
     function makeGalleryCard(bgA, bgB, title, subtitle) {
+      const gid = "g_" + title.replace(/[^a-zA-Z0-9]/g, "") + Math.floor(Math.random() * 999);
       return `<div class="gallery-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220">
-        <defs><linearGradient id="g_${title.replace(/[^a-zA-Z0-9]/g,'')}" x1="0" y1="0" x2="1" y2="1">
+        <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="${bgA}"/><stop offset="100%" stop-color="${bgB}"/>
         </linearGradient></defs>
-        <rect width="420" height="220" fill="url(#g_${title.replace(/[^a-zA-Z0-9]/g,'')})"/>
+        <rect width="420" height="220" fill="url(#${gid})"/>
         <circle cx="360" cy="40" r="65" fill="#ffffff" opacity="0.1"/>
         <text x="26" y="102" fill="#ffffff" font-family="Arial,sans-serif" font-size="30" font-weight="900">${title}</text>
         <text x="26" y="138" fill="#f8fafc" opacity="0.9" font-family="Arial,sans-serif" font-size="16" font-weight="600">${subtitle}</text>
@@ -403,7 +395,7 @@
 
     const LOGOS = {
       gemini:   makeLogoSvg("#ffffff", "#0f172a", "Gemini+", "Google AI + 400GB"),
-      gpt:      makeLogoSvg("#10a37f", "#ffffff", "ChatGPT", "IA Asistente"),
+      gpt:      makeLogoSvg("#10a37f", "#ffffff", "ChatGPT Plus", "IA Avanzada"),
       office:   makeLogoSvg("#d83b01", "#ffffff", "Office 365", "Word • Excel • PPT"),
       canva:    makeLogoSvg("#7d2ae8", "#ffffff", "Canva Pro", "Diseño & Kits"),
       duolingo: makeLogoSvg("#58cc02", "#ffffff", "Duolingo", "Idiomas Sin Ads"),
@@ -427,53 +419,53 @@
     const products = [
       {
         name: "Google Gemini Plus", category: "ia", logo: "gemini", colors: ["#1d4ed8", "#9333ea"],
-        desc: "IA avanzada de Google + 400 GB en la nube.",
-        longDesc: "Potencia tu estudio, trabajo y proyectos con la IA de Google, 400 GB en la nube e integración con Gmail, Drive y Fotos.",
-        features: ["IA avanzada de Google", "400 GB en la nube", "Gmail, Drive y Fotos", "Soporte directo"],
-        warranty: "Garantía y soporte coordinados al activar.",
+        desc: "IA avanzada de Google con 400 GB en la nube, activación por enlace/correo y soporte continuo para estudio, trabajo y proyectos.",
+        longDesc: "Potencia tu productividad diaria con la inteligencia artificial de Google, 400 GB de almacenamiento en la nube e integración directa con Gmail, Drive y Fotos. Se activa abriendo el enlace enviado por correo, completando los datos requeridos y asociando un medio de pago válido (con verificación de $0 o retención temporal reembolsable según entidad).",
+        features: ["IA avanzada de Google", "400 GB en la nube", "Gmail, Drive y Fotos", "Activación por enlace/correo"],
+        warranty: "Garantía y soporte coordinados al activar; consulta condiciones vigentes del cupo.",
         ytId: "7S9P3m_r1R0", ytQuery: "Google Gemini Advanced AI 1TB review español",
         priceCOP: 28000, duration: "12 meses"
       },
       {
-        name: "ChatGPT Go", category: "ia", logo: "gpt", colors: ["#0f766e", "#10b981"],
-        desc: "Asistente de IA para estudio, trabajo y redacción.",
-        longDesc: "Ideal para redactar, resumir, traducir, analizar documentos y resolver dudas de estudio o programación con entrega rápida.",
-        features: ["Redacción y análisis", "Traducción y estudio", "Apoyo en código", "Entrega rápida"],
-        warranty: "Soporte por WhatsApp y correo durante la vigencia.",
-        ytId: "DqJv5m-Tr6s", ytQuery: "ChatGPT Go plan review español",
+        name: "ChatGPT Plus", category: "ia", logo: "gpt", colors: ["#0f766e", "#10b981"],
+        desc: "Plan Plus de ChatGPT para redacción avanzada, análisis profundo, traducción, estudio y programación con entrega rápida.",
+        longDesc: "Acceso a las capacidades avanzadas de ChatGPT Plus para redactar informes, analizar documentos, traducir textos, estudiar y resolver dudas de programación o datos con mayor fluidez. Incluye acompañamiento de DIGITALMASS por WhatsApp y correo.",
+        features: ["Modelos avanzados", "Redacción y análisis", "Traducción y código", "Soporte incluido"],
+        warranty: "Soporte por WhatsApp y correo durante la vigencia del plan.",
+        ytId: "DqJv5m-Tr6s", ytQuery: "ChatGPT Plus review español funciones",
         priceCOP: 35000, duration: "3 meses"
       },
       {
         name: "Office 365", category: "software", logo: "office", colors: ["#9a3412", "#ea580c"],
-        desc: "Productividad completa para PC, Mac y móvil.",
-        longDesc: "Suite completa con Word, Excel, PowerPoint, Outlook y respaldo en nube para trabajar en oficina o universidad.",
+        desc: "Suite completa para PC, Mac y móvil con Word, Excel, PowerPoint, Outlook y respaldo en la nube.",
+        longDesc: "Trabaja en informes, hojas de cálculo, presentaciones ejecutivas y correo profesional con aplicaciones actualizadas para Windows, macOS y dispositivos móviles. Ideal para oficina, proyectos de ingeniería, SST o vida académica con activación asistida.",
         features: ["Word, Excel y PowerPoint", "Outlook y OneDrive", "PC, Mac y móvil", "Activación asistida"],
-        warranty: "Activación garantizada con acompañamiento.",
+        warranty: "Activación garantizada con acompañamiento paso a paso.",
         ytId: "8p6w5m2R9xA", ytQuery: "Microsoft 365 Word Excel Copilot review",
         priceCOP: 13000, duration: "12 meses"
       },
       {
         name: "Canva Pro", category: "software", logo: "canva", colors: ["#0891b2", "#7e22ce"],
-        desc: "Diseña sin límites con plantillas y kits.",
-        longDesc: "Crea piezas para WhatsApp Business, catálogos, presentaciones y redes sociales con quitafondos y recursos premium.",
+        desc: "Diseño profesional con plantillas premium, quitafondos automático, kits de marca y exportación de alta calidad.",
+        longDesc: "Crea piezas para catálogos de WhatsApp Business, anuncios, flyers, presentaciones y redes sociales en minutos. Aprovecha herramientas de recorte rápido, redimensionamiento y recursos visuales listos para publicar.",
         features: ["Plantillas premium", "Quitafondos automático", "Kit de marca", "Exportación HD"],
-        warranty: "Soporte ante incidencias durante el periodo.",
+        warranty: "Soporte ante incidencias durante el periodo contratado.",
         ytId: "3u7w9q1L5kE", ytQuery: "Canva Pro funciones tutorial español",
         priceCOP: 20000, duration: "12 meses"
       },
       {
         name: "Duolingo", category: "software", logo: "duolingo", colors: ["#15803d", "#65a30d"],
-        desc: "Idiomas sin anuncios y práctica diaria.",
-        longDesc: "Practica inglés y otros idiomas sin interrupciones publicitarias, con repasos continuos desde tu celular o navegador.",
+        desc: "Aprende inglés y otros idiomas sin anuncios, con práctica continua y repasos diarios desde móvil o web.",
+        longDesc: "Avanza en vocabulario, comprensión auditiva y gramática sin cortes publicitarios ni pausas innecesarias. Perfecto para mantener constancia diaria en viajes, entrevistas o metas personales.",
         features: ["Sin publicidad", "Práctica ilimitada", "Múltiples idiomas", "Seguimiento diario"],
-        warranty: "Activación sujeta a disponibilidad del cupo.",
+        warranty: "Activación sujeta a disponibilidad del cupo vigente.",
         ytId: "5v2x8n4M7jQ", ytQuery: "Duolingo Super review",
         priceCOP: 15000, duration: "12 meses"
       },
       {
         name: "Spotify Premium", category: "musica", logo: "spotify", colors: ["#065f46", "#1db954"],
-        desc: "Música sin anuncios y descargas offline.",
-        longDesc: "Escucha tus playlists, álbumes y podcasts sin cortes, con saltos ilimitados y descargas sin conexión.",
+        desc: "Música ilimitada sin anuncios, saltos libres, descargas sin conexión y audio de alta calidad por 3 meses.",
+        longDesc: "Disfruta tus listas, artistas y pódcasts favoritos sin interrupciones comerciales, eligiendo canciones a demanda y descargando álbumes para trayectos en carretera, gimnasio o zonas con poca señal.",
         features: ["Sin anuncios", "Saltos ilimitados", "Descargas offline", "Audio de calidad"],
         warranty: "Soporte incluido durante el plan trimestral.",
         ytId: "aQwE53yMZ88", ytQuery: "Spotify Premium funciones review español",
@@ -481,17 +473,17 @@
       },
       {
         name: "Prime Video", category: "streaming", logo: "prime", colors: ["#0369a1", "#0284c7"],
-        desc: "Series y películas en HD y 4K.",
-        longDesc: "Disfruta series, películas y producciones originales en alta definición con opción de descarga según el plan.",
-        features: ["Estrenos y originales", "Calidad HD y 4K", "Descargas offline", "Garantía 6 meses"],
-        warranty: "Garantía y soporte durante los 6 meses indicados.",
+        desc: "Streaming en HD y 4K hasta en 3 pantallas simultáneas con pago único de 6 meses, entrega rápida y garantía.",
+        longDesc: "Accede a series, películas y producciones originales en alta definición y 4K con opción de descarga offline para ver sin conexión. Plan semestral de pago único con entrega ágil y cobertura de soporte durante todo el periodo.",
+        features: ["Estrenos y originales", "Calidad HD y 4K", "Hasta 3 pantallas", "Garantía 6 meses"],
+        warranty: "Garantía total y soporte durante los 6 meses indicados.",
         ytId: "6r9t4y2W8vP", ytQuery: "Prime Video catalogo series peliculas review",
         priceCOP: 18000, duration: "6 meses"
       },
       {
         name: "Netflix", category: "streaming", logo: "netflix", colors: ["#450a0a", "#e50914"],
-        desc: "Catálogo de series y películas.",
-        longDesc: "Acceso a estrenos, películas y series en televisores, tablets y celulares con soporte rápido de DIGITALMASS.",
+        desc: "Amplio catálogo de series, películas y documentales en HD/4K con estrenos frecuentes y soporte mensual.",
+        longDesc: "Mira producciones internacionales, cine y maratones en Smart TV, celular, tablet o computador con organización por perfiles y atención directa ante cualquier novedad durante los 30 días.",
         features: ["Calidad HD / 4K", "Estrenos semanales", "Perfiles organizados", "Soporte incluido"],
         warranty: "Soporte durante los 30 días de suscripción.",
         ytId: "GV3HUDMQ-F8", ytQuery: "Netflix estrenos series peliculas review",
@@ -499,8 +491,8 @@
       },
       {
         name: "Disney+", category: "streaming", logo: "disney", colors: ["#1e3a8a", "#2563eb"],
-        desc: "Disney, Pixar, Marvel, Star Wars y ESPN.",
-        longDesc: "Cine familiar, sagas de Marvel y Star Wars, documentales de National Geographic y deportes según disponibilidad.",
+        desc: "Películas y series de Disney, Pixar, Marvel, Star Wars, National Geographic y deportes en 4K UHD.",
+        longDesc: "Reúne entretenimiento familiar, sagas de superhéroes, documentales y transmisiones deportivas según disponibilidad regional en una suscripción mensual sencilla de activar.",
         features: ["Disney, Pixar y Marvel", "Star Wars y NatGeo", "Deportes en vivo", "Calidad 4K UHD"],
         warranty: "Soporte durante los 30 días de suscripción.",
         ytId: "P7zW53OuvMg", ytQuery: "Disney Plus planes contenido review",
@@ -508,8 +500,8 @@
       },
       {
         name: "HBO Max", category: "streaming", logo: "max", colors: ["#172554", "#1d4ed8"],
-        desc: "Series icónicas, Warner Bros. y DC.",
-        longDesc: "Producciones originales, estrenos de cine y franquicias de Warner y DC en una suscripción mensual.",
+        desc: "Series emblemáticas, estrenos de cine, Warner Bros. y Universo DC con audio envolvente por 30 días.",
+        longDesc: "Ideal para quienes buscan dramas premiados, franquicias de DC, películas recientes y especiales en una plataforma estable con garantía mensual.",
         features: ["Series originales", "Películas Warner / DC", "Audio envolvente", "Garantía 30 días"],
         warranty: "Garantía durante los 30 días.",
         ytId: "9k3j7h5G2fL", ytQuery: "Max streaming series peliculas review",
@@ -517,8 +509,8 @@
       },
       {
         name: "Crunchyroll", category: "streaming", logo: "crunchy", colors: ["#7c2d12", "#f47521"],
-        desc: "Anime sin anuncios y estrenos.",
-        longDesc: "Mira anime en simulcast sin publicidad, con subtítulos y doblajes seleccionados en calidad HD.",
+        desc: "Catálogo de anime sin anuncios con estrenos simultáneos, subtítulos y doblajes en calidad HD.",
+        longDesc: "Sigue los capítulos de temporada poco después de su emisión original sin cortes publicitarios, con historial sincronizado entre dispositivos.",
         features: ["Sin publicidad", "Estrenos simultáneos", "Subtitulado y doblado", "Calidad HD"],
         warranty: "Soporte durante los 30 días.",
         ytId: "2m6n8b4V9cX", ytQuery: "Crunchyroll anime mega fan review",
@@ -526,8 +518,8 @@
       },
       {
         name: "Combo Disney+ Premium + Prime", category: "combos", logo: "comboDP", colors: ["#1e40af", "#0ea5e9"],
-        desc: "Dos gigantes del streaming en un pago.",
-        longDesc: "Combina el catálogo familiar y deportivo de Disney+ Premium con las series y películas de Prime Video.",
+        desc: "Dos plataformas líderes de streaming en un solo pago mensual para cine familiar, series y deportes.",
+        longDesc: "Optimiza tu presupuesto combinando Disney+ Premium y Prime Video en un mismo pedido, con coordinación conjunta de entrega y soporte.",
         features: ["Disney+ Premium", "Prime Video", "Ahorro en combo", "Entrega coordinada"],
         warranty: "Soporte en ambas plataformas durante el periodo.",
         ytId: "P7zW53OuvMg", ytQuery: "Disney Plus vs Prime Video streaming",
@@ -535,8 +527,8 @@
       },
       {
         name: "Combo Netflix + Crunchyroll", category: "combos", logo: "comboNC", colors: ["#9f1239", "#ea580c"],
-        desc: "Series, películas y anime.",
-        longDesc: "Alterna estrenos de Netflix con el catálogo completo de anime de Crunchyroll sin pagar por separado.",
+        desc: "Paquete mensual que junta series y cine de Netflix con el anime sin anuncios de Crunchyroll.",
+        longDesc: "Pensado para hogares o usuarios que alternan estrenos comerciales con anime de temporada sin contratar dos compras separadas.",
         features: ["Netflix 30 días", "Crunchyroll 30 días", "Entrega rápida", "Soporte incluido"],
         warranty: "Soporte incluido en ambas plataformas.",
         ytId: "GV3HUDMQ-F8", ytQuery: "Netflix anime Crunchyroll recomendados",
@@ -544,8 +536,8 @@
       },
       {
         name: "Combo Win Sports+ + DGO", category: "combos", logo: "comboWD", colors: ["#14532d", "#16a34a"],
-        desc: "Fútbol colombiano y TV en vivo.",
-        longDesc: "Sigue partidos y programación deportiva en vivo con Win Sports+ y DGO (confirma disponibilidad antes de transferir).",
+        desc: "Fútbol colombiano y televisión en vivo en un solo combo mensual (confirma cupo antes de pagar).",
+        longDesc: "Reúne cobertura deportiva y canales en vivo para no perderte partidos ni programación clave. Por su alta rotación, conviene validar disponibilidad por WhatsApp antes de transferir.",
         features: ["Win Sports+", "DGO (Let's Go)", "Deportes en vivo", "Canales de TV"],
         warranty: "Confirmar disponibilidad antes de realizar el pago.",
         ytId: "4h8j2k6L9pZ", ytQuery: "Win Sports Colombia futbol en vivo",
