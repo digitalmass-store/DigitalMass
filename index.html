@@ -422,7 +422,7 @@
         <div>
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center -space-x-2">
-              <div class="logo-box bg-gradient-to-br from-[#021b55] to-[#005cb9] text-white text-xs font-bold">Disney+</div>
+              <div class="logo-box bg-gradient-to-br from-[#071b58] to-[#0874c9] text-white flex-col"><span class="text-[10px] italic font-bold tracking-tight">Disney</span><span class="text-cyan-200 text-lg leading-3">+</span></div>
               <div class="logo-box bg-[#0f171e] text-[#00A8E1] text-[10px] font-bold flex-col leading-none">
                 <span>prime</span><span class="text-white">video</span>
               </div>
@@ -463,15 +463,37 @@
         <button onclick="openModal('Combo Netflix + Crunchyroll - 30 Días ($23.000)')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir Combo</button>
       </div>
 
-      <!-- COMBO 3: Win Sports+ + DIRECTV GO -->
+      <!-- SUPER COMBO: Prime Video + HBO Max + Disney+ -->
+      <div class="card glass rounded-2xl p-6 border border-violet-400/30 hover:border-violet-400/60 transition flex flex-col justify-between" data-category="combos">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center -space-x-2">
+              <div class="logo-box bg-[#0f171e] text-[#00A8E1] text-xs font-bold flex-col leading-none"><span>prime</span><span class="text-white">video</span></div>
+              <div class="logo-box bg-gradient-to-br from-[#002be7] to-[#2e008b] text-white font-black text-base tracking-tight">max</div>
+              <div class="logo-box bg-gradient-to-br from-[#071b58] to-[#0874c9] text-white flex-col"><span class="text-[10px] italic font-bold tracking-tight">Disney</span><span class="text-cyan-200 text-lg leading-3">+</span></div>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-violet-500/20 text-violet-300">✨ SUPER COMBO • 6 MESES</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Prime Video + HBO Max + Disney+</h3>
+          <p class="text-slate-400 text-sm mt-1">Tres plataformas para disfrutar películas, series, deportes y estrenos. Calidad 4K UHD y acceso multidispositivo.</p>
+          <ul class="text-slate-300 text-sm mt-3 space-y-1">
+            <li>✦ 3 plataformas por 6 meses</li>
+            <li>✦ Soporte técnico y entrega inmediata</li>
+          </ul>
+          <p class="text-3xl font-bold text-white mt-4">$55.000 <span class="text-xs font-normal text-slate-400">COP / 6 meses</span></p>
+        </div>
+        <button onclick="openModal('Super Combo Prime Video + HBO Max + Disney+ - 6 Meses ($55.000 COP)')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir Super Combo</button>
+      </div>
+
+      <!-- PACK DEPORTIVO: Win Sports+ + DIRECTV GO -->
       <div class="card glass rounded-2xl p-6 border border-emerald-400/30 hover:border-emerald-400/60 transition flex flex-col justify-between" data-category="combos">
         <div>
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center -space-x-2">
-              <div class="logo-box bg-gradient-to-br from-[#ea580c] to-[#9a3412] text-white font-black italic text-sm">Win+</div>
-              <div class="logo-box bg-gradient-to-br from-[#0284c7] to-[#0f172a] text-white font-black text-xs tracking-wider">DGO</div>
+              <div class="logo-box bg-gradient-to-br from-[#e34c24] to-[#971c29] text-white flex-col leading-none"><span class="font-black italic text-[17px] tracking-tighter">Win<span class="text-amber-300">+</span></span><span class="text-[8px] font-semibold tracking-[0.14em]">SPORTS</span></div>
+              <div class="logo-box bg-gradient-to-br from-[#07377e] to-[#04142d] text-white flex-col"><svg width="30" height="26" viewBox="0 0 36 30" aria-label="DIRECTV GO"><path d="M4 4H18C28 4 33 9 33 15S28 26 18 26H4Z" fill="#00A7E8"/><circle cx="12" cy="15" r="3" fill="#F59E0B"/><path d="M18 9C22 9 25 11 25 15S22 21 18 21" fill="none" stroke="#05234A" stroke-width="3"/></svg><span class="text-[8px] font-black tracking-widest">DGO</span></div>
             </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">⚽ FÚTBOL • 30 DÍAS</span>
+            <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">⚽ PACK DEPORTIVO • 30 DÍAS</span>
           </div>
           <h3 class="text-xl font-bold text-white">Win Sports+ + DIRECTV GO</h3>
           <p class="text-slate-400 text-sm mt-1">Todo el fútbol profesional colombiano, deportes y TV en vivo.</p>
