@@ -516,6 +516,35 @@
       margin-top: 8px;
     }
 
+    .bank-badges {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .bank-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(6, 11, 25, 0.85);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .bank-badge strong {
+      display: block;
+      font-size: 0.86rem;
+      color: #fff;
+    }
+
+    .bank-badge span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
     .highlight-data {
       background: rgba(6, 11, 25, 0.75);
       border: 1px dashed rgba(34, 211, 238, 0.4);
@@ -624,8 +653,8 @@
       <div class="nav-right">
         <a class="mail-chip" href="mailto:digitalmassco@gmail.com">✉️ digitalmassco@gmail.com</a>
         <div class="currency-switch" role="group" aria-label="Selector de moneda">
-          <button class="currency-btn active" data-currency="COP" onclick="setCurrency('COP')">🇨🇴 COP</button>
-          <button class="currency-btn" data-currency="CLP" onclick="setCurrency('CLP')">🇨🇱 CLP</button>
+          <button class="currency-btn active" data-currency="COP" onclick="selectCurrency('COP', true)">🇨🇴 COP</button>
+          <button class="currency-btn" data-currency="CLP" onclick="selectCurrency('CLP', true)">🇨🇱 CLP</button>
         </div>
       </div>
     </div>
@@ -732,9 +761,10 @@
     const CONTACT_EMAIL = "digitalmassco@gmail.com";
     const COP_PER_CLP_BASE = 3.5;
     const COP_PER_CLP_CHILE_IP = 3.6;
-    const USE_CHILE_IP_RATE = false;
+    const CHILE_SURCHARGE = 1.025; // +2.5% para Chile
 
     let currentCurrency = "COP";
+    let isChileIp = false;
     let currentFilter = "all";
 
     const products = [
@@ -881,11 +911,13 @@
     ];
 
     function getActiveRate() {
-      return USE_CHILE_IP_RATE ? COP_PER_CLP_CHILE_IP : COP_PER_CLP_BASE;
+      return isChileIp ? COP_PER_CLP_CHILE_IP : COP_PER_CLP_BASE;
     }
 
     function copToClp(amountCOP) {
-      return Math.ceil((amountCOP / getActiveRate()) / 500) * 500;
+      const baseClp = amountCOP / getActiveRate();
+      const finalClp = baseClp * CHILE_SURCHARGE;
+      return Math.ceil(finalClp / 500) * 500;
     }
 
     function formatPrice(amountCOP) {
@@ -899,10 +931,26 @@
       const priceText = formatPrice(priceCOP);
       const pais = currentCurrency === "COP"
         ? "Colombia (Nequi 322 605 2590)"
-        : "Chile (BancoEstado CuentaRUT 26382329 / Tenpo Ahorro 111126382329 / RUT 263823289-k)";
+        : `Chile (BancoEstado CuentaRUT 26382329 / Tenpo Ahorro 111126382329 / RUT 263823289-k • Tasa ${getActiveRate()} +2.5%)`;
       const msg = `Hola DIGITALMASS! Quiero comprar: ${productName} (${duration}) - ${priceText}. País/Pago: ${pais}. Correo respaldo: ${CONTACT_EMAIL}. ¿Hay disponibilidad?`;
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
+
+    const bancoEstadoLogo = `
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#f97316"/>
+        <path d="M10 14H30V18.5H15.5V21.5H27V25.5H15.5V29H30V33H10V14Z" fill="#fff"/>
+        <circle cx="31" cy="11" r="4" fill="#0f172a"/>
+      </svg>
+    `;
+
+    const tenpoLogo = `
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#10b981"/>
+        <path d="M11 13H29V18H22.6V30H17.4V18H11V13Z" fill="#06281e"/>
+        <circle cx="30" cy="29" r="4.5" fill="#ecfdf5"/>
+      </svg>
+    `;
 
     function renderPaymentBox() {
       const box = document.getElementById("payment-box");
@@ -918,9 +966,28 @@
           <p style="margin-top:10px; font-size:0.84rem; color:#94a3b8;">Confirma disponibilidad antes de transferir.</p>
         `;
       } else {
+        const rateLabel = isChileIp
+          ? "3.6 COP/CLP (IP chilena detectada)"
+          : "3.5 COP/CLP (selección manual Chile)";
         box.innerHTML = `
           <h3>🇨🇱 Pago en Chile</h3>
           <p>Transferencia electrónica directa a tus cuentas en Chile:</p>
+          <div class="bank-badges">
+            <div class="bank-badge">
+              ${bancoEstadoLogo}
+              <div>
+                <strong>BancoEstado</strong>
+                <span>CuentaRUT • 26382329</span>
+              </div>
+            </div>
+            <div class="bank-badge">
+              ${tenpoLogo}
+              <div>
+                <strong>Tenpo</strong>
+                <span>Cuenta de Ahorro • 111126382329</span>
+              </div>
+            </div>
+          </div>
           <div class="highlight-data">
             <strong>BancoEstado (CuentaRUT):</strong> 26382329<br>
             <strong>Tenpo (Cuenta de Ahorro):</strong> 111126382329<br>
@@ -928,7 +995,7 @@
             <strong>Titular:</strong> Mauro Andrés Santander Sánchez<br>
             <strong>Correo exterior/soporte:</strong> ${CONTACT_EMAIL}
           </div>
-          <p style="margin-top:10px; font-size:0.84rem; color:#94a3b8;">Tasa activa: ${getActiveRate()} COP/CLP (redondeo a $500 CLP).</p>
+          <p style="margin-top:10px; font-size:0.84rem; color:#94a3b8;">Insignias SVG alternativas (sin marcas registradas). Tasa activa: ${rateLabel} + 2.5% recargo (redondeo a $500 CLP).</p>
         `;
       }
     }
@@ -968,7 +1035,7 @@
       `).join("");
     }
 
-    function setCurrency(currency) {
+    function selectCurrency(currency, manual = false) {
       currentCurrency = currency;
       document.querySelectorAll(".currency-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.currency === currency);
@@ -976,6 +1043,18 @@
       renderSpotlight();
       renderProducts();
       renderPaymentBox();
+    }
+
+    function detectChileIp() {
+      fetch("https://ipapi.co/country/")
+        .then(r => r.text())
+        .then(code => {
+          if (code.trim() === "CL") {
+            isChileIp = true;
+            selectCurrency("CLP", false);
+          }
+        })
+        .catch(() => {});
     }
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
@@ -990,6 +1069,7 @@
     renderSpotlight();
     renderProducts();
     renderPaymentBox();
+    detectChileIp();
   </script>
 </body>
 </html>
