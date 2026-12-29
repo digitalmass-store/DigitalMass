@@ -3,649 +3,935 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DIGITALMASS | Suscripciones, IA & Software</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <title>DIGITALMASS | Suscripciones, IA, Streaming y Software</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-dark: #060b19;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --border-glass: rgba(148, 163, 184, 0.16);
+      --cyan: #22d3ee;
+      --purple: #a855f7;
+      --coral: #fb7185;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --grad: linear-gradient(135deg, #22d3ee 0%, #a855f7 55%, #fb7185 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html {
       scroll-behavior: smooth;
     }
+
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #070b14;
-      color: #f8fafc;
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14), transparent 35%),
-        radial-gradient(circle at 50% 85%, rgba(251, 146, 60, 0.1), transparent 40%);
-      background-attachment: fixed;
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(251, 113, 133, 0.08), transparent 40%);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
     }
-    h1, h2, h3, .brand-font {
-      font-family: 'Space Grotesk', sans-serif;
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
-    .glass {
-      background: rgba(17, 24, 39, 0.68);
+
+    /* HEADER / NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(6, 11, 25, 0.78);
+      border-bottom: 1px solid var(--border-glass);
     }
-    .neon-border {
-      position: relative;
-      background: rgba(17, 24, 39, 0.88);
-      border-radius: 1.25rem;
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
     }
-    .neon-border::before {
-      content: "";
-      position: absolute;
-      inset: -1.5px;
-      border-radius: 1.35rem;
-      background: linear-gradient(135deg, #00f2fe, #a855f7, #fb923c);
-      z-index: -1;
-      opacity: 0.85;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
     }
-    .text-gradient {
-      background: linear-gradient(90deg, #00f2fe, #a855f7, #fb923c);
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .brand-text span {
+      font-size: 0.68rem;
+      color: var(--cyan);
+      letter-spacing: 0.14em;
+      font-weight: 600;
+    }
+
+    .currency-switch {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-glass);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .currency-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .currency-btn.active {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35);
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 58px 0 38px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 .gradient-text {
+      background: var(--grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .btn-gradient {
-      background: linear-gradient(90deg, #06b6d4, #9333ea, #f97316);
-      background-size: 200% auto;
-      transition: 0.3s ease;
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-size: 1.05rem;
     }
-    .btn-gradient:hover {
-      background-position: right center;
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(168, 85, 247, 0.32);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--border-glass);
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(168, 85, 247, 0.5);
     }
-    .logo-box {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+
+    /* SPOTLIGHT GEMINI */
+    .spotlight {
+      margin: 12px auto 44px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(168, 85, 247, 0.14), rgba(251, 113, 133, 0.1));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 22px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .spotlight-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #fff;
+      background: var(--grad);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .spotlight h3 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .spotlight p {
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .spotlight ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+    }
+
+    .spotlight-price-box {
+      background: rgba(6, 11, 25, 0.65);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .spotlight-price-box .label {
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .spotlight-price-box .price {
+      font-size: 2.35rem;
+      font-weight: 800;
+      margin: 6px 0;
+    }
+
+    .spotlight-price-box .duration {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    /* FILTERS */
+    .section-title {
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border-glass);
+      color: var(--text-muted);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--grad);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* GRID */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+      margin-bottom: 56px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(10px);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.45);
+    }
+
+    .card-top {
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      justify-content: space-between;
+      margin-bottom: 14px;
     }
-    .canva-font {
-      font-family: 'Pacifico', cursive;
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #fff;
+      background: var(--icon-bg, var(--grad));
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .cat-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--cyan);
+      border: 1px solid var(--border-glass);
+    }
+
+    .card h4 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .card-features {
+      list-style: none;
+      margin-bottom: 18px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      display: grid;
+      gap: 5px;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border-glass);
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-price strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .card-price span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .buy-btn {
+      background: var(--grad);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+
+    .buy-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* INFO / PAYMENTS */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-bottom: 56px;
+    }
+
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .info-box h3 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: var(--cyan);
+    }
+
+    .info-box p, .info-box li {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .info-box ol, .info-box ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .highlight-data {
+      background: rgba(6, 11, 25, 0.75);
+      border: 1px dashed rgba(34, 211, 238, 0.4);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    /* CAPTURAS */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+
+    .shot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* TESTIMONIAL */
+    .testimonial {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .testimonial blockquote {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      max-width: 720px;
+      margin: 12px auto;
+      font-style: italic;
+    }
+
+    .testimonial .author {
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border-glass);
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .float-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #25d366;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 99;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .spotlight {
+        grid-template-columns: 1fr;
+      }
+      .nav-bar {
+        justify-content: center;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen antialiased">
+<body>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 glass border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <!-- Logo SVG DIGITALMASS -->
-        <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="dmGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#00f2fe"/>
-              <stop offset="50%" stop-color="#a855f7"/>
-              <stop offset="100%" stop-color="#fb923c"/>
-            </linearGradient>
-          </defs>
-          <path d="M50 8L55 24L71 29L55 34L50 50L45 34L29 29L45 24L50 8Z" fill="url(#dmGrad)"/>
-          <path d="M18 82V38L50 62L82 38V82H68V59L50 73L32 59V82H18Z" fill="url(#dmGrad)"/>
-        </svg>
-        <div>
-          <span class="brand-font font-bold text-xl tracking-wider text-white">DIGITAL<span class="text-gradient">MASS</span></span>
-          <p class="text-[10px] tracking-[0.2em] text-slate-400 uppercase">Suscripciones • IA • Software</p>
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="dmGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22d3ee"/>
+                <stop offset="55%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#fb7185"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 6L35.5 14.5L44 18L35.5 21.5L32 30L28.5 21.5L20 18L28.5 14.5L32 6Z" fill="url(#dmGrad)"/>
+            <path d="M12 52V24L32 40L52 24V52H44V39L32 49L20 39V52H12Z" fill="url(#dmGrad)"/>
+          </svg>
         </div>
+        <div class="brand-text">
+          <h1>DIGITALMASS</h1>
+          <span>SUSCRIPCIONES • IA • SOFTWARE</span>
+        </div>
+      </a>
+
+      <div class="currency-switch" role="group" aria-label="Selector de moneda">
+        <button class="currency-btn active" data-currency="COP" onclick="setCurrency('COP')">🇨🇴 COP</button>
+        <button class="currency-btn" data-currency="CLP" onclick="setCurrency('CLP')">🇨🇱 CLP</button>
       </div>
-      <nav class="hidden sm:flex items-center gap-6">
-        <a href="#catalogo" class="text-sm text-slate-300 hover:text-white transition">Catálogo</a>
-        <a href="#combos" class="text-sm text-slate-300 hover:text-white transition">Combos</a>
-        <a href="#resenas" class="text-sm text-slate-300 hover:text-white transition">Reseñas</a>
-      </nav>
-      <button onclick="openModal('Asesoría General')" class="btn-gradient text-white text-sm font-semibold px-5 py-2.5 rounded-full">
-        Pedir ahora
-      </button>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="max-w-6xl mx-auto px-5 pt-14 pb-10 text-center">
-    <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide glass text-cyan-300 border border-cyan-400/30 mb-6">
-      ⚡ Entrega inmediata • Garantía total • Soporte 24/7
-    </span>
-    <h1 class="text-4xl sm:text-6xl font-bold leading-tight max-w-4xl mx-auto">
-      Tus plataformas favoritas en <span class="text-gradient">un solo lugar</span>
-    </h1>
-    <p class="mt-5 text-slate-300 text-lg max-w-2xl mx-auto">
-      Inteligencia Artificial, streaming, música, educación y software original al mejor precio. Confirma disponibilidad por WhatsApp y activa en minutos.
-    </p>
-    <div class="mt-8 flex flex-wrap justify-center gap-4">
-      <a href="#oferta" class="btn-gradient text-white font-semibold px-8 py-3.5 rounded-full text-base">
-        Ver Oferta Estrella
-      </a>
-      <a href="#catalogo" class="glass hover:bg-white/10 text-white font-semibold px-8 py-3.5 rounded-full text-base transition">
-        Explorar Catálogo
-      </a>
+  <main class="container">
+    <section class="hero">
+      <span class="badge">PRODUCTOS DIGITALES • ENTREGA RÁPIDA • GARANTÍA</span>
+      <h2>Todo tu mundo digital en <span class="gradient-text">un solo lugar</span></h2>
+      <p>Inteligencia Artificial, Streaming, Música, Diseño y Software al mejor precio. Elige tu país arriba para ver los precios en pesos colombianos o chilenos.</p>
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
+        <a href="https://wa.me/573128827585?text=Hola%20DIGITALMASS%2C%20quiero%20consultar%20disponibilidad" target="_blank" rel="noopener" class="btn-secondary">Escribir por WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- DESTACADO: GEMINI PLUS -->
+    <section class="spotlight" aria-label="Producto destacado">
+      <div>
+        <span class="spotlight-tag">⭐ MÁS VENDIDO</span>
+        <h3>Google Gemini Plus (12 Meses)</h3>
+        <p>Potencia tu estudio, trabajo y proyectos con la IA avanzada de Google y almacenamiento en la nube.</p>
+        <ul>
+          <li>✅ IA avanzada de Google</li>
+          <li>✅ 400 GB en la nube</li>
+          <li>✅ Integración Gmail, Drive y Fotos</li>
+          <li>✅ Soporte y entrega inmediata</li>
+        </ul>
+      </div>
+      <div class="spotlight-price-box">
+        <div class="label">PRECIO ESPECIAL</div>
+        <div class="price" id="spotlight-price">$28.000 COP</div>
+        <div class="duration">Pago único • 12 meses de acceso</div>
+        <a id="spotlight-buy" href="#" target="_blank" rel="noopener" class="btn-primary" style="width:100%; justify-content:center;">Pedir por WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- CATALOGO -->
+    <section id="catalogo">
+      <h2 class="section-title">Nuestro Catálogo</h2>
+      <p class="section-subtitle">⚠️ Pregunta siempre disponibilidad por WhatsApp antes de realizar cualquier pago.</p>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="ia">IA</button>
+        <button class="filter-btn" data-filter="streaming">Streaming</button>
+        <button class="filter-btn" data-filter="software">Software y Educación</button>
+        <button class="filter-btn" data-filter="musica">Música</button>
+        <button class="filter-btn" data-filter="combos">Combos</button>
+      </div>
+
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </section>
+
+    <!-- CAPTURAS DE SERVICIOS -->
+    <section aria-label="Capturas de servicios">
+      <h2 class="section-title">Capturas de Referencia</h2>
+      <p class="section-subtitle">Agrega aquí tus imágenes reales de activaciones o interfaces para reforzar confianza.</p>
+      <div class="shots-grid">
+        <div class="shot-card">📸 Captura 1: Gemini Plus / 400 GB</div>
+        <div class="shot-card">📸 Captura 2: Streaming en TV / Móvil</div>
+        <div class="shot-card">📸 Captura 3: Comprobantes y Soporte</div>
+      </div>
+    </section>
+
+    <!-- METODOS DE PAGO -->
+    <section class="info-grid">
+      <div class="info-box" id="payment-box"></div>
+      <div class="info-box">
+        <h3>📩 ¿Cómo activar tu pedido?</h3>
+        <ol>
+          <li>Elige tu producto o combo y escríbenos por WhatsApp para confirmar disponibilidad.</li>
+          <li>Realiza el pago según tu país (Colombia o Chile).</li>
+          <li>Envíanos el <strong>comprobante de pago</strong>, tu <strong>nombre completo</strong> y tu <strong>correo electrónico</strong>.</li>
+          <li>Recibe tus accesos y garantía en minutos.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- RESEÑA (ESPACIO LISTO PARA LA RESEÑA DE TU TÍA) -->
+    <section class="testimonial">
+      <span class="badge">⭐ CLIENTES REALES</span>
+      <blockquote>
+        “Excelente servicio, muy rápido y confiable. Todo funciona perfecto y con excelente acompañamiento.”
+      </blockquote>
+      <div class="author">— Reseña de familia / cliente verificada DIGITALMASS</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>DIGITALMASS</strong> • Suscripciones, IA y Software</p>
+      <p>WhatsApp: +57 312 882 7585</p>
     </div>
-  </section>
-
-  <!-- Oferta Estrella: Google Gemini Plus -->
-  <section id="oferta" class="max-w-5xl mx-auto px-5 py-8">
-    <div class="neon-border p-8 sm:p-10 shadow-2xl">
-      <div class="grid md:grid-cols-2 gap-8 items-center">
-        <div>
-          <span class="inline-block bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-purple-400/40 text-purple-200 text-xs font-bold px-3 py-1 rounded-full mb-4">
-            🔥 OFERTA DESTACADA • 12 MESES
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white">Google Gemini <span class="text-gradient">PLUS</span></h2>
-          <p class="text-slate-300 mt-3">Potencia tu trabajo y creatividad con IA avanzada y almacenamiento en la nube durante todo un año.</p>
-          <ul class="mt-6 space-y-3 text-sm text-slate-200">
-            <li class="flex items-center gap-3"><span class="text-cyan-400">✦</span> Acceso a Inteligencia Artificial avanzada</li>
-            <li class="flex items-center gap-3"><span class="text-purple-400">✦</span> +400 GB de almacenamiento en la nube</li>
-            <li class="flex items-center gap-3"><span class="text-orange-400">✦</span> Integración con Gmail, Drive y Fotos</li>
-            <li class="flex items-center gap-3"><span class="text-cyan-400">✦</span> Herramientas creativas (Flow, Veo3, NanoBanana)</li>
-            <li class="flex items-center gap-3"><span class="text-emerald-400">✦</span> Entrega inmediata y soporte garantizado</li>
-          </ul>
-        </div>
-        <div class="glass rounded-2xl p-8 text-center border border-white/10">
-          <p class="text-sm uppercase tracking-widest text-amber-300 font-semibold">1 solo pago</p>
-          <p class="text-5xl sm:text-6xl font-bold text-white my-3">$28.000</p>
-          <p class="text-slate-400 text-sm mb-6">COP por 12 meses</p>
-          <button onclick="openModal('Google Gemini PLUS - 12 Meses ($28.000)')" class="btn-gradient w-full text-white font-bold py-3.5 rounded-xl text-base">
-            ¡Quiero Gemini Plus!
-          </button>
-          <p class="text-xs text-slate-400 mt-4">¡Pregunta siempre disponibilidad antes de pagar!</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Aviso importante de disponibilidad -->
-  <section class="max-w-4xl mx-auto px-5 pt-4 pb-2">
-    <div class="glass rounded-2xl p-4 sm:p-5 border border-amber-400/40 bg-amber-500/10 flex items-center gap-4 text-left">
-      <span class="text-2xl sm:text-3xl shrink-0">⚠️</span>
-      <p class="text-sm sm:text-base text-amber-100 leading-snug">
-        <strong class="text-amber-300">Importante:</strong> Por favor, <strong class="text-white">pregunta siempre la disponibilidad</strong> de cualquier producto por WhatsApp <strong class="text-white">antes de realizar cualquier pago</strong>.
-      </p>
-    </div>
-  </section>
-
-  <!-- Catálogo con Filtros -->
-  <section id="catalogo" class="max-w-6xl mx-auto px-5 py-12">
-    <div class="text-center mb-10">
-      <h2 class="text-3xl sm:text-4xl font-bold">Nuestro <span class="text-gradient">Catálogo</span></h2>
-      <p class="text-slate-400 mt-2">Precios en pesos colombianos (COP). Filtra por categoría y pide por WhatsApp</p>
-      <div class="flex flex-wrap justify-center gap-2 mt-6">
-        <button onclick="filterCards('all', this)" class="filter-btn active px-5 py-2 rounded-full text-sm font-semibold btn-gradient text-white">Todos</button>
-        <button onclick="filterCards('ia', this)" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold glass text-slate-300 hover:text-white">IA</button>
-        <button onclick="filterCards('streaming', this)" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold glass text-slate-300 hover:text-white">Streaming & Música</button>
-        <button onclick="filterCards('combos', this)" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold glass text-slate-300 hover:text-white">Combos</button>
-        <button onclick="filterCards('software', this)" class="filter-btn px-5 py-2 rounded-full text-sm font-semibold glass text-slate-300 hover:text-white">Software & Educación</button>
-      </div>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="cards-grid">
-
-      <!-- 1. Google Gemini Plus -->
-      <div class="card glass rounded-2xl p-6 hover:border-purple-400/50 transition flex flex-col justify-between" data-category="ia">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="logo-box bg-[#0f172a]">
-              <svg width="36" height="36" viewBox="0 0 28 28" fill="none">
-                <defs>
-                  <linearGradient id="geminiGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#4285F4"/>
-                    <stop offset="50%" stop-color="#9B72CB"/>
-                    <stop offset="100%" stop-color="#D96570"/>
-                  </linearGradient>
-                </defs>
-                <path d="M14 2C14.5 8.5 19.5 13.5 26 14C19.5 14.5 14.5 19.5 14 26C13.5 19.5 8.5 14.5 2 14C8.5 13.5 13.5 8.5 14 2Z" fill="url(#geminiGrad)"/>
-              </svg>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-purple-500/20 text-purple-300">IA • 12 MESES</span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Google Gemini Plus</h3>
-          <p class="text-slate-400 text-sm mt-1">IA avanzada + 400 GB en la nube e integración con Google.</p>
-          <p class="text-3xl font-bold text-white mt-4">$28.000 <span class="text-xs font-normal text-slate-400">COP / 12 meses</span></p>
-        </div>
-        <button onclick="openModal('Google Gemini Plus - 12 Meses ($28.000)')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir por WhatsApp</button>
-      </div>
-
-      <!-- 2. ChatGPT Go -->
-      <div class="card glass rounded-2xl p-6 hover:border-emerald-400/50 transition flex flex-col justify-between" data-category="ia">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="logo-box bg-[#0d1f1c]">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="#10a37f">
-                <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
-              </svg>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">IA • 3 MESES</span>
-          </div>
-          <h3 class="text-xl font-bold text-white">ChatGPT Go</h3>
-          <p class="text-slate-400 text-sm mt-1">Asistente de IA ideal para redacción, estudio y productividad.</p>
-          <p class="text-3xl font-bold text-white mt-4">$35.000 <span class="text-xs font-normal text-slate-400">COP / 3 meses</span></p>
-        </div>
-        <button onclick="openModal('ChatGPT Go - 3 Meses ($35.000)')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir por WhatsApp</button>
-      </div>
-
-      <!-- 3. Claude (AGOTADO) -->
-      <div class="card glass rounded-2xl p-6 border border-rose-500/30 opacity-80 flex flex-col justify-between" data-category="ia">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="logo-box bg-[#1b1918] grayscale">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="#d97757">
-                <path d="M12 2L13.5 9.2L19.8 5.2L15.8 11.5L22 13L15.8 14.5L19.8 20.8L13.5 16.8L12 22L10.5 16.8L4.2 20.8L8.2 14.5L2 13L8.2 11.5L4.2 5.2L10.5 9.2L12 2Z"/>
-              </svg>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-rose-500/20 text-rose-400 border border-rose-500/40">AGOTADO</span>
-          </div>
-          <h3 class="text-xl font-bold text-slate-300">Claude</h3>
-          <p class="text-slate-400 text-sm mt-1">Temporalmente agotado. Escríbenos para avisarte cuando haya stock.</p>
-        </div>
-        <button disabled class="mt-5 w-full bg-white/5 border border-white/10 py-2.5 rounded-xl text-sm font-semibold text-rose-300 cursor-not-allowed">
-          Agotado por el momento
-        </button>
-      </div>
-
-      <!-- 4. Spotify Premium -->
-      <div class="card glass rounded-2xl p-6 hover:border-green-400/50 transition flex flex-col justify-between" data-category="streaming">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="logo-box bg-[#121212]">
-              <svg width="38" height="38" viewBox="0 0 24 24" fill="#1DB954">
-                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
-              </svg>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-green-500/20 text-green-300">MÚSICA • 3 MESES</span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Spotify Premium</h3>
-          <p class="text-slate-400 text-sm mt-1">Música y podcasts sin anuncios y con descargas offline.</p>
-          <p class="text-3xl font-bold text-white mt-4">$15.000 <span class="text-xs font-normal text-slate-400">COP / 3 meses</span></p>
-        </div>
-        <button onclick="openModal('Spotify Premium - 3 Meses ($15.000)')" class="mt-5 w-full glass hover:bg-green-500/20 border border-green-400/30 py-2.5 rounded-xl text-sm font-semibold text-green-300 transition">Consultar disponibilidad</button>
-      </div>
-
-      <!-- 5. Amazon Prime Video -->
-      <div class="card glass rounded-2xl p-6 hover:border-sky-400/50 transition flex flex-col justify-between" data-category="streaming">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="logo-box bg-[#0f171e] flex-col leading-none px-1">
-              <span class="text-[11px] font-bold text-[#00A8E1] tracking-tight">prime</span>
-              <span class="text-[10px] font-semibold text-white tracking-tight -mt-0.5">video</span>
-              <svg width="32" height="8" viewBox="0 0 40 10" fill="none" class="mt-0.5">
-                <path d="M4 2C12 8 24 8 34 2" stroke="#00A8E1" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M31 1.5L35 1.8L33.5 5.5" stroke="#00A8E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-sky-500/20 text-sky-300">STREAMING • 6 MESES</span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Amazon Prime Video</h3>
-          <p class="text-slate-400 text-sm mt-1">Series originales, películas y entretenimiento sin límites.</p>
-          <p class="text-3xl font-bold text-white mt-4">$18.000 <span class="text-xs font-normal text-slate-400">COP / 6 meses</span></p>
-        </div>
-        <button onclick="openModal('Amazon Prime Video - 6 Meses ($18.000)')" class="mt-5 w-full glass hover:bg-sky-500/20 border border-sky-400/30 py-2.5 rounded-xl text-sm font-semibold text-sky-300 transition">Consultar disponibilidad</button>
-      </div>
-
-      <!-- 6. Netflix -->
-      <div class="card glass rounded-2xl p-6 hover:border-red-500/50 transition flex flex-col justify-between" data-category="streaming">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="logo-box bg-[#0a0a0a]">
-              <svg width="26" height="36" viewBox="0 0 111 192" fill="none">
-                <path d="M0 0h34.8v192H0V0z" fill="#B1060F"/>
-                <path d="M76.2 0H111v192H76.2V0z" fill="#B1060F"/>
-                <path d="M0 0h34.8l76.2 192H76.2L0 0z" fill="#E50914"/>
-              </svg>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-red-500/20 text-red-300">STREAMING • 30 DÍAS</span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Netflix</h3>
-          <p class="text-slate-400 text-sm mt-1">Películas, series y estrenos en alta definición con garantía.</p>
-          <p class="text-3xl font-bold text-white mt-4">$12.000 <span class="text-xs font-normal text-slate-400">COP / 30 días</span></p>
-        </div>
-        <button onclick="openModal('Netflix - 30 Días ($12.000)')" class="mt-5 w-full glass hover:bg-red-500/20 border border-red-500/30 py-2.5 rounded-xl text-sm font-semibold text-red-300 transition">Consultar disponibilidad</button>
-      </div>
-
-      <!-- 7. Disney+ -->
-      <div class="card glass rounded-2xl p-6 hover:border-blue-400/50 transition flex flex-col justify-between" data-category="streaming">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="logo-box bg-gradient-to-br from-[#021b55] via-[#040d33] to-[#005cb9] relative overflow-hidden">
-              <svg width="46" height="32" viewBox="0 0 60 40" fill="none">
-                <path d="M8 18C18 4 42 4 50 18" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
-                <text x="5" y="28" fill="#ffffff" font-size="13" font-weight="700" font-family="Georgia, serif">Disney</text>
-                <text x="45" y="27" fill="#60a5fa" font-size="14" font-weight="800">+</text>
-              </svg>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-blue-500/20 text-blue-300">STREAMING • 30 DÍAS</span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Disney+</h3>
-          <p class="text-slate-400 text-sm mt-1">Disney, Pixar, Marvel, Star Wars, National Geographic y ESPN.</p>
-          <p class="text-3xl font-bold text-white mt-4">$10.000 <span class="text-xs font-normal text-slate-400">COP / 30 días</span></p>
-        </div>
-        <button onclick="openModal('Disney+ - 30 Días ($10.000)')" class="mt-5 w-full glass hover:bg-blue-500/20 border border-blue-400/30 py-2.5 rounded-xl text-sm font-semibold text-blue-300 transition">Consultar disponibilidad</button>
-      </div>
-
-      <!-- 8. HBO Max -->
-      <div class="card glass rounded-2xl p-6 hover:border-indigo-400/50 transition flex flex-col justify-between" data-category="streaming">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="logo-box bg-gradient-to-br from-[#002be7] to-[#2e008b]">
-              <span class="text-white font-black text-lg tracking-tighter">m<span class="relative inline-flex items-center justify-center">a</span>x</span>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300">STREAMING • 30 DÍAS</span>
-          </div>
-          <h3 class="text-xl font-bold text-white">HBO Max</h3>
-          <p class="text-slate-400 text-sm mt-1">Series icónicas, estrenos de cine, DC y entretenimiento premium.</p>
-          <p class="text-3xl font-bold text-white mt-4">$10.000 <span class="text-xs font-normal text-slate-400">COP / 30 días</span></p>
-        </div>
-        <button onclick="openModal('HBO Max - 30 Días ($10.000)')" class="mt-5 w-full glass hover:bg-indigo-500/20 border border-indigo-400/30 py-2.5 rounded-xl text-sm font-semibold text-indigo-300 transition">Consultar disponibilidad</button>
-      </div>
-
-      <!-- 9. Crunchyroll -->
-      <div class="card glass rounded-2xl p-6 hover:border-orange-400/50 transition flex flex-col justify-between" data-category="streaming">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="logo-box bg-[#F47521]">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="#ffffff">
-                <path d="M2.933 13.467a10.55 10.55 0 1 1 21.067-.8V12c0-6.627-5.373-12-12-12S0 5.373 0 12s5.373 12 12 12h.8a10.617 10.617 0 0 1-9.867-10.533zM19.2 14a3.85 3.85 0 0 1-1.333-7.467A7.89 7.89 0 0 0 14 5.6a8.4 8.4 0 1 0 8.4 8.4 6.492 6.492 0 0 0-.133-1.6A3.415 3.415 0 0 1 19.2 14z"/>
-              </svg>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-orange-500/20 text-orange-300">ANIME • 30 DÍAS</span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Crunchyroll</h3>
-          <p class="text-slate-400 text-sm mt-1">Todo el anime en simulcast, HD y sin publicidad.</p>
-          <p class="text-3xl font-bold text-white mt-4">$18.000 <span class="text-xs font-normal text-slate-400">COP / 30 días</span></p>
-        </div>
-        <button onclick="openModal('Crunchyroll - 30 Días ($18.000)')" class="mt-5 w-full glass hover:bg-orange-500/20 border border-orange-400/30 py-2.5 rounded-xl text-sm font-semibold text-orange-300 transition">Consultar disponibilidad</button>
-      </div>
-
-      <!-- 10. Microsoft Office 365 Plus -->
-      <div class="card glass rounded-2xl p-6 hover:border-rose-400/50 transition flex flex-col justify-between" data-category="software">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="logo-box bg-[#1e1210]">
-              <svg width="32" height="36" viewBox="0 0 24 24" fill="none">
-                <path d="M14.5 2L4 5.9V18.1L8 16.7V7.4L14.5 5.4V20L4 18.1L14.5 22L20 20.3V3.7L14.5 2Z" fill="#EA3E23"/>
-              </svg>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-orange-500/20 text-orange-300">SOFTWARE • 12 MESES</span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Microsoft Office 365 Plus</h3>
-          <p class="text-slate-400 text-sm mt-1">Word, Excel, PowerPoint y más herramientas originales por 1 año.</p>
-          <p class="text-3xl font-bold text-white mt-4">$13.000 <span class="text-xs font-normal text-slate-400">COP / 12 meses</span></p>
-        </div>
-        <button onclick="openModal('Microsoft Office 365 Plus - 12 Meses ($13.000)')" class="mt-5 w-full glass hover:bg-orange-500/20 border border-orange-400/30 py-2.5 rounded-xl text-sm font-semibold text-orange-300 transition">Consultar disponibilidad</button>
-      </div>
-
-      <!-- 11. Canva Pro -->
-      <div class="card glass rounded-2xl p-6 hover:border-cyan-400/50 transition flex flex-col justify-between" data-category="software">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="logo-box bg-gradient-to-br from-[#00C4CC] via-[#3A7DF0] to-[#7D2AE8] rounded-full">
-              <span class="canva-font text-white text-[13px] tracking-wide">Canva</span>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300">DISEÑO • 12 MESES</span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Canva Pro</h3>
-          <p class="text-slate-400 text-sm mt-1">Plantillas premium, quitafondos y recursos gráficos sin límites.</p>
-          <p class="text-3xl font-bold text-white mt-4">$20.000 <span class="text-xs font-normal text-slate-400">COP / 12 meses</span></p>
-        </div>
-        <button onclick="openModal('Canva Pro - 12 Meses ($20.000)')" class="mt-5 w-full glass hover:bg-cyan-500/20 border border-cyan-400/30 py-2.5 rounded-xl text-sm font-semibold text-cyan-300 transition">Consultar disponibilidad</button>
-      </div>
-
-      <!-- 12. Duolingo -->
-      <div class="card glass rounded-2xl p-6 hover:border-lime-400/50 transition flex flex-col justify-between" data-category="software">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="logo-box bg-[#58CC02]">
-              <svg width="38" height="32" viewBox="0 0 40 32" fill="none">
-                <ellipse cx="12" cy="14" rx="7" ry="8" fill="white"/>
-                <ellipse cx="28" cy="14" rx="7" ry="8" fill="white"/>
-                <circle cx="13" cy="14" r="3.5" fill="#2b2b2b"/>
-                <circle cx="27" cy="14" r="3.5" fill="#2b2b2b"/>
-                <path d="M16 20C18 18 22 18 24 20L20 25L16 20Z" fill="#FFC800"/>
-              </svg>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-lime-500/20 text-lime-300">EDUCACIÓN • 12 MESES</span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Duolingo</h3>
-          <p class="text-slate-400 text-sm mt-1">Aprende idiomas sin anuncios y con vidas ilimitadas por 1 año.</p>
-          <p class="text-3xl font-bold text-white mt-4">$15.000 <span class="text-xs font-normal text-slate-400">COP / 12 meses</span></p>
-        </div>
-        <button onclick="openModal('Duolingo - 12 Meses ($15.000)')" class="mt-5 w-full glass hover:bg-lime-500/20 border border-lime-400/30 py-2.5 rounded-xl text-sm font-semibold text-lime-300 transition">Consultar disponibilidad</button>
-      </div>
-
-      <!-- COMBO 1: Disney+ Premium + Amazon Prime -->
-      <div id="combos" class="card glass rounded-2xl p-6 border border-cyan-400/30 hover:border-cyan-400/60 transition flex flex-col justify-between" data-category="combos">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center -space-x-2">
-              <div class="logo-box bg-gradient-to-br from-[#071b58] to-[#0874c9] text-white flex-col"><span class="text-[10px] italic font-bold tracking-tight">Disney</span><span class="text-cyan-200 text-lg leading-3">+</span></div>
-              <div class="logo-box bg-[#0f171e] text-[#00A8E1] text-[10px] font-bold flex-col leading-none">
-                <span>prime</span><span class="text-white">video</span>
-              </div>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300">🔥 COMBO • 30 DÍAS</span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Disney+ Premium + Amazon Prime</h3>
-          <p class="text-slate-400 text-sm mt-1">Doble entretenimiento con deportes, series y películas en un solo combo.</p>
-          <p class="text-3xl font-bold text-white mt-4">$20.000 <span class="text-xs font-normal text-slate-400">COP / 30 días</span></p>
-        </div>
-        <button onclick="openModal('Combo Disney+ Premium + Amazon Prime - 30 Días ($20.000)')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir Combo</button>
-      </div>
-
-      <!-- COMBO 2: Netflix + Crunchyroll -->
-      <div class="card glass rounded-2xl p-6 border border-orange-400/30 hover:border-orange-400/60 transition flex flex-col justify-between" data-category="combos">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center -space-x-2">
-              <div class="logo-box bg-[#0a0a0a]">
-                <svg width="20" height="28" viewBox="0 0 111 192" fill="none">
-                  <path d="M0 0h34.8v192H0V0z" fill="#B1060F"/>
-                  <path d="M76.2 0H111v192H76.2V0z" fill="#B1060F"/>
-                  <path d="M0 0h34.8l76.2 192H76.2L0 0z" fill="#E50914"/>
-                </svg>
-              </div>
-              <div class="logo-box bg-[#F47521]">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff">
-                  <path d="M2.933 13.467a10.55 10.55 0 1 1 21.067-.8V12c0-6.627-5.373-12-12-12S0 5.373 0 12s5.373 12 12 12h.8a10.617 10.617 0 0 1-9.867-10.533zM19.2 14a3.85 3.85 0 0 1-1.333-7.467A7.89 7.89 0 0 0 14 5.6a8.4 8.4 0 1 0 8.4 8.4 6.492 6.492 0 0 0-.133-1.6A3.415 3.415 0 0 1 19.2 14z"/>
-                </svg>
-              </div>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-orange-500/20 text-orange-300">🔥 COMBO • 30 DÍAS</span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Netflix + Crunchyroll</h3>
-          <p class="text-slate-400 text-sm mt-1">Lo mejor en series, cine y anime en simulcast sin anuncios.</p>
-          <p class="text-3xl font-bold text-white mt-4">$23.000 <span class="text-xs font-normal text-slate-400">COP / 30 días</span></p>
-        </div>
-        <button onclick="openModal('Combo Netflix + Crunchyroll - 30 Días ($23.000)')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir Combo</button>
-      </div>
-
-      <!-- SUPER COMBO: Prime Video + HBO Max + Disney+ -->
-      <div class="card glass rounded-2xl p-6 border border-violet-400/30 hover:border-violet-400/60 transition flex flex-col justify-between" data-category="combos">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center -space-x-2">
-              <div class="logo-box bg-[#0f171e] text-[#00A8E1] text-xs font-bold flex-col leading-none"><span>prime</span><span class="text-white">video</span></div>
-              <div class="logo-box bg-gradient-to-br from-[#002be7] to-[#2e008b] text-white font-black text-base tracking-tight">max</div>
-              <div class="logo-box bg-gradient-to-br from-[#071b58] to-[#0874c9] text-white flex-col"><span class="text-[10px] italic font-bold tracking-tight">Disney</span><span class="text-cyan-200 text-lg leading-3">+</span></div>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-violet-500/20 text-violet-300">✨ SUPER COMBO • 6 MESES</span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Prime Video + HBO Max + Disney+</h3>
-          <p class="text-slate-400 text-sm mt-1">Tres plataformas para disfrutar películas, series, deportes y estrenos. Calidad 4K UHD y acceso multidispositivo.</p>
-          <ul class="text-slate-300 text-sm mt-3 space-y-1">
-            <li>✦ 3 plataformas por 6 meses</li>
-            <li>✦ Soporte técnico y entrega inmediata</li>
-          </ul>
-          <p class="text-3xl font-bold text-white mt-4">$55.000 <span class="text-xs font-normal text-slate-400">COP / 6 meses</span></p>
-        </div>
-        <button onclick="openModal('Super Combo Prime Video + HBO Max + Disney+ - 6 Meses ($55.000 COP)')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir Super Combo</button>
-      </div>
-
-      <!-- PACK DEPORTIVO: Win Sports+ + DIRECTV GO -->
-      <div class="card glass rounded-2xl p-6 border border-emerald-400/30 hover:border-emerald-400/60 transition flex flex-col justify-between" data-category="combos">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center -space-x-2">
-              <div class="logo-box bg-gradient-to-br from-[#e34c24] to-[#971c29] text-white flex-col leading-none"><span class="font-black italic text-[17px] tracking-tighter">Win<span class="text-amber-300">+</span></span><span class="text-[8px] font-semibold tracking-[0.14em]">SPORTS</span></div>
-              <div class="logo-box bg-gradient-to-br from-[#07377e] to-[#04142d] text-white flex-col"><svg width="30" height="26" viewBox="0 0 36 30" aria-label="DIRECTV GO"><path d="M4 4H18C28 4 33 9 33 15S28 26 18 26H4Z" fill="#00A7E8"/><circle cx="12" cy="15" r="3" fill="#F59E0B"/><path d="M18 9C22 9 25 11 25 15S22 21 18 21" fill="none" stroke="#05234A" stroke-width="3"/></svg><span class="text-[8px] font-black tracking-widest">DGO</span></div>
-            </div>
-            <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300">⚽ PACK DEPORTIVO • 30 DÍAS</span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Win Sports+ + DIRECTV GO</h3>
-          <p class="text-slate-400 text-sm mt-1">Todo el fútbol profesional colombiano, deportes y TV en vivo.</p>
-          <p class="text-3xl font-bold text-white mt-4">$25.000 <span class="text-xs font-normal text-slate-400">COP / 30 días</span></p>
-        </div>
-        <button onclick="openModal('Combo Win Sports+ + DIRECTV GO - 30 Días ($25.000)')" class="mt-5 w-full btn-gradient py-2.5 rounded-xl text-sm font-semibold text-white">Pedir Combo</button>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Sección de Reseñas / Recomendaciones -->
-  <section id="resenas" class="max-w-6xl mx-auto px-5 py-14">
-    <div class="text-center mb-10">
-      <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide glass text-emerald-300 border border-emerald-400/30 mb-4">
-        ⭐ Clientes Satisfechos
-      </span>
-      <h2 class="text-3xl sm:text-4xl font-bold">Lo que dicen nuestros <span class="text-gradient">clientes</span></h2>
-      <p class="text-slate-400 mt-2">Compras reales, entrega rápida y soporte garantizado</p>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="glass rounded-2xl p-6 border border-white/10 hover:border-cyan-400/40 transition flex flex-col justify-between">
-        <div>
-          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
-          <p class="text-slate-300 text-sm leading-relaxed">
-            "Excelente servicio, me activaron Google Gemini Plus en menos de 10 minutos y todo funcionando perfecto. Muy recomendados."
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-          <div>
-            <p class="font-semibold text-white text-sm">Carlos M.</p>
-            <p class="text-xs text-slate-400">Google Gemini Plus</p>
-          </div>
-          <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">✓ Verificado</span>
-        </div>
-      </div>
-
-      <div class="glass rounded-2xl p-6 border border-white/10 hover:border-purple-400/40 transition flex flex-col justify-between">
-        <div>
-          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
-          <p class="text-slate-300 text-sm leading-relaxed">
-            "Buena atención por WhatsApp, me confirmaron disponibilidad de inmediato antes de pagar. 100% confiables."
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-          <div>
-            <p class="font-semibold text-white text-sm">Laura G.</p>
-            <p class="text-xs text-slate-400">Canva Pro (12 Meses)</p>
-          </div>
-          <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">✓ Verificado</span>
-        </div>
-      </div>
-
-      <div class="glass rounded-2xl p-6 border border-white/10 hover:border-orange-400/40 transition flex flex-col justify-between">
-        <div>
-          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
-          <p class="text-slate-300 text-sm leading-relaxed">
-            "Pedí el combo de Win y DGO para los partidos y todo excelente. Muy rápida la entrega y siempre atentos."
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-          <div>
-            <p class="font-semibold text-white text-sm">Andrés R.</p>
-            <p class="text-xs text-slate-400">Combo Win+ & DGO</p>
-          </div>
-          <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">✓ Verificado</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="text-center mt-10">
-      <a href="https://wa.me/573128827585?text=Hola%20DIGITALMASS%2C%20quiero%20dejar%20mi%20rese%C3%B1a%20sobre%20mi%20compra%3A%20" target="_blank" class="inline-flex items-center gap-2 glass hover:bg-white/10 border border-white/15 text-slate-200 hover:text-white text-sm font-semibold px-6 py-3 rounded-full transition">
-        💬 ¿Ya compraste con nosotros? Déjanos tu reseña
-      </a>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="border-t border-white/10 py-8 text-center text-slate-400 text-sm">
-    <p class="brand-font font-bold text-white tracking-wider">DIGITAL<span class="text-gradient">MASS</span></p>
-    <p class="mt-1">Suscripciones • Inteligencia Artificial • Software Original</p>
-    <p class="mt-2">
-      <a href="https://wa.me/573128827585?text=Hola%20DIGITALMASS%2C%20quisiera%20consultar%20disponibilidad." target="_blank" class="text-cyan-400 hover:text-cyan-300 transition font-medium">
-        WhatsApp: +57 312 882 7585
-      </a>
-    </p>
-    <p class="mt-3 text-xs text-slate-500">© 2026 DIGITALMASS. Todos los derechos reservados.</p>
   </footer>
 
-  <!-- Modal de Pedido -->
-  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="glass max-w-md w-full rounded-2xl p-6 border border-white/15 relative">
-      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">&times;</button>
-      <h3 class="text-2xl font-bold text-white">Consultar Disponibilidad</h3>
-      <p class="text-slate-300 text-sm mt-1">Estás interesado en:</p>
-      <div id="selectedProduct" class="mt-3 p-3 rounded-xl bg-white/5 border border-cyan-400/30 text-cyan-300 font-semibold text-sm"></div>
-      <div class="mt-4 p-3 rounded-xl bg-amber-500/10 border border-amber-400/40 text-amber-200 text-xs leading-relaxed">
-        ⚠️ <strong>Importante:</strong> Pregunta siempre la disponibilidad del producto antes de realizar cualquier pago.
-      </div>
-      <div class="mt-5 flex gap-3">
-        <button onclick="sendWhatsApp()" class="btn-gradient flex-1 text-white font-bold py-3 rounded-xl text-sm">
-          Preguntar por WhatsApp
-        </button>
-        <button onclick="closeModal()" class="glass px-5 py-3 rounded-xl text-sm text-slate-300 hover:text-white">
-          Cerrar
-        </button>
-      </div>
-    </div>
-  </div>
+  <a class="float-wa" href="https://wa.me/573128827585?text=Hola%20DIGITALMASS%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20productos" target="_blank" rel="noopener">
+    WhatsApp
+  </a>
 
   <script>
     const WHATSAPP_NUMBER = "573128827585";
-    let currentProduct = "";
+    const COP_PER_CLP = 4.3;
 
-    function openModal(product) {
-      currentProduct = product;
-      document.getElementById("selectedProduct").textContent = product;
-      const modal = document.getElementById("orderModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+    let currentCurrency = "COP";
+    let currentFilter = "all";
+
+    const products = [
+      {
+        name: "Google Gemini Plus",
+        category: "ia",
+        icon: "✦",
+        iconBg: "linear-gradient(135deg, #3b82f6, #a855f7, #fb7185)",
+        desc: "IA avanzada de Google + 400 GB en la nube.",
+        features: ["IA avanzada", "400 GB almacenamiento", "Gmail, Drive y Fotos"],
+        priceCOP: 28000,
+        duration: "12 meses"
+      },
+      {
+        name: "ChatGPT Go",
+        category: "ia",
+        icon: "G",
+        iconBg: "linear-gradient(135deg, #10b981, #0f766e)",
+        desc: "Asistente de IA ideal para estudio, trabajo y redacción.",
+        features: ["Redacción y análisis", "Traducción y estudio", "Soporte incluido"],
+        priceCOP: 35000,
+        duration: "3 meses"
+      },
+      {
+        name: "Office 365",
+        category: "software",
+        icon: "O",
+        iconBg: "linear-gradient(135deg, #f97316, #dc2626)",
+        desc: "Productividad completa para PC, Mac y móvil.",
+        features: ["Word, Excel y PowerPoint", "Outlook y OneDrive", "Activación garantizada"],
+        priceCOP: 13000,
+        duration: "12 meses"
+      },
+      {
+        name: "Canva Pro",
+        category: "software",
+        icon: "C",
+        iconBg: "linear-gradient(135deg, #06b6d4, #7c3aed)",
+        desc: "Diseña como un profesional sin límites.",
+        features: ["Plantillas premium", "Quitafondos automático", "Banco de imágenes"],
+        priceCOP: 20000,
+        duration: "12 meses"
+      },
+      {
+        name: "Duolingo",
+        category: "software",
+        icon: "D",
+        iconBg: "linear-gradient(135deg, #84cc16, #16a34a)",
+        desc: "Aprende inglés y otros idiomas sin anuncios.",
+        features: ["Vidas ilimitadas", "Sin publicidad", "Todos los idiomas"],
+        priceCOP: 15000,
+        duration: "12 meses"
+      },
+      {
+        name: "Spotify Premium",
+        category: "musica",
+        icon: "♫",
+        iconBg: "linear-gradient(135deg, #22c55e, #15803d)",
+        desc: "Música ilimitada sin anuncios y offline.",
+        features: ["Saltos ilimitados", "Descargas offline", "Alta calidad de audio"],
+        priceCOP: 15000,
+        duration: "3 meses"
+      },
+      {
+        name: "Prime Video",
+        category: "streaming",
+        icon: "P",
+        iconBg: "linear-gradient(135deg, #0ea5e9, #1d4ed8)",
+        desc: "Series y películas originales en HD y 4K.",
+        features: ["Estrenos y originales", "Descargas offline", "Garantía 6 meses"],
+        priceCOP: 18000,
+        duration: "6 meses"
+      },
+      {
+        name: "Netflix",
+        category: "streaming",
+        icon: "N",
+        iconBg: "linear-gradient(135deg, #ef4444, #991b1b)",
+        desc: "El catálogo más grande de series y películas.",
+        features: ["Calidad HD / 4K", "Estrenos constantes", "Soporte incluido"],
+        priceCOP: 12000,
+        duration: "30 días"
+      },
+      {
+        name: "Disney+",
+        category: "streaming",
+        icon: "D+",
+        iconBg: "linear-gradient(135deg, #2563eb, #06b6d4)",
+        desc: "Disney, Pixar, Marvel, Star Wars, NatGeo y ESPN.",
+        features: ["Calidad 4K UHD", "Deportes en vivo", "Para toda la familia"],
+        priceCOP: 10000,
+        duration: "30 días"
+      },
+      {
+        name: "HBO Max",
+        category: "streaming",
+        icon: "M",
+        iconBg: "linear-gradient(135deg, #6366f1, #9333ea)",
+        desc: "Series icónicas, Warner Bros. y Universo DC.",
+        features: ["Estrenos de cine", "Audio envolvente", "Garantía 30 días"],
+        priceCOP: 10000,
+        duration: "30 días"
+      },
+      {
+        name: "Crunchyroll",
+        category: "streaming",
+        icon: "CR",
+        iconBg: "linear-gradient(135deg, #fb923c, #ea580c)",
+        desc: "El mejor anime sin anuncios y estrenos simultáneos.",
+        features: ["Sin publicidad", "Subtitulado y doblado", "Calidad HD"],
+        priceCOP: 18000,
+        duration: "30 días"
+      },
+      {
+        name: "Combo Disney+ Premium + Prime",
+        category: "combos",
+        icon: "2x",
+        iconBg: "linear-gradient(135deg, #06b6d4, #6366f1)",
+        desc: "Dos gigantes del streaming en un solo pago.",
+        features: ["Disney+ Premium", "Prime Video", "Ahorro garantizado"],
+        priceCOP: 20000,
+        duration: "30 días"
+      },
+      {
+        name: "Combo Netflix + Crunchyroll",
+        category: "combos",
+        icon: "2x",
+        iconBg: "linear-gradient(135deg, #ef4444, #f97316)",
+        desc: "Series, películas y todo el anime en un combo.",
+        features: ["Netflix 30 días", "Crunchyroll 30 días", "Entrega rápida"],
+        priceCOP: 23000,
+        duration: "30 días"
+      },
+      {
+        name: "Combo Win Sports+ + DGO",
+        category: "combos",
+        icon: "⚽",
+        iconBg: "linear-gradient(135deg, #f97316, #0ea5e9)",
+        desc: "Fútbol colombiano y TV en vivo en un solo paquete.",
+        features: ["Win Sports+", "DGO (Let's Go)", "Deportes en vivo"],
+        priceCOP: 25000,
+        duration: "30 días"
+      }
+    ];
+
+    function copToClp(amountCOP) {
+      return Math.ceil((amountCOP / COP_PER_CLP) / 500) * 500;
     }
 
-    function closeModal() {
-      const modal = document.getElementById("orderModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+    function formatPrice(amountCOP) {
+      if (currentCurrency === "COP") {
+        return `$${amountCOP.toLocaleString("es-CO")} COP`;
+      }
+      return `$${copToClp(amountCOP).toLocaleString("es-CL")} CLP`;
     }
 
-    function sendWhatsApp() {
-      const message = encodeURIComponent(`Hola DIGITALMASS, quiero consultar disponibilidad de: ${currentProduct} antes de realizar el pago.`);
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+    function getWaLink(productName, duration, priceCOP) {
+      const priceText = formatPrice(priceCOP);
+      const pais = currentCurrency === "COP"
+        ? "Colombia (Nequi 322 605 2590)"
+        : "Chile (BancoEstado 26382329 / Tenpo 111126382329)";
+      const msg = `Hola DIGITALMASS! Quiero comprar: ${productName} (${duration}) - ${priceText}. País/Pago: ${pais}. ¿Hay disponibilidad?`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
-    function filterCards(category, clickedButton) {
-      const cards = document.querySelectorAll("#cards-grid .card");
-      cards.forEach(card => {
-        if (category === "all" || card.dataset.category === category) {
-          card.style.display = "flex";
-        } else {
-          card.style.display = "none";
-        }
+    function renderPaymentBox() {
+      const box = document.getElementById("payment-box");
+      if (currentCurrency === "COP") {
+        box.innerHTML = `
+          <h3>🇨🇴 Pago en Colombia</h3>
+          <p>Aceptamos pagos rápidos y seguros por <strong>Nequi</strong>:</p>
+          <div class="highlight-data">
+            <strong>Nequi:</strong> 322 605 2590<br>
+            <strong>Titular:</strong> Mauro Andrés Santander Sánchez
+          </div>
+          <p style="margin-top:10px; font-size:0.84rem; color:#94a3b8;">Confirma disponibilidad por WhatsApp antes de transferir.</p>
+        `;
+      } else {
+        box.innerHTML = `
+          <h3>🇨🇱 Pago en Chile</h3>
+          <p>Transferencia electrónica directa a tus cuentas en Chile:</p>
+          <div class="highlight-data">
+            <strong>BancoEstado:</strong> 26382329<br>
+            <strong>Tenpo:</strong> 111126382329<br>
+            <strong>Titular:</strong> Mauro Andrés Santander Sánchez
+          </div>
+          <p style="margin-top:10px; font-size:0.84rem; color:#94a3b8;">Precios en CLP referenciales según la tasa configurada.</p>
+        `;
+      }
+    }
+
+    function renderSpotlight() {
+      document.getElementById("spotlight-price").textContent = formatPrice(28000);
+      document.getElementById("spotlight-buy").href = getWaLink("Google Gemini Plus", "12 meses", 28000);
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("catalog-grid");
+      const filtered = currentFilter === "all"
+        ? products
+        : products.filter(p => p.category === currentFilter);
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" style="--icon-bg: ${p.iconBg}">${p.icon}</div>
+              <span class="cat-pill">${p.category}</span>
+            </div>
+            <h4>${p.name}</h4>
+            <p class="card-desc">${p.desc}</p>
+            <ul class="card-features">
+              ${p.features.map(f => `<li>✓ ${f}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="card-footer">
+            <div class="card-price">
+              <strong>${formatPrice(p.priceCOP)}</strong>
+              <span>${p.duration}</span>
+            </div>
+            <a class="buy-btn" href="${getWaLink(p.name, p.duration, p.priceCOP)}" target="_blank" rel="noopener">Comprar</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function setCurrency(currency) {
+      currentCurrency = currency;
+      document.querySelectorAll(".currency-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.currency === currency);
       });
-
-      const buttons = document.querySelectorAll(".filter-btn");
-      buttons.forEach(btn => {
-        btn.classList.remove("btn-gradient", "text-white");
-        btn.classList.add("glass", "text-slate-300");
-      });
-      clickedButton.classList.remove("glass", "text-slate-300");
-      clickedButton.classList.add("btn-gradient", "text-white");
+      renderSpotlight();
+      renderProducts();
+      renderPaymentBox();
     }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts();
+      });
+    });
+
+    renderSpotlight();
+    renderProducts();
+    renderPaymentBox();
   </script>
 </body>
 </html>
