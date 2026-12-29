@@ -152,15 +152,45 @@
       padding: 9px 14px; border-radius: 10px; white-space: nowrap; flex-shrink: 0;
     }
 
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 48px; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-bottom: 48px; }
     .info-box { background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 18px; padding: 22px; }
-    .info-box h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--cyan); }
+    .info-box h3 { font-size: 1.15rem; margin-bottom: 12px; color: var(--cyan); }
     .info-box p, .info-box li { color: #cbd5e1; font-size: 0.92rem; }
-    .info-box ol { padding-left: 18px; display: grid; gap: 6px; }
-    .bank-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
-    .bank-card { border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.16); height: 54px; }
-    .bank-card svg { width: 100%; height: 100%; display: block; }
-    .highlight-data { background: rgba(6, 11, 25, 0.75); border: 1px dashed rgba(34, 211, 238, 0.4); border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; line-height: 1.7; }
+    .info-box ol { padding-left: 18px; display: grid; gap: 8px; }
+
+    .bank-list { display: grid; gap: 12px; margin-bottom: 14px; }
+    .bank-item {
+      background: rgba(6, 11, 25, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .bank-brand { display: flex; align-items: center; gap: 12px; }
+    .bank-mark {
+      width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center;
+      flex-shrink: 0; font-weight: 900; font-size: 0.95rem;
+    }
+    .bank-mark.nequi { background: linear-gradient(135deg, #2d004d, #e6007e); color: #fff; }
+    .bank-mark.estado { background: #ff6600; color: #fff; }
+    .bank-mark.tenpo { background: linear-gradient(135deg, #0077ff, #00d4ff); color: #fff; }
+    .bank-meta strong { display: block; font-size: 0.98rem; color: #fff; }
+    .bank-meta span { display: block; font-size: 0.85rem; color: #cbd5e1; font-variant-numeric: tabular-nums; }
+    .copy-btn {
+      background: rgba(34, 211, 238, 0.14); color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 9px;
+      padding: 6px 11px; font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(34, 211, 238, 0.26); }
+
+    .highlight-data {
+      background: rgba(6, 11, 25, 0.82); border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; line-height: 1.75; color: #e2e8f0;
+    }
 
     .product-modal-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(8px);
@@ -410,12 +440,6 @@
       comboWD:  makeLogoSvg("#15803d", "#ffffff", "Win+ & DGO", "Fútbol en Vivo")
     };
 
-    const BANKS = {
-      nequi:  makeLogoSvg("#2e004f", "#ff66b3", "Nequi", "322 605 2590"),
-      estado: makeLogoSvg("#ff6600", "#ffffff", "BancoEstado", "CuentaRUT 26382329"),
-      tenpo:  makeLogoSvg("#00a8e8", "#ffffff", "Tenpo", "Ahorro 111126382329")
-    };
-
     const products = [
       {
         name: "Google Gemini Plus", category: "ia", logo: "gemini", colors: ["#1d4ed8", "#9333ea"],
@@ -556,6 +580,13 @@
       return `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
     }
 
+    function copyText(val, btn) {
+      navigator.clipboard?.writeText(val);
+      const prev = btn.textContent;
+      btn.textContent = "Copiado";
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    }
+
     function renderCatalog() {
       const list = filter === "all" ? products : products.filter(p => p.category === filter);
       document.getElementById("catalog-grid").innerHTML = list.map(p => `
@@ -582,10 +613,39 @@
     function renderPayments() {
       document.getElementById("payment-box").innerHTML = `
         <h3>💳 Medios de pago</h3>
-        <div class="bank-row">
-          <div class="bank-card">${BANKS.nequi}</div>
-          <div class="bank-card">${BANKS.estado}</div>
-          <div class="bank-card">${BANKS.tenpo}</div>
+        <div class="bank-list">
+          <div class="bank-item">
+            <div class="bank-brand">
+              <div class="bank-mark nequi">N</div>
+              <div class="bank-meta">
+                <strong>Nequi (Colombia)</strong>
+                <span>Cuenta / Celular: 322 605 2590</span>
+              </div>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyText('3226052590', this)">Copiar</button>
+          </div>
+
+          <div class="bank-item">
+            <div class="bank-brand">
+              <div class="bank-mark estado">BE</div>
+              <div class="bank-meta">
+                <strong>BancoEstado (Chile)</strong>
+                <span>CuentaRUT: 26382329 • RUT: 26382329-k</span>
+              </div>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyText('26382329', this)">Copiar</button>
+          </div>
+
+          <div class="bank-item">
+            <div class="bank-brand">
+              <div class="bank-mark tenpo">T</div>
+              <div class="bank-meta">
+                <strong>Tenpo (Chile)</strong>
+                <span>Cuenta Ahorro: 111126382329</span>
+              </div>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyText('111126382329', this)">Copiar</button>
+          </div>
         </div>
         <div class="highlight-data">
           <strong>Titular:</strong> Mauro Andrés Santander Sánchez<br>
