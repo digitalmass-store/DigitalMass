@@ -49,13 +49,29 @@
       padding: 0 20px;
     }
 
+    /* AVISO EXTERIOR */
+    .top-notice {
+      background: rgba(34, 211, 238, 0.09);
+      border-bottom: 1px solid rgba(34, 211, 238, 0.25);
+      color: #e2e8f0;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 8px 16px;
+    }
+
+    .top-notice a {
+      color: var(--cyan);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
     /* HEADER / NAV */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
       backdrop-filter: blur(14px);
-      background: rgba(6, 11, 25, 0.78);
+      background: rgba(6, 11, 25, 0.82);
       border-bottom: 1px solid var(--border-glass);
     }
 
@@ -100,6 +116,24 @@
       font-weight: 600;
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mail-chip {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+    }
+
     .currency-switch {
       display: inline-flex;
       background: rgba(15, 23, 42, 0.9);
@@ -131,7 +165,7 @@
     /* HERO */
     .hero {
       text-align: center;
-      padding: 58px 0 38px;
+      padding: 54px 0 36px;
     }
 
     .badge {
@@ -162,7 +196,7 @@
 
     .hero p {
       color: var(--text-muted);
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto 28px;
       font-size: 1.05rem;
     }
@@ -431,6 +465,24 @@
       opacity: 0.9;
     }
 
+    /* CAPTURAS */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+
+    .shot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
     /* INFO / PAYMENTS */
     .info-grid {
       display: grid;
@@ -457,7 +509,7 @@
       font-size: 0.92rem;
     }
 
-    .info-box ol, .info-box ul {
+    .info-box ol {
       padding-left: 18px;
       display: grid;
       gap: 6px;
@@ -471,25 +523,7 @@
       padding: 12px 14px;
       margin-top: 12px;
       font-weight: 600;
-      line-height: 1.7;
-    }
-
-    /* CAPTURAS */
-    .shots-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 56px;
-    }
-
-    .shot-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 16px;
-      padding: 18px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
+      line-height: 1.75;
     }
 
     /* TESTIMONIAL */
@@ -519,10 +553,15 @@
     /* FOOTER */
     footer {
       border-top: 1px solid var(--border-glass);
-      padding: 28px 0 40px;
+      padding: 28px 0 42px;
       text-align: center;
       color: var(--text-muted);
       font-size: 0.86rem;
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
     }
 
     .float-wa {
@@ -555,6 +594,11 @@
 </head>
 <body>
 
+  <div class="top-notice">
+    🌍 Atención desde el exterior: consultas, comprobantes y soporte directo en
+    <a href="mailto:digitalmassco@gmail.com">digitalmassco@gmail.com</a>
+  </div>
+
   <header>
     <div class="container nav-bar">
       <a href="#" class="brand">
@@ -577,9 +621,12 @@
         </div>
       </a>
 
-      <div class="currency-switch" role="group" aria-label="Selector de moneda">
-        <button class="currency-btn active" data-currency="COP" onclick="setCurrency('COP')">🇨🇴 COP</button>
-        <button class="currency-btn" data-currency="CLP" onclick="setCurrency('CLP')">🇨🇱 CLP</button>
+      <div class="nav-right">
+        <a class="mail-chip" href="mailto:digitalmassco@gmail.com">✉️ digitalmassco@gmail.com</a>
+        <div class="currency-switch" role="group" aria-label="Selector de moneda">
+          <button class="currency-btn active" data-currency="COP" onclick="setCurrency('COP')">🇨🇴 COP</button>
+          <button class="currency-btn" data-currency="CLP" onclick="setCurrency('CLP')">🇨🇱 CLP</button>
+        </div>
       </div>
     </div>
   </header>
@@ -588,10 +635,11 @@
     <section class="hero">
       <span class="badge">PRODUCTOS DIGITALES • ENTREGA RÁPIDA • GARANTÍA</span>
       <h2>Todo tu mundo digital en <span class="gradient-text">un solo lugar</span></h2>
-      <p>Inteligencia Artificial, Streaming, Música, Diseño y Software al mejor precio. Elige tu país arriba para ver los precios en pesos colombianos o chilenos.</p>
+      <p>Inteligencia Artificial, Streaming, Música, Diseño y Software al mejor precio. Operación remota desde el exterior con soporte por correo y WhatsApp.</p>
       <div class="hero-actions">
         <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
-        <a href="https://wa.me/573128827585?text=Hola%20DIGITALMASS%2C%20quiero%20consultar%20disponibilidad" target="_blank" rel="noopener" class="btn-secondary">Escribir por WhatsApp</a>
+        <a href="mailto:digitalmassco@gmail.com?subject=Consulta%20DIGITALMASS" class="btn-secondary">Escribir por Correo</a>
+        <a href="https://wa.me/573128827585?text=Hola%20DIGITALMASS%2C%20quiero%20consultar%20disponibilidad" target="_blank" rel="noopener" class="btn-secondary">WhatsApp</a>
       </div>
     </section>
 
@@ -619,7 +667,7 @@
     <!-- CATALOGO -->
     <section id="catalogo">
       <h2 class="section-title">Nuestro Catálogo</h2>
-      <p class="section-subtitle">⚠️ Pregunta siempre disponibilidad por WhatsApp antes de realizar cualquier pago.</p>
+      <p class="section-subtitle">⚠️ Pregunta disponibilidad antes de pagar. Si estás fuera o necesitas respaldo, escribe a digitalmassco@gmail.com.</p>
 
       <div class="filters">
         <button class="filter-btn active" data-filter="all">Todos</button>
@@ -636,7 +684,7 @@
     <!-- CAPTURAS DE SERVICIOS -->
     <section aria-label="Capturas de servicios">
       <h2 class="section-title">Capturas de Referencia</h2>
-      <p class="section-subtitle">Agrega aquí tus imágenes reales de activaciones o interfaces para reforzar confianza.</p>
+      <p class="section-subtitle">Espacio listo para insertar tus capturas reales de activaciones y pruebas de entrega.</p>
       <div class="shots-grid">
         <div class="shot-card">📸 Captura 1: Gemini Plus / 400 GB</div>
         <div class="shot-card">📸 Captura 2: Streaming en TV / Móvil</div>
@@ -650,10 +698,10 @@
       <div class="info-box">
         <h3>📩 ¿Cómo activar tu pedido?</h3>
         <ol>
-          <li>Elige tu producto o combo y escríbenos por WhatsApp para confirmar disponibilidad.</li>
+          <li>Elige tu producto o combo y confirma disponibilidad por WhatsApp o a <strong>digitalmassco@gmail.com</strong>.</li>
           <li>Realiza el pago según tu país (Colombia o Chile).</li>
-          <li>Envíanos el <strong>comprobante de pago</strong>, tu <strong>nombre completo</strong> y tu <strong>correo electrónico</strong>.</li>
-          <li>Recibe tus accesos y garantía en minutos.</li>
+          <li>Envía tu <strong>comprobante</strong>, <strong>nombre completo</strong> y <strong>correo electrónico</strong>.</li>
+          <li>Recibe tus accesos y garantía.</li>
         </ol>
       </div>
     </section>
@@ -670,8 +718,8 @@
 
   <footer>
     <div class="container">
-      <p><strong>DIGITALMASS</strong> • Suscripciones, IA y Software</p>
-      <p>WhatsApp: +57 312 882 7585</p>
+      <p><strong>DIGITALMASS</strong> • Suscripciones, IA y Software (Atención desde el exterior)</p>
+      <p>Correo: <a href="mailto:digitalmassco@gmail.com">digitalmassco@gmail.com</a> • WhatsApp: +57 312 882 7585</p>
     </div>
   </footer>
 
@@ -681,7 +729,10 @@
 
   <script>
     const WHATSAPP_NUMBER = "573128827585";
-    const COP_PER_CLP = 4.3;
+    const CONTACT_EMAIL = "digitalmassco@gmail.com";
+    const COP_PER_CLP_BASE = 3.5;
+    const COP_PER_CLP_CHILE_IP = 3.6;
+    const USE_CHILE_IP_RATE = false;
 
     let currentCurrency = "COP";
     let currentFilter = "all";
@@ -829,8 +880,12 @@
       }
     ];
 
+    function getActiveRate() {
+      return USE_CHILE_IP_RATE ? COP_PER_CLP_CHILE_IP : COP_PER_CLP_BASE;
+    }
+
     function copToClp(amountCOP) {
-      return Math.ceil((amountCOP / COP_PER_CLP) / 500) * 500;
+      return Math.ceil((amountCOP / getActiveRate()) / 500) * 500;
     }
 
     function formatPrice(amountCOP) {
@@ -844,8 +899,8 @@
       const priceText = formatPrice(priceCOP);
       const pais = currentCurrency === "COP"
         ? "Colombia (Nequi 322 605 2590)"
-        : "Chile (BancoEstado 26382329 / Tenpo 111126382329)";
-      const msg = `Hola DIGITALMASS! Quiero comprar: ${productName} (${duration}) - ${priceText}. País/Pago: ${pais}. ¿Hay disponibilidad?`;
+        : "Chile (BancoEstado CuentaRUT 26382329 / Tenpo Ahorro 111126382329 / RUT 263823289-k)";
+      const msg = `Hola DIGITALMASS! Quiero comprar: ${productName} (${duration}) - ${priceText}. País/Pago: ${pais}. Correo respaldo: ${CONTACT_EMAIL}. ¿Hay disponibilidad?`;
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
@@ -857,20 +912,23 @@
           <p>Aceptamos pagos rápidos y seguros por <strong>Nequi</strong>:</p>
           <div class="highlight-data">
             <strong>Nequi:</strong> 322 605 2590<br>
-            <strong>Titular:</strong> Mauro Andrés Santander Sánchez
+            <strong>Titular:</strong> Mauro Andrés Santander Sánchez<br>
+            <strong>Correo exterior/soporte:</strong> ${CONTACT_EMAIL}
           </div>
-          <p style="margin-top:10px; font-size:0.84rem; color:#94a3b8;">Confirma disponibilidad por WhatsApp antes de transferir.</p>
+          <p style="margin-top:10px; font-size:0.84rem; color:#94a3b8;">Confirma disponibilidad antes de transferir.</p>
         `;
       } else {
         box.innerHTML = `
           <h3>🇨🇱 Pago en Chile</h3>
           <p>Transferencia electrónica directa a tus cuentas en Chile:</p>
           <div class="highlight-data">
-            <strong>BancoEstado:</strong> 26382329<br>
-            <strong>Tenpo:</strong> 111126382329<br>
-            <strong>Titular:</strong> Mauro Andrés Santander Sánchez
+            <strong>BancoEstado (CuentaRUT):</strong> 26382329<br>
+            <strong>Tenpo (Cuenta de Ahorro):</strong> 111126382329<br>
+            <strong>RUT:</strong> 263823289-k<br>
+            <strong>Titular:</strong> Mauro Andrés Santander Sánchez<br>
+            <strong>Correo exterior/soporte:</strong> ${CONTACT_EMAIL}
           </div>
-          <p style="margin-top:10px; font-size:0.84rem; color:#94a3b8;">Precios en CLP referenciales según la tasa configurada.</p>
+          <p style="margin-top:10px; font-size:0.84rem; color:#94a3b8;">Tasa activa: ${getActiveRate()} COP/CLP (redondeo a $500 CLP).</p>
         `;
       }
     }
