@@ -10,7 +10,7 @@
   <style>
     :root {
       --bg-dark: #060b19;
-      --bg-card: rgba(15, 23, 42, 0.78);
+      --bg-card: rgba(15, 23, 42, 0.84);
       --border-glass: rgba(148, 163, 184, 0.18);
       --cyan: #22d3ee;
       --purple: #a855f7;
@@ -19,8 +19,10 @@
       --text-muted: #94a3b8;
       --grad: linear-gradient(135deg, #22d3ee 0%, #a855f7 55%, #fb7185 100%);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Outfit', sans-serif;
       background-color: var(--bg-dark);
@@ -32,17 +34,21 @@
       line-height: 1.5;
       min-height: 100vh;
     }
+
     .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
     .top-notice {
       background: rgba(34, 211, 238, 0.09);
       border-bottom: 1px solid rgba(34, 211, 238, 0.25);
       color: #e2e8f0; font-size: 0.85rem; text-align: center; padding: 8px 16px;
     }
     .top-notice a { color: var(--cyan); font-weight: 700; text-decoration: none; }
+
     header {
       position: sticky; top: 0; z-index: 100; backdrop-filter: blur(14px);
-      background: rgba(6, 11, 25, 0.86); border-bottom: 1px solid var(--border-glass);
+      background: rgba(6, 11, 25, 0.88); border-bottom: 1px solid var(--border-glass);
     }
+
     .nav-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-main); }
     .brand-logo {
@@ -51,12 +57,14 @@
     }
     .brand-text h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1; }
     .brand-text span { font-size: 0.68rem; color: var(--cyan); letter-spacing: 0.14em; font-weight: 600; }
+
     .nav-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .mail-chip, .visits-chip {
       text-decoration: none; color: var(--text-main); font-size: 0.84rem; font-weight: 600;
       padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-glass);
     }
     .visits-chip strong { color: var(--cyan); }
+
     .currency-switch {
       display: inline-flex; background: rgba(15, 23, 42, 0.9);
       border: 1px solid var(--border-glass); border-radius: 999px; padding: 4px; gap: 4px;
@@ -65,8 +73,9 @@
       border: none; background: transparent; color: var(--text-muted);
       font-family: inherit; font-weight: 600; font-size: 0.85rem; padding: 7px 14px; border-radius: 999px; cursor: pointer;
     }
-    .currency-btn.active { background: var(--grad); color: #fff; }
-    .hero { text-align: center; padding: 48px 0 32px; }
+    .currency-btn.active { background: var(--grad); color: #fff; box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35); }
+
+    .hero { text-align: center; padding: 48px 0 30px; }
     .badge {
       display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
       color: var(--cyan); background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.28); margin-bottom: 16px;
@@ -75,12 +84,15 @@
     .hero h2 .gradient-text { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .hero p { color: var(--text-muted); max-width: 680px; margin: 0 auto 24px; font-size: 1.02rem; }
     .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
     .btn-primary, .btn-secondary {
       display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px;
       font-weight: 700; font-size: 0.95rem; text-decoration: none; border: none; cursor: pointer; font-family: inherit;
+      transition: transform 0.2s ease;
     }
-    .btn-primary { background: var(--grad); color: #fff; }
-    .btn-secondary { background: rgba(255, 255, 255, 0.05); color: var(--text-main); border: 1px solid var(--border-glass); }
+    .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 8px 24px rgba(168, 85, 247, 0.32); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.06); color: var(--text-main); border: 1px solid var(--border-glass); }
+    .btn-primary:hover, .btn-secondary:hover { transform: translateY(-2px); }
 
     .spotlight {
       margin: 12px auto 40px;
@@ -92,7 +104,8 @@
     .spotlight h3 { font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; }
     .spotlight p { color: #cbd5e1; margin-bottom: 12px; }
     .spotlight ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; font-size: 0.92rem; }
-    .spotlight-price-box { background: rgba(6, 11, 25, 0.7); border: 1px solid var(--border-glass); border-radius: 18px; padding: 22px; text-align: center; }
+    .spotlight-price-box { background: rgba(6, 11, 25, 0.72); border: 1px solid var(--border-glass); border-radius: 18px; padding: 22px; text-align: center; }
+    .spotlight-price-box .label { color: var(--cyan); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; }
     .spotlight-price-box .price { font-size: 2.3rem; font-weight: 800; margin: 6px 0; }
     .spotlight-price-box .duration { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px; }
 
@@ -109,31 +122,17 @@
     .card {
       background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 18px; padding: 20px;
       display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .card:hover { transform: translateY(-4px); border-color: rgba(34, 211, 238, 0.55); }
+    .card:hover { transform: translateY(-5px); border-color: rgba(34, 211, 238, 0.55); box-shadow: 0 18px 36px rgba(2, 6, 23, 0.55); }
     .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 
-    .brand-pill {
-      height: 44px; min-width: 122px; padding: 0 12px; border-radius: 12px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      font-weight: 800; font-size: 0.86rem; letter-spacing: 0.02em;
+    .product-logo-box {
+      width: 148px; height: 52px; border-radius: 12px; overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.22); flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
     }
-    .brand-pill svg { width: 18px; height: 18px; flex-shrink: 0; }
-    .b-gemini { background: #ffffff; color: #0f172a; }
-    .b-gpt { background: #10a37f; color: #ffffff; }
-    .b-office { background: #d83b01; color: #ffffff; }
-    .b-canva { background: linear-gradient(135deg, #00c4cc, #7d2ae8); color: #ffffff; }
-    .b-duolingo { background: #58cc02; color: #ffffff; }
-    .b-spotify { background: #1db954; color: #060b19; }
-    .b-prime { background: #00a8e1; color: #ffffff; }
-    .b-netflix { background: #141414; color: #e50914; }
-    .b-disney { background: #113ccf; color: #ffffff; }
-    .b-max { background: #002be7; color: #ffffff; }
-    .b-crunchy { background: #f47521; color: #ffffff; }
-    .b-combo { background: linear-gradient(135deg, #22d3ee, #a855f7); color: #ffffff; }
-    .b-sports { background: linear-gradient(135deg, #16a34a, #0f172a); color: #ffffff; }
+    .product-logo-box svg { width: 100%; height: 100%; display: block; }
 
     .cat-pill {
       font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
@@ -153,35 +152,74 @@
       padding: 9px 14px; border-radius: 10px; white-space: nowrap; flex-shrink: 0;
     }
 
-    .info-grid, .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 48px; }
-    .info-box, .review-card { background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 18px; padding: 22px; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 48px; }
+    .info-box { background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 18px; padding: 22px; }
     .info-box h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--cyan); }
     .info-box p, .info-box li { color: #cbd5e1; font-size: 0.92rem; }
     .info-box ol { padding-left: 18px; display: grid; gap: 6px; }
-    .bank-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
-    .bank-chip { padding: 8px 14px; border-radius: 12px; font-weight: 800; font-size: 0.88rem; }
-    .bank-nequi { background: #2e004f; color: #ff66b3; }
-    .bank-estado { background: #ff6600; color: #ffffff; }
-    .bank-tenpo { background: #00a8e8; color: #ffffff; }
+    .bank-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+    .bank-card { border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.16); height: 54px; }
+    .bank-card svg { width: 100%; height: 100%; display: block; }
     .highlight-data { background: rgba(6, 11, 25, 0.75); border: 1px dashed rgba(34, 211, 238, 0.4); border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; line-height: 1.7; }
 
+    /* Ventana / Banner Modal al hacer clic en cada producto */
     .product-modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.84); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 300;
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 300;
     }
     .product-modal-backdrop.open { display: flex; }
     .product-modal {
-      width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
-      background: #0b1329; border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 22px; padding: 24px;
-      position: relative; display: grid; gap: 14px;
+      width: 100%; max-width: 820px; max-height: 92vh; overflow-y: auto;
+      background: linear-gradient(180deg, #0e1936 0%, #091124 100%);
+      border: 1px solid rgba(34, 211, 238, 0.45); border-radius: 24px; padding: 26px;
+      position: relative; display: grid; gap: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
     .modal-close {
-      position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 999px;
-      border: 1px solid var(--border-glass); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 1.1rem; cursor: pointer;
+      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 999px;
+      border: 1px solid var(--border-glass); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 1.15rem; cursor: pointer;
     }
-    .video-frame-wrap { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #020617; }
+    .modal-header-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-right: 44px; }
+    .modal-section-label {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 6px;
+    }
+
+    /* Galería de imágenes del producto dentro del banner */
+    .modal-gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
+    }
+    .gallery-item {
+      border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #050a18;
+    }
+    .gallery-item svg { width: 100%; height: 130px; display: block; }
+
+    /* Video de YouTube dentro del banner */
+    .video-frame-wrap {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18); background: #020617;
+    }
     .video-frame-wrap iframe { width: 100%; height: 100%; border: 0; }
-    .yt-link { color: var(--cyan); font-size: 0.86rem; font-weight: 700; text-decoration: none; }
+    .yt-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+    .yt-link {
+      color: #fca5a5; font-size: 0.85rem; font-weight: 700; text-decoration: none;
+      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(248, 113, 113, 0.35);
+      padding: 6px 12px; border-radius: 10px;
+    }
+
+    .modal-desc-box {
+      background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border-glass);
+      border-radius: 16px; padding: 18px; display: grid; gap: 10px;
+    }
+    .modal-features-grid {
+      list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px;
+      font-size: 0.9rem; color: #e2e8f0;
+    }
+    .modal-warranty {
+      font-size: 0.86rem; color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: 12px; padding: 10px 14px;
+    }
 
     footer { border-top: 1px solid var(--border-glass); padding: 26px 0 40px; text-align: center; color: var(--text-muted); font-size: 0.86rem; }
     footer a { color: var(--cyan); text-decoration: none; }
@@ -214,8 +252,8 @@
         <span class="visits-chip">Visitas: <strong id="visit-counter-header">...</strong></span>
         <a class="mail-chip" href="mailto:digitalmassco@gmail.com">digitalmassco@gmail.com</a>
         <div class="currency-switch">
-          <button class="currency-btn active" data-currency="COP" onclick="selectCurrency('COP')">COP</button>
-          <button class="currency-btn" data-currency="CLP" onclick="selectCurrency('CLP')">CLP</button>
+          <button class="currency-btn active" data-currency="COP" onclick="selectCurrency('COP')">🇨🇴 COP</button>
+          <button class="currency-btn" data-currency="CLP" onclick="selectCurrency('CLP')">🇨🇱 CLP</button>
         </div>
       </div>
     </div>
@@ -223,9 +261,9 @@
 
   <main class="container">
     <section class="hero">
-      <span class="badge">PRODUCTOS DIGITALES • ENTREGA RÁPIDA</span>
+      <span class="badge">PRODUCTOS DIGITALES • ENTREGA RÁPIDA • GARANTÍA</span>
       <h2>Todo tu mundo digital en <span class="gradient-text">un solo lugar</span></h2>
-      <p>Haz clic en cualquier tarjeta para ver su video y detalles.</p>
+      <p>Haz clic encima de cualquier producto para abrir su banner con imágenes, descripción completa y video de YouTube.</p>
       <div class="hero-actions">
         <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
         <a href="https://wa.me/573128827585?text=Hola%20DIGITALMASS%2C%20quiero%20consultar%20disponibilidad" target="_blank" rel="noopener" class="btn-secondary">WhatsApp</a>
@@ -234,27 +272,28 @@
 
     <section class="spotlight">
       <div>
-        <span class="spotlight-tag">MÁS VENDIDO</span>
+        <span class="spotlight-tag">⭐ MÁS VENDIDO</span>
         <h3>Google Gemini Plus (12 Meses)</h3>
-        <p>IA avanzada de Google + 400 GB en la nube.</p>
+        <p>IA avanzada de Google + 400 GB en la nube para Gmail, Drive y Fotos.</p>
         <ul>
-          <li>IA avanzada de Google</li>
-          <li>400 GB en la nube</li>
-          <li>Gmail, Drive y Fotos</li>
-          <li>Soporte directo</li>
+          <li>✅ IA avanzada de Google</li>
+          <li>✅ 400 GB en la nube</li>
+          <li>✅ Gmail, Drive y Fotos</li>
+          <li>✅ Soporte directo</li>
         </ul>
       </div>
       <div class="spotlight-price-box">
+        <div class="label">PRECIO ESPECIAL</div>
         <div class="price" id="spotlight-price">$28.000 COP</div>
         <div class="duration">12 meses de acceso</div>
-        <button type="button" class="btn-primary" style="width:100%; justify-content:center; margin-bottom:8px;" onclick="openModal('Google Gemini Plus')">Ver Video</button>
+        <button type="button" class="btn-primary" style="width:100%; justify-content:center; margin-bottom:8px;" onclick="openModal('Google Gemini Plus')">Ver Banner, Imágenes y Video</button>
         <a id="spotlight-buy" href="#" target="_blank" rel="noopener" class="btn-secondary" style="width:100%; justify-content:center;">Pedir por WhatsApp</a>
       </div>
     </section>
 
     <section id="catalogo">
       <h2 class="section-title">Nuestro Catálogo</h2>
-      <p class="section-subtitle">Haz clic en cualquier tarjeta para abrir su video y detalles.</p>
+      <p class="section-subtitle">Haz clic encima de cualquier tarjeta para abrir su ventana con imágenes, descripción y video de YouTube.</p>
       <div class="filters">
         <button class="filter-btn active" data-filter="all">Todos</button>
         <button class="filter-btn" data-filter="ia">IA</button>
@@ -269,7 +308,7 @@
     <section class="info-grid">
       <div class="info-box" id="payment-box"></div>
       <div class="info-box">
-        <h3>Cómo activar tu pedido</h3>
+        <h3>📩 Cómo activar tu pedido</h3>
         <ol>
           <li>Confirma disponibilidad por WhatsApp o <strong>digitalmassco@gmail.com</strong>.</li>
           <li>Realiza el pago en COP (Colombia) o CLP (Chile).</li>
@@ -280,18 +319,47 @@
     </section>
   </main>
 
+  <!-- Ventana / Banner del Producto -->
   <div class="product-modal-backdrop" id="product-modal" onclick="if(event.target.id==='product-modal')closeModal()">
     <div class="product-modal">
-      <button type="button" class="modal-close" onclick="closeModal()">✕</button>
-      <div id="modal-badge-wrap"></div>
-      <h3 id="modal-title" style="font-size:1.45rem;"></h3>
-      <p id="modal-desc" style="color:#cbd5e1;"></p>
-      <div class="video-frame-wrap">
-        <iframe id="modal-yt" src="" allowfullscreen loading="lazy"></iframe>
+      <button type="button" class="modal-close" aria-label="Cerrar" onclick="closeModal()">✕</button>
+
+      <div class="modal-header-row">
+        <div id="modal-logo"></div>
+        <div>
+          <span class="cat-pill" id="modal-cat"></span>
+          <h3 id="modal-title" style="font-size:1.55rem; margin-top:4px;"></h3>
+        </div>
       </div>
-      <a id="modal-yt-link" href="#" target="_blank" rel="noopener" class="yt-link">Abrir en YouTube ↗</a>
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-top:1px solid var(--border-glass); padding-top:12px;">
-        <strong id="modal-price" style="font-size:1.35rem;"></strong>
+
+      <div>
+        <div class="modal-section-label">🖼️ Imágenes del producto</div>
+        <div class="modal-gallery" id="modal-gallery"></div>
+      </div>
+
+      <div>
+        <div class="modal-section-label">🎬 Video de YouTube</div>
+        <div class="video-frame-wrap">
+          <iframe id="modal-yt-iframe" src="" title="Video del producto" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="yt-actions">
+          <a id="modal-yt-watch" href="#" target="_blank" rel="noopener" class="yt-link">▶ Abrir video en YouTube</a>
+          <a id="modal-yt-search" href="#" target="_blank" rel="noopener" class="yt-link">🔎 Buscar más videos del producto</a>
+        </div>
+      </div>
+
+      <div class="modal-desc-box">
+        <div class="modal-section-label" style="margin-bottom:0;">📝 Descripción y beneficios</div>
+        <p id="modal-long-desc" style="color:#e2e8f0; font-size:0.98rem;"></p>
+        <ul id="modal-features" class="modal-features-grid"></ul>
+        <div id="modal-warranty" class="modal-warranty"></div>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-top:1px solid var(--border-glass); padding-top:14px;">
+        <div>
+          <strong id="modal-price" style="font-size:1.45rem;"></strong>
+          <span id="modal-dur" style="display:block; font-size:0.85rem; color:var(--text-muted);"></span>
+        </div>
         <a id="modal-wa" href="#" target="_blank" rel="noopener" class="btn-primary">Pedir por WhatsApp</a>
       </div>
     </div>
@@ -311,69 +379,203 @@
     const EMAIL = "digitalmassco@gmail.com";
     let currency = "COP", filter = "all";
 
-    const BRANDS = {
-      gemini:   { cls: "b-gemini",   label: "Gemini+" },
-      gpt:      { cls: "b-gpt",      label: "ChatGPT" },
-      office:   { cls: "b-office",   label: "Office 365" },
-      canva:    { cls: "b-canva",    label: "Canva" },
-      duolingo: { cls: "b-duolingo", label: "Duolingo" },
-      spotify:  { cls: "b-spotify",  label: "Spotify" },
-      prime:    { cls: "b-prime",    label: "Prime Video" },
-      netflix:  { cls: "b-netflix",  label: "NETFLIX" },
-      disney:   { cls: "b-disney",   label: "Disney+" },
-      max:      { cls: "b-max",      label: "MAX" },
-      crunchy:  { cls: "b-crunchy",  label: "Crunchyroll" },
-      combo:    { cls: "b-combo",    label: "COMBO" },
-      sports:   { cls: "b-sports",   label: "Win+ & DGO" }
+    function makeLogoSvg(bg, fg, title, subtitle) {
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 100">
+        <rect width="280" height="100" rx="14" fill="${bg}"/>
+        <circle cx="48" cy="50" r="22" fill="${fg}" opacity="0.18"/>
+        <circle cx="48" cy="50" r="10" fill="${fg}"/>
+        <text x="84" y="48" fill="${fg}" font-family="Arial,sans-serif" font-size="25" font-weight="900">${title}</text>
+        <text x="84" y="72" fill="${fg}" opacity="0.85" font-family="Arial,sans-serif" font-size="13" font-weight="700">${subtitle}</text>
+      </svg>`;
+    }
+
+    function makeGalleryCard(bgA, bgB, title, subtitle) {
+      return `<div class="gallery-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220">
+        <defs><linearGradient id="g_${title.replace(/[^a-zA-Z0-9]/g,'')}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${bgA}"/><stop offset="100%" stop-color="${bgB}"/>
+        </linearGradient></defs>
+        <rect width="420" height="220" fill="url(#g_${title.replace(/[^a-zA-Z0-9]/g,'')})"/>
+        <circle cx="360" cy="40" r="65" fill="#ffffff" opacity="0.1"/>
+        <text x="26" y="102" fill="#ffffff" font-family="Arial,sans-serif" font-size="30" font-weight="900">${title}</text>
+        <text x="26" y="138" fill="#f8fafc" opacity="0.9" font-family="Arial,sans-serif" font-size="16" font-weight="600">${subtitle}</text>
+      </svg></div>`;
+    }
+
+    const LOGOS = {
+      gemini:   makeLogoSvg("#ffffff", "#0f172a", "Gemini+", "Google AI + 400GB"),
+      gpt:      makeLogoSvg("#10a37f", "#ffffff", "ChatGPT", "IA Asistente"),
+      office:   makeLogoSvg("#d83b01", "#ffffff", "Office 365", "Word • Excel • PPT"),
+      canva:    makeLogoSvg("#7d2ae8", "#ffffff", "Canva Pro", "Diseño & Kits"),
+      duolingo: makeLogoSvg("#58cc02", "#ffffff", "Duolingo", "Idiomas Sin Ads"),
+      spotify:  makeLogoSvg("#1db954", "#060b19", "Spotify", "Música Offline"),
+      prime:    makeLogoSvg("#00a8e1", "#ffffff", "Prime Video", "HD • 4K Series"),
+      netflix:  makeLogoSvg("#141414", "#e50914", "NETFLIX", "Series & Cine"),
+      disney:   makeLogoSvg("#113ccf", "#ffffff", "Disney+", "Pixar • Marvel • ESPN"),
+      max:      makeLogoSvg("#002be7", "#ffffff", "HBO Max", "Warner • DC"),
+      crunchy:  makeLogoSvg("#f47521", "#ffffff", "Crunchyroll", "Anime HD"),
+      comboDP:  makeLogoSvg("#1d4ed8", "#ffffff", "Disney+ & Prime", "Combo Streaming"),
+      comboNC:  makeLogoSvg("#be123c", "#ffffff", "Netflix + Anime", "Combo Doble"),
+      comboWD:  makeLogoSvg("#15803d", "#ffffff", "Win+ & DGO", "Fútbol en Vivo")
     };
 
-    const YT_SEARCH = {
-      "Google Gemini Plus": "Google Gemini Advanced AI overview",
-      "ChatGPT Go": "ChatGPT tutorial review",
-      "Spotify Premium": "Spotify Premium features",
-      "Disney+": "Disney Plus trailer",
-      "Combo Win Sports+ + DGO": "Win Sports Colombia futbol"
+    const BANKS = {
+      nequi:  makeLogoSvg("#2e004f", "#ff66b3", "Nequi", "322 605 2590"),
+      estado: makeLogoSvg("#ff6600", "#ffffff", "BancoEstado", "CuentaRUT 26382329"),
+      tenpo:  makeLogoSvg("#00a8e8", "#ffffff", "Tenpo", "Ahorro 111126382329")
     };
 
     const products = [
-      { name: "Google Gemini Plus", category: "ia", brand: "gemini", desc: "IA avanzada de Google + 400 GB en la nube.", features: ["IA avanzada", "400 GB almacenamiento", "Gmail, Drive y Fotos"], priceCOP: 28000, duration: "12 meses" },
-      { name: "ChatGPT Go", category: "ia", brand: "gpt", desc: "Asistente de IA para estudio, trabajo y redacción.", features: ["Redacción y análisis", "Traducción y estudio", "Soporte incluido"], priceCOP: 35000, duration: "3 meses" },
-      { name: "Office 365", category: "software", brand: "office", desc: "Productividad completa para PC, Mac y móvil.", features: ["Word, Excel y PowerPoint", "Outlook y OneDrive", "Activación garantizada"], priceCOP: 13000, duration: "12 meses" },
-      { name: "Canva Pro", category: "software", brand: "canva", desc: "Diseña sin límites con plantillas y kits.", features: ["Plantillas premium", "Quitafondos automático", "Banco de imágenes"], priceCOP: 20000, duration: "12 meses" },
-      { name: "Duolingo", category: "software", brand: "duolingo", desc: "Idiomas sin anuncios y práctica diaria.", features: ["Vidas ilimitadas", "Sin publicidad", "Todos los idiomas"], priceCOP: 15000, duration: "12 meses" },
-      { name: "Spotify Premium", category: "musica", brand: "spotify", desc: "Música sin anuncios y descargas offline.", features: ["Saltos ilimitados", "Descargas offline", "Alta calidad"], priceCOP: 15000, duration: "3 meses" },
-      { name: "Prime Video", category: "streaming", brand: "prime", desc: "Series y películas en HD y 4K.", features: ["Estrenos y originales", "Descargas offline", "Garantía 6 meses"], priceCOP: 18000, duration: "6 meses" },
-      { name: "Netflix", category: "streaming", brand: "netflix", desc: "Catálogo de series y películas.", features: ["Calidad HD / 4K", "Estrenos constantes", "Soporte incluido"], priceCOP: 12000, duration: "30 días" },
-      { name: "Disney+", category: "streaming", brand: "disney", desc: "Disney, Pixar, Marvel, Star Wars y ESPN.", features: ["Calidad 4K UHD", "Deportes en vivo", "Para toda la familia"], priceCOP: 10000, duration: "30 días" },
-      { name: "HBO Max", category: "streaming", brand: "max", desc: "Series icónicas, Warner Bros. y DC.", features: ["Estrenos de cine", "Audio envolvente", "Garantía 30 días"], priceCOP: 10000, duration: "30 días" },
-      { name: "Crunchyroll", category: "streaming", brand: "crunchy", desc: "Anime sin anuncios y estrenos.", features: ["Sin publicidad", "Subtitulado y doblado", "Calidad HD"], priceCOP: 18000, duration: "30 días" },
-      { name: "Combo Disney+ Premium + Prime", category: "combos", brand: "combo", desc: "Dos gigantes del streaming en un pago.", features: ["Disney+ Premium", "Prime Video", "Ahorro garantizado"], priceCOP: 20000, duration: "30 días" },
-      { name: "Combo Netflix + Crunchyroll", category: "combos", brand: "combo", desc: "Series, películas y anime.", features: ["Netflix 30 días", "Crunchyroll 30 días", "Entrega rápida"], priceCOP: 23000, duration: "30 días" },
-      { name: "Combo Win Sports+ + DGO", category: "combos", brand: "sports", desc: "Fútbol colombiano y TV en vivo.", features: ["Win Sports+", "DGO (Let's Go)", "Deportes en vivo"], priceCOP: 25000, duration: "30 días" }
+      {
+        name: "Google Gemini Plus", category: "ia", logo: "gemini", colors: ["#1d4ed8", "#9333ea"],
+        desc: "IA avanzada de Google + 400 GB en la nube.",
+        longDesc: "Potencia tu estudio, trabajo y proyectos con la IA de Google, 400 GB en la nube e integración con Gmail, Drive y Fotos.",
+        features: ["IA avanzada de Google", "400 GB en la nube", "Gmail, Drive y Fotos", "Soporte directo"],
+        warranty: "Garantía y soporte coordinados al activar.",
+        ytId: "7S9P3m_r1R0", ytQuery: "Google Gemini Advanced AI 1TB review español",
+        priceCOP: 28000, duration: "12 meses"
+      },
+      {
+        name: "ChatGPT Go", category: "ia", logo: "gpt", colors: ["#0f766e", "#10b981"],
+        desc: "Asistente de IA para estudio, trabajo y redacción.",
+        longDesc: "Ideal para redactar, resumir, traducir, analizar documentos y resolver dudas de estudio o programación con entrega rápida.",
+        features: ["Redacción y análisis", "Traducción y estudio", "Apoyo en código", "Entrega rápida"],
+        warranty: "Soporte por WhatsApp y correo durante la vigencia.",
+        ytId: "DqJv5m-Tr6s", ytQuery: "ChatGPT Go plan review español",
+        priceCOP: 35000, duration: "3 meses"
+      },
+      {
+        name: "Office 365", category: "software", logo: "office", colors: ["#9a3412", "#ea580c"],
+        desc: "Productividad completa para PC, Mac y móvil.",
+        longDesc: "Suite completa con Word, Excel, PowerPoint, Outlook y respaldo en nube para trabajar en oficina o universidad.",
+        features: ["Word, Excel y PowerPoint", "Outlook y OneDrive", "PC, Mac y móvil", "Activación asistida"],
+        warranty: "Activación garantizada con acompañamiento.",
+        ytId: "8p6w5m2R9xA", ytQuery: "Microsoft 365 Word Excel Copilot review",
+        priceCOP: 13000, duration: "12 meses"
+      },
+      {
+        name: "Canva Pro", category: "software", logo: "canva", colors: ["#0891b2", "#7e22ce"],
+        desc: "Diseña sin límites con plantillas y kits.",
+        longDesc: "Crea piezas para WhatsApp Business, catálogos, presentaciones y redes sociales con quitafondos y recursos premium.",
+        features: ["Plantillas premium", "Quitafondos automático", "Kit de marca", "Exportación HD"],
+        warranty: "Soporte ante incidencias durante el periodo.",
+        ytId: "3u7w9q1L5kE", ytQuery: "Canva Pro funciones tutorial español",
+        priceCOP: 20000, duration: "12 meses"
+      },
+      {
+        name: "Duolingo", category: "software", logo: "duolingo", colors: ["#15803d", "#65a30d"],
+        desc: "Idiomas sin anuncios y práctica diaria.",
+        longDesc: "Practica inglés y otros idiomas sin interrupciones publicitarias, con repasos continuos desde tu celular o navegador.",
+        features: ["Sin publicidad", "Práctica ilimitada", "Múltiples idiomas", "Seguimiento diario"],
+        warranty: "Activación sujeta a disponibilidad del cupo.",
+        ytId: "5v2x8n4M7jQ", ytQuery: "Duolingo Super review",
+        priceCOP: 15000, duration: "12 meses"
+      },
+      {
+        name: "Spotify Premium", category: "musica", logo: "spotify", colors: ["#065f46", "#1db954"],
+        desc: "Música sin anuncios y descargas offline.",
+        longDesc: "Escucha tus playlists, álbumes y podcasts sin cortes, con saltos ilimitados y descargas sin conexión.",
+        features: ["Sin anuncios", "Saltos ilimitados", "Descargas offline", "Audio de calidad"],
+        warranty: "Soporte incluido durante el plan trimestral.",
+        ytId: "aQwE53yMZ88", ytQuery: "Spotify Premium funciones review español",
+        priceCOP: 15000, duration: "3 meses"
+      },
+      {
+        name: "Prime Video", category: "streaming", logo: "prime", colors: ["#0369a1", "#0284c7"],
+        desc: "Series y películas en HD y 4K.",
+        longDesc: "Disfruta series, películas y producciones originales en alta definición con opción de descarga según el plan.",
+        features: ["Estrenos y originales", "Calidad HD y 4K", "Descargas offline", "Garantía 6 meses"],
+        warranty: "Garantía y soporte durante los 6 meses indicados.",
+        ytId: "6r9t4y2W8vP", ytQuery: "Prime Video catalogo series peliculas review",
+        priceCOP: 18000, duration: "6 meses"
+      },
+      {
+        name: "Netflix", category: "streaming", logo: "netflix", colors: ["#450a0a", "#e50914"],
+        desc: "Catálogo de series y películas.",
+        longDesc: "Acceso a estrenos, películas y series en televisores, tablets y celulares con soporte rápido de DIGITALMASS.",
+        features: ["Calidad HD / 4K", "Estrenos semanales", "Perfiles organizados", "Soporte incluido"],
+        warranty: "Soporte durante los 30 días de suscripción.",
+        ytId: "GV3HUDMQ-F8", ytQuery: "Netflix estrenos series peliculas review",
+        priceCOP: 12000, duration: "30 días"
+      },
+      {
+        name: "Disney+", category: "streaming", logo: "disney", colors: ["#1e3a8a", "#2563eb"],
+        desc: "Disney, Pixar, Marvel, Star Wars y ESPN.",
+        longDesc: "Cine familiar, sagas de Marvel y Star Wars, documentales de National Geographic y deportes según disponibilidad.",
+        features: ["Disney, Pixar y Marvel", "Star Wars y NatGeo", "Deportes en vivo", "Calidad 4K UHD"],
+        warranty: "Soporte durante los 30 días de suscripción.",
+        ytId: "P7zW53OuvMg", ytQuery: "Disney Plus planes contenido review",
+        priceCOP: 10000, duration: "30 días"
+      },
+      {
+        name: "HBO Max", category: "streaming", logo: "max", colors: ["#172554", "#1d4ed8"],
+        desc: "Series icónicas, Warner Bros. y DC.",
+        longDesc: "Producciones originales, estrenos de cine y franquicias de Warner y DC en una suscripción mensual.",
+        features: ["Series originales", "Películas Warner / DC", "Audio envolvente", "Garantía 30 días"],
+        warranty: "Garantía durante los 30 días.",
+        ytId: "9k3j7h5G2fL", ytQuery: "Max streaming series peliculas review",
+        priceCOP: 10000, duration: "30 días"
+      },
+      {
+        name: "Crunchyroll", category: "streaming", logo: "crunchy", colors: ["#7c2d12", "#f47521"],
+        desc: "Anime sin anuncios y estrenos.",
+        longDesc: "Mira anime en simulcast sin publicidad, con subtítulos y doblajes seleccionados en calidad HD.",
+        features: ["Sin publicidad", "Estrenos simultáneos", "Subtitulado y doblado", "Calidad HD"],
+        warranty: "Soporte durante los 30 días.",
+        ytId: "2m6n8b4V9cX", ytQuery: "Crunchyroll anime mega fan review",
+        priceCOP: 18000, duration: "30 días"
+      },
+      {
+        name: "Combo Disney+ Premium + Prime", category: "combos", logo: "comboDP", colors: ["#1e40af", "#0ea5e9"],
+        desc: "Dos gigantes del streaming en un pago.",
+        longDesc: "Combina el catálogo familiar y deportivo de Disney+ Premium con las series y películas de Prime Video.",
+        features: ["Disney+ Premium", "Prime Video", "Ahorro en combo", "Entrega coordinada"],
+        warranty: "Soporte en ambas plataformas durante el periodo.",
+        ytId: "P7zW53OuvMg", ytQuery: "Disney Plus vs Prime Video streaming",
+        priceCOP: 20000, duration: "30 días"
+      },
+      {
+        name: "Combo Netflix + Crunchyroll", category: "combos", logo: "comboNC", colors: ["#9f1239", "#ea580c"],
+        desc: "Series, películas y anime.",
+        longDesc: "Alterna estrenos de Netflix con el catálogo completo de anime de Crunchyroll sin pagar por separado.",
+        features: ["Netflix 30 días", "Crunchyroll 30 días", "Entrega rápida", "Soporte incluido"],
+        warranty: "Soporte incluido en ambas plataformas.",
+        ytId: "GV3HUDMQ-F8", ytQuery: "Netflix anime Crunchyroll recomendados",
+        priceCOP: 23000, duration: "30 días"
+      },
+      {
+        name: "Combo Win Sports+ + DGO", category: "combos", logo: "comboWD", colors: ["#14532d", "#16a34a"],
+        desc: "Fútbol colombiano y TV en vivo.",
+        longDesc: "Sigue partidos y programación deportiva en vivo con Win Sports+ y DGO (confirma disponibilidad antes de transferir).",
+        features: ["Win Sports+", "DGO (Let's Go)", "Deportes en vivo", "Canales de TV"],
+        warranty: "Confirmar disponibilidad antes de realizar el pago.",
+        ytId: "4h8j2k6L9pZ", ytQuery: "Win Sports Colombia futbol en vivo",
+        priceCOP: 25000, duration: "30 días"
+      }
     ];
 
-    function pillHtml(key) {
-      const b = BRANDS[key] || BRANDS.combo;
-      return `<div class="brand-pill ${b.cls}">${b.label}</div>`;
-    }
     function fmtPrice(cop) {
       if (currency === "COP") return `$${cop.toLocaleString("es-CO")} COP`;
       const clp = Math.ceil(((cop / 3.5) * 1.025) / 500) * 500;
       return `$${clp.toLocaleString("es-CL")} CLP`;
     }
+
     function waUrl(name, dur, cop) {
       const txt = `Hola DIGITALMASS! Quiero: ${name} (${dur}) - ${fmtPrice(cop)}. Correo: ${EMAIL}`;
       return `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
     }
+
     function renderCatalog() {
       const list = filter === "all" ? products : products.filter(p => p.category === filter);
       document.getElementById("catalog-grid").innerHTML = list.map(p => `
         <article class="card" onclick="openModal('${p.name.replace(/'/g,"\\'")}')">
           <div>
-            <div class="card-top">${pillHtml(p.brand)}<span class="cat-pill">${p.category}</span></div>
+            <div class="card-top">
+              <div class="product-logo-box">${LOGOS[p.logo] || LOGOS.comboDP}</div>
+              <span class="cat-pill">${p.category}</span>
+            </div>
             <h4>${p.name}</h4>
             <p class="card-desc">${p.desc}</p>
-            <ul class="card-features">${p.features.map(f => `<li>✓ ${f}</li>`).join("")}</ul>
+            <ul class="card-features">${p.features.slice(0, 3).map(f => `<li>✓ ${f}</li>`).join("")}</ul>
           </div>
           <div class="card-footer">
             <div class="card-price"><strong>${fmtPrice(p.priceCOP)}</strong><span>${p.duration}</span></div>
@@ -384,13 +586,14 @@
       document.getElementById("spotlight-price").textContent = fmtPrice(28000);
       document.getElementById("spotlight-buy").href = waUrl("Google Gemini Plus", "12 meses", 28000);
     }
+
     function renderPayments() {
       document.getElementById("payment-box").innerHTML = `
-        <h3>Medios de pago</h3>
+        <h3>💳 Medios de pago</h3>
         <div class="bank-row">
-          <span class="bank-chip bank-nequi">Nequi · 322 605 2590</span>
-          <span class="bank-chip bank-estado">BancoEstado · 26382329</span>
-          <span class="bank-chip bank-tenpo">Tenpo · 111126382329</span>
+          <div class="bank-card">${BANKS.nequi}</div>
+          <div class="bank-card">${BANKS.estado}</div>
+          <div class="bank-card">${BANKS.tenpo}</div>
         </div>
         <div class="highlight-data">
           <strong>Titular:</strong> Mauro Andrés Santander Sánchez<br>
@@ -399,34 +602,54 @@
         </div>
       `;
     }
+
     function openModal(name) {
       const p = products.find(x => x.name === name);
       if (!p) return;
-      const q = encodeURIComponent(YT_SEARCH[p.name] || `${p.name} review`);
-      document.getElementById("modal-badge-wrap").innerHTML = pillHtml(p.brand);
+      const [c1, c2] = p.colors || ["#1d4ed8", "#9333ea"];
+      document.getElementById("modal-logo").innerHTML = `<div class="product-logo-box">${LOGOS[p.logo] || LOGOS.comboDP}</div>`;
+      document.getElementById("modal-cat").textContent = p.category;
       document.getElementById("modal-title").textContent = p.name;
-      document.getElementById("modal-desc").textContent = p.desc;
-      document.getElementById("modal-yt").src = `https://www.youtube.com/embed?listType=search&list=${q}`;
-      document.getElementById("modal-yt-link").href = `https://www.youtube.com/results?search_query=${q}`;
+
+      document.getElementById("modal-gallery").innerHTML = [
+        makeGalleryCard(c1, c2, p.name, p.duration + " • DIGITALMASS"),
+        makeGalleryCard(c2, "#0f172a", p.features[0] || "Acceso rápido", "Beneficio incluido"),
+        makeGalleryCard("#0f172a", c1, fmtPrice(p.priceCOP), "Garantía y soporte directo")
+      ].join("");
+
+      document.getElementById("modal-yt-iframe").src = `https://www.youtube.com/embed/${p.ytId}?rel=0`;
+      document.getElementById("modal-yt-watch").href = `https://www.youtube.com/watch?v=${p.ytId}`;
+      document.getElementById("modal-yt-search").href = `https://www.youtube.com/results?search_query=${encodeURIComponent(p.ytQuery)}`;
+
+      document.getElementById("modal-long-desc").textContent = p.longDesc;
+      document.getElementById("modal-features").innerHTML = p.features.map(f => `<li>✓ ${f}</li>`).join("");
+      document.getElementById("modal-warranty").textContent = p.warranty;
       document.getElementById("modal-price").textContent = fmtPrice(p.priceCOP);
+      document.getElementById("modal-dur").textContent = `Duración: ${p.duration}`;
       document.getElementById("modal-wa").href = waUrl(p.name, p.duration, p.priceCOP);
       document.getElementById("product-modal").classList.add("open");
     }
+
     function closeModal() {
-      document.getElementById("modal-yt").src = "";
+      document.getElementById("modal-yt-iframe").src = "";
       document.getElementById("product-modal").classList.remove("open");
     }
+
     function selectCurrency(c) {
       currency = c;
       document.querySelectorAll(".currency-btn").forEach(b => b.classList.toggle("active", b.dataset.currency === c));
       renderCatalog();
     }
+
     document.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => {
       filter = b.dataset.filter;
       document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
       b.classList.add("active");
       renderCatalog();
     }));
+
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
     renderCatalog();
     renderPayments();
     const n = (parseInt(localStorage.getItem("dm_v") || "156", 10) + 1);
