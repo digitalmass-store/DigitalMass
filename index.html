@@ -10,8 +10,8 @@
   <style>
     :root {
       --bg-dark: #060b19;
-      --bg-card: rgba(15, 23, 42, 0.72);
-      --border-glass: rgba(148, 163, 184, 0.16);
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --border-glass: rgba(148, 163, 184, 0.18);
       --cyan: #22d3ee;
       --purple: #a855f7;
       --coral: #fb7185;
@@ -19,10 +19,8 @@
       --text-muted: #94a3b8;
       --grad: linear-gradient(135deg, #22d3ee 0%, #a855f7 55%, #fb7185 100%);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
       font-family: 'Outfit', sans-serif;
       background-color: var(--bg-dark);
@@ -34,42 +32,31 @@
       line-height: 1.5;
       min-height: 100vh;
     }
-
     .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-
     .top-notice {
       background: rgba(34, 211, 238, 0.09);
       border-bottom: 1px solid rgba(34, 211, 238, 0.25);
-      color: #e2e8f0;
-      font-size: 0.85rem;
-      text-align: center;
-      padding: 8px 16px;
+      color: #e2e8f0; font-size: 0.85rem; text-align: center; padding: 8px 16px;
     }
     .top-notice a { color: var(--cyan); font-weight: 700; text-decoration: none; }
-
     header {
-      position: sticky; top: 0; z-index: 100;
-      backdrop-filter: blur(14px);
-      background: rgba(6, 11, 25, 0.82);
-      border-bottom: 1px solid var(--border-glass);
+      position: sticky; top: 0; z-index: 100; backdrop-filter: blur(14px);
+      background: rgba(6, 11, 25, 0.86); border-bottom: 1px solid var(--border-glass);
     }
-
     .nav-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-main); }
     .brand-logo {
-      width: 44px; height: 44px; display: grid; place-items: center;
-      border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-glass);
+      width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-glass);
     }
     .brand-text h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1; }
     .brand-text span { font-size: 0.68rem; color: var(--cyan); letter-spacing: 0.14em; font-weight: 600; }
-
     .nav-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .mail-chip, .visits-chip {
       text-decoration: none; color: var(--text-main); font-size: 0.84rem; font-weight: 600;
       padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-glass);
     }
     .visits-chip strong { color: var(--cyan); }
-
     .currency-switch {
       display: inline-flex; background: rgba(15, 23, 42, 0.9);
       border: 1px solid var(--border-glass); border-radius: 999px; padding: 4px; gap: 4px;
@@ -78,126 +65,113 @@
       border: none; background: transparent; color: var(--text-muted);
       font-family: inherit; font-weight: 600; font-size: 0.85rem; padding: 7px 14px; border-radius: 999px; cursor: pointer;
     }
-    .currency-btn.active { background: var(--grad); color: #fff; box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35); }
-
-    .hero { text-align: center; padding: 54px 0 36px; }
+    .currency-btn.active { background: var(--grad); color: #fff; }
+    .hero { text-align: center; padding: 48px 0 32px; }
     .badge {
       display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
-      color: var(--cyan); background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.28); margin-bottom: 18px;
+      color: var(--cyan); background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.28); margin-bottom: 16px;
     }
-    .hero h2 { font-size: clamp(2rem, 5vw, 3.3rem); font-weight: 800; line-height: 1.12; margin-bottom: 14px; }
+    .hero h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.12; margin-bottom: 12px; }
     .hero h2 .gradient-text { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { color: var(--text-muted); max-width: 680px; margin: 0 auto 28px; font-size: 1.05rem; }
+    .hero p { color: var(--text-muted); max-width: 680px; margin: 0 auto 24px; font-size: 1.02rem; }
     .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-
     .btn-primary, .btn-secondary {
-      display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 12px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px;
       font-weight: 700; font-size: 0.95rem; text-decoration: none; border: none; cursor: pointer; font-family: inherit;
-      transition: transform 0.2s ease;
     }
-    .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 8px 24px rgba(168, 85, 247, 0.32); }
+    .btn-primary { background: var(--grad); color: #fff; }
     .btn-secondary { background: rgba(255, 255, 255, 0.05); color: var(--text-main); border: 1px solid var(--border-glass); }
-    .btn-primary:hover, .btn-secondary:hover { transform: translateY(-2px); }
 
     .spotlight {
-      margin: 12px auto 44px;
+      margin: 12px auto 40px;
       background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(168, 85, 247, 0.14), rgba(251, 113, 133, 0.1));
-      border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 22px; padding: 28px;
+      border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 22px; padding: 26px;
       display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center;
     }
-    .spotlight-tag {
-      display: inline-block; font-size: 0.75rem; font-weight: 700; color: #fff;
-      background: var(--grad); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
-    }
-    .spotlight h3 { font-size: 1.85rem; font-weight: 800; margin-bottom: 8px; }
-    .spotlight p { color: #cbd5e1; margin-bottom: 14px; }
-    .spotlight ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-bottom: 18px; font-size: 0.92rem; }
-    .spotlight-price-box { background: rgba(6, 11, 25, 0.65); border: 1px solid var(--border-glass); border-radius: 18px; padding: 22px; text-align: center; }
-    .spotlight-price-box .label { color: var(--cyan); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; }
-    .spotlight-price-box .price { font-size: 2.35rem; font-weight: 800; margin: 6px 0; }
-    .spotlight-price-box .duration { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .spotlight-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; color: #fff; background: var(--grad); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .spotlight h3 { font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; }
+    .spotlight p { color: #cbd5e1; margin-bottom: 12px; }
+    .spotlight ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; font-size: 0.92rem; }
+    .spotlight-price-box { background: rgba(6, 11, 25, 0.7); border: 1px solid var(--border-glass); border-radius: 18px; padding: 22px; text-align: center; }
+    .spotlight-price-box .price { font-size: 2.3rem; font-weight: 800; margin: 6px 0; }
+    .spotlight-price-box .duration { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px; }
 
-    .section-title { text-align: center; font-size: 1.9rem; font-weight: 800; margin-bottom: 10px; }
-    .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem; }
-
-    .filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+    .section-title { text-align: center; font-size: 1.85rem; font-weight: 800; margin-bottom: 8px; }
+    .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 22px; font-size: 0.94rem; }
+    .filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
     .filter-btn {
-      background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border-glass); color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-glass); color: var(--text-muted);
       padding: 9px 18px; border-radius: 999px; font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
     }
-    .filter-btn:hover, .filter-btn.active { background: var(--grad); color: #fff; border-color: transparent; }
+    .filter-btn.active, .filter-btn:hover { background: var(--grad); color: #fff; border-color: transparent; }
 
-    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 20px; margin-bottom: 56px; }
-
-    @keyframes sheenSweep {
-      0% { transform: translateX(-140%) skewX(-20deg); }
-      100% { transform: translateX(260%) skewX(-20deg); }
-    }
-    @keyframes iconFloatPulse {
-      0%, 100% { transform: translateY(-2px) scale(1.06); }
-      50% { transform: translateY(-5px) scale(1.1); }
-    }
-
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 20px; margin-bottom: 52px; }
     .card {
-      position: relative; overflow: hidden; background: var(--bg-card); border: 1px solid var(--border-glass);
-      border-radius: 18px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
-      backdrop-filter: blur(10px); cursor: pointer;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+      background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 18px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card::after {
-      content: ""; position: absolute; top: 0; left: 0; width: 55%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
-      opacity: 0; pointer-events: none;
-    }
-    .card:hover { transform: translateY(-6px) scale(1.012); border-color: rgba(34, 211, 238, 0.55); box-shadow: 0 18px 36px rgba(2, 6, 23, 0.6); }
-    .card:hover::after { opacity: 1; animation: sheenSweep 0.85s ease forwards; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(34, 211, 238, 0.55); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 
-    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
-
-    .card-icon {
-      width: 96px; height: 52px; border-radius: 12px; padding: 6px 10px;
-      display: grid; place-items: center; background: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-      transition: transform 0.28s ease;
-      overflow: hidden;
+    .brand-pill {
+      height: 44px; min-width: 122px; padding: 0 12px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      font-weight: 800; font-size: 0.86rem; letter-spacing: 0.02em;
+      border: 1px solid rgba(255, 255, 255, 0.22); flex-shrink: 0;
     }
-    .card-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .card-icon.combo-badge {
-      background: linear-gradient(135deg, #22d3ee, #a855f7);
-      color: #fff; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.06em;
-    }
-    .card-icon.fallback-badge {
-      background: #0f172a; color: #22d3ee; font-weight: 800; font-size: 0.74rem; text-align: center;
-    }
-    .card:hover .card-icon { animation: iconFloatPulse 1.1s ease-in-out infinite; }
+    .brand-pill svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .b-gemini { background: #ffffff; color: #0f172a; }
+    .b-gpt { background: #10a37f; color: #ffffff; }
+    .b-office { background: #d83b01; color: #ffffff; }
+    .b-canva { background: linear-gradient(135deg, #00c4cc, #7d2ae8); color: #ffffff; }
+    .b-duolingo { background: #58cc02; color: #ffffff; }
+    .b-spotify { background: #1db954; color: #060b19; }
+    .b-prime { background: #00a8e1; color: #ffffff; }
+    .b-netflix { background: #141414; color: #e50914; }
+    .b-disney { background: #113ccf; color: #ffffff; }
+    .b-max { background: #002be7; color: #ffffff; }
+    .b-crunchy { background: #f47521; color: #ffffff; }
+    .b-combo { background: linear-gradient(135deg, #22d3ee, #a855f7); color: #ffffff; }
+    .b-sports { background: linear-gradient(135deg, #16a34a, #0f172a); color: #ffffff; }
 
     .cat-pill {
       font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
       padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); color: var(--cyan); border: 1px solid var(--border-glass);
     }
-
-    .card h4 { font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; }
-    .card-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 14px; }
-    .card-features { list-style: none; margin-bottom: 18px; font-size: 0.84rem; color: #cbd5e1; display: grid; gap: 5px; }
-
-    .card-footer { border-top: 1px solid var(--border-glass); padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .card-price strong { display: block; font-size: 1.35rem; font-weight: 800; color: #fff; }
+    .card h4 { font-size: 1.22rem; font-weight: 700; margin-bottom: 6px; }
+    .card-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 12px; }
+    .card-features { list-style: none; margin-bottom: 16px; font-size: 0.84rem; color: #cbd5e1; display: grid; gap: 4px; }
+    .card-footer {
+      border-top: 1px solid var(--border-glass); padding-top: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .card-price strong { display: block; font-size: 1.15rem; font-weight: 800; color: #fff; white-space: nowrap; }
     .card-price span { font-size: 0.78rem; color: var(--text-muted); }
-
     .buy-btn {
       background: var(--grad); color: #fff; text-decoration: none; font-size: 0.84rem; font-weight: 700;
-      padding: 9px 14px; border-radius: 10px; white-space: nowrap;
+      padding: 9px 14px; border-radius: 10px; white-space: nowrap; flex-shrink: 0;
     }
 
-    /* MODAL */
+    .info-grid, .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 48px; }
+    .info-box, .review-card { background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 18px; padding: 22px; }
+    .info-box h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--cyan); }
+    .info-box p, .info-box li { color: #cbd5e1; font-size: 0.92rem; }
+    .info-box ol { padding-left: 18px; display: grid; gap: 6px; }
+    .bank-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+    .bank-chip { padding: 8px 14px; border-radius: 12px; font-weight: 800; font-size: 0.88rem; }
+    .bank-nequi { background: #2e004f; color: #ff66b3; }
+    .bank-estado { background: #ff6600; color: #ffffff; }
+    .bank-tenpo { background: #00a8e8; color: #ffffff; }
+    .highlight-data { background: rgba(6, 11, 25, 0.75); border: 1px dashed rgba(34, 211, 238, 0.4); border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; line-height: 1.7; }
+
     .product-modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(8px);
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.84); backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center; padding: 20px; z-index: 300;
     }
     .product-modal-backdrop.open { display: flex; }
     .product-modal {
-      width: 100%; max-width: 740px; max-height: 92vh; overflow-y: auto;
+      width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
       background: #0b1329; border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 22px; padding: 24px;
       position: relative; display: grid; gap: 14px;
     }
@@ -205,114 +179,30 @@
       position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 999px;
       border: 1px solid var(--border-glass); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 1.1rem; cursor: pointer;
     }
-    .modal-media-tabs { display: flex; gap: 8px; flex-wrap: wrap; padding-right: 40px; }
-    .tab-btn {
-      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-glass); color: var(--text-muted);
-      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 0.84rem;
-    }
-    .tab-btn.active { background: var(--grad); color: #fff; border-color: transparent; }
-    .modal-panel { display: none; }
-    .modal-panel.active { display: block; }
-    .video-frame-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-glass); background: #020617; }
+    .video-frame-wrap { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #020617; }
     .video-frame-wrap iframe { width: 100%; height: 100%; border: 0; }
-    .yt-external-link { display: inline-block; margin-top: 8px; font-size: 0.84rem; color: var(--cyan); text-decoration: none; font-weight: 600; }
-    .reel-10s { background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(168, 85, 247, 0.22)); border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 14px; padding: 20px; }
-    .reel-stage { min-height: 130px; display: grid; gap: 8px; align-content: center; }
-    .reel-bar { height: 6px; background: rgba(255, 255, 255, 0.14); border-radius: 999px; overflow: hidden; margin-top: 14px; }
-    .reel-progress { height: 100%; width: 0%; background: var(--grad); transition: width 0.1s linear; }
-    .reel-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 0.82rem; color: #cbd5e1; }
+    .yt-link { color: var(--cyan); font-size: 0.86rem; font-weight: 700; text-decoration: none; }
 
-    .modal-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-    }
-    .modal-gallery img {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--border-glass);
-      background: #fff;
-    }
-
-    .modal-head { display: flex; align-items: center; gap: 14px; }
-    .modal-list { list-style: none; display: grid; gap: 6px; font-size: 0.92rem; color: #e2e8f0; }
-    .modal-note { font-size: 0.85rem; color: var(--cyan); background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.24); padding: 10px 14px; border-radius: 12px; }
-
-    /* MUESTRAS / PAGOS / RESEÑAS */
-    .shots-grid, .info-grid, .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 56px; }
-    .sample-img-card { background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 18px; overflow: hidden; }
-    .sample-img-card img { width: 100%; height: 170px; object-fit: cover; display: block; }
-    .sample-img-caption { padding: 12px 14px; font-size: 0.85rem; color: #cbd5e1; }
-
-    .receipt-mockup { background: #f8fafc; color: #0f172a; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
-    .receipt-header { display: flex; justify-content: space-between; border-bottom: 1px dashed #cbd5e1; padding-bottom: 8px; font-size: 0.78rem; font-weight: 700; color: #334155; }
-    .demo-tag { background: #e2e8f0; padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; text-transform: uppercase; }
-    .receipt-amount { font-size: 1.55rem; font-weight: 800; }
-    .receipt-meta { font-size: 0.82rem; color: #475569; display: grid; gap: 4px; }
-
-    .info-box { background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 18px; padding: 24px; }
-    .info-box h3 { font-size: 1.2rem; margin-bottom: 12px; color: var(--cyan); }
-    .info-box p, .info-box li { color: #cbd5e1; font-size: 0.92rem; }
-    .info-box ol { padding-left: 18px; display: grid; gap: 6px; margin-top: 8px; }
-
-    .bank-badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
-    .bank-badge {
-      display: flex; align-items: center; gap: 12px;
-      background: rgba(6, 11, 25, 0.9); border: 1px solid rgba(34, 211, 238, 0.25);
-      border-radius: 14px; padding: 12px 14px;
-    }
-    .bank-badge img {
-      width: 58px; height: 42px; object-fit: contain;
-      border-radius: 10px; background: #ffffff; padding: 4px; flex-shrink: 0;
-    }
-    .bank-badge strong { display: block; font-size: 0.92rem; color: #fff; }
-    .bank-badge span { display: block; font-size: 0.78rem; color: var(--text-muted); }
-
-    .highlight-data { background: rgba(6, 11, 25, 0.75); border: 1px dashed rgba(34, 211, 238, 0.4); border-radius: 12px; padding: 12px 14px; margin-top: 12px; font-weight: 600; line-height: 1.75; }
-
-    .review-card { background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-    .review-top { display: flex; justify-content: space-between; gap: 8px; }
-    .stars { color: #fbbf24; letter-spacing: 2px; }
-    .review-tag { font-size: 0.72rem; color: var(--cyan); background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.25); padding: 2px 8px; border-radius: 999px; font-weight: 600; }
-    .review-card blockquote { color: #e2e8f0; font-size: 0.94rem; font-style: italic; }
-    .review-author { font-size: 0.82rem; color: var(--cyan); font-weight: 700; }
-
-    footer { border-top: 1px solid var(--border-glass); padding: 28px 0 42px; text-align: center; color: var(--text-muted); font-size: 0.86rem; }
+    footer { border-top: 1px solid var(--border-glass); padding: 26px 0 40px; text-align: center; color: var(--text-muted); font-size: 0.86rem; }
     footer a { color: var(--cyan); text-decoration: none; }
-    .footer-meta { margin-top: 8px; display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
-
     .float-wa {
       position: fixed; right: 20px; bottom: 20px; background: #25d366; color: #fff; font-weight: 700;
-      text-decoration: none; padding: 12px 18px; border-radius: 999px; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35); z-index: 99;
+      text-decoration: none; padding: 12px 18px; border-radius: 999px; z-index: 99;
     }
-
-    @media (max-width: 768px) {
-      .spotlight { grid-template-columns: 1fr; }
-      .nav-bar { justify-content: center; }
-    }
+    @media (max-width: 768px) { .spotlight { grid-template-columns: 1fr; } .nav-bar { justify-content: center; } }
   </style>
 </head>
 <body>
-
   <div class="top-notice">
-    🌍 Atención desde el exterior: consultas, comprobantes y soporte directo en
-    <a href="mailto:digitalmassco@gmail.com">digitalmassco@gmail.com</a>
+    Atención desde el exterior: <a href="mailto:digitalmassco@gmail.com">digitalmassco@gmail.com</a>
   </div>
 
   <header>
     <div class="container nav-bar">
       <a href="#" class="brand">
         <div class="brand-logo" aria-hidden="true">
-          <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
-            <defs>
-              <linearGradient id="dmGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#22d3ee"/><stop offset="55%" stop-color="#a855f7"/><stop offset="100%" stop-color="#fb7185"/>
-              </linearGradient>
-            </defs>
-            <path d="M32 6L35.5 14.5L44 18L35.5 21.5L32 30L28.5 21.5L20 18L28.5 14.5L32 6Z" fill="url(#dmGrad)"/>
-            <path d="M12 52V24L32 40L52 24V52H44V39L32 49L20 39V52H12Z" fill="url(#dmGrad)"/>
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <path d="M12 52V24L32 40L52 24V52H44V39L32 49L20 39V52H12Z" fill="#22d3ee"/>
           </svg>
         </div>
         <div class="brand-text">
@@ -320,13 +210,12 @@
           <span>SUSCRIPCIONES • IA • SOFTWARE</span>
         </div>
       </a>
-
       <div class="nav-right">
-        <span class="visits-chip">👁️ Visitas: <strong id="visit-counter-header">...</strong></span>
-        <a class="mail-chip" href="mailto:digitalmassco@gmail.com">✉️ digitalmassco@gmail.com</a>
+        <span class="visits-chip">Visitas: <strong id="visit-counter-header">...</strong></span>
+        <a class="mail-chip" href="mailto:digitalmassco@gmail.com">digitalmassco@gmail.com</a>
         <div class="currency-switch">
-          <button class="currency-btn active" data-currency="COP" onclick="selectCurrency('COP')">🇨🇴 COP</button>
-          <button class="currency-btn" data-currency="CLP" onclick="selectCurrency('CLP')">🇨🇱 CLP</button>
+          <button class="currency-btn active" data-currency="COP" onclick="selectCurrency('COP')">COP</button>
+          <button class="currency-btn" data-currency="CLP" onclick="selectCurrency('CLP')">CLP</button>
         </div>
       </div>
     </div>
@@ -334,40 +223,38 @@
 
   <main class="container">
     <section class="hero">
-      <span class="badge">PRODUCTOS DIGITALES • ENTREGA RÁPIDA • GARANTÍA</span>
+      <span class="badge">PRODUCTOS DIGITALES • ENTREGA RÁPIDA</span>
       <h2>Todo tu mundo digital en <span class="gradient-text">un solo lugar</span></h2>
-      <p>Inteligencia Artificial, Streaming, Música, Diseño y Software al mejor precio. Haz clic en cualquier producto para ver su video, reel de 10 segundos, galería de imágenes y descripción completa.</p>
+      <p>Haz clic en cualquier tarjeta para ver su video y detalles.</p>
       <div class="hero-actions">
         <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
-        <a href="mailto:digitalmassco@gmail.com?subject=Consulta%20DIGITALMASS" class="btn-secondary">Escribir por Correo</a>
         <a href="https://wa.me/573128827585?text=Hola%20DIGITALMASS%2C%20quiero%20consultar%20disponibilidad" target="_blank" rel="noopener" class="btn-secondary">WhatsApp</a>
       </div>
     </section>
 
     <section class="spotlight">
       <div>
-        <span class="spotlight-tag">⭐ MÁS VENDIDO</span>
+        <span class="spotlight-tag">MÁS VENDIDO</span>
         <h3>Google Gemini Plus (12 Meses)</h3>
-        <p>Potencia tu estudio, trabajo y proyectos con la IA avanzada de Google y almacenamiento en la nube.</p>
+        <p>IA avanzada de Google + 400 GB en la nube.</p>
         <ul>
-          <li>✅ IA avanzada de Google</li>
-          <li>✅ 400 GB en la nube</li>
-          <li>✅ Integración Gmail, Drive y Fotos</li>
-          <li>✅ Soporte y entrega inmediata</li>
+          <li>IA avanzada de Google</li>
+          <li>400 GB en la nube</li>
+          <li>Gmail, Drive y Fotos</li>
+          <li>Soporte directo</li>
         </ul>
       </div>
       <div class="spotlight-price-box">
-        <div class="label">PRECIO ESPECIAL</div>
         <div class="price" id="spotlight-price">$28.000 COP</div>
-        <div class="duration">Pago único • 12 meses de acceso</div>
-        <button type="button" class="btn-primary" style="width:100%; justify-content:center; margin-bottom:8px;" onclick="openProductModalByName('Google Gemini Plus')">Ver Video y Detalles</button>
+        <div class="duration">12 meses de acceso</div>
+        <button type="button" class="btn-primary" style="width:100%; justify-content:center; margin-bottom:8px;" onclick="openModal('Google Gemini Plus')">Ver Video</button>
         <a id="spotlight-buy" href="#" target="_blank" rel="noopener" class="btn-secondary" style="width:100%; justify-content:center;">Pedir por WhatsApp</a>
       </div>
     </section>
 
     <section id="catalogo">
       <h2 class="section-title">Nuestro Catálogo</h2>
-      <p class="section-subtitle">⚠️ Haz clic en cualquier tarjeta para abrir su video, demo de 10 segundos, galería de imágenes y descripción completa.</p>
+      <p class="section-subtitle">Haz clic en cualquier tarjeta para abrir su video y detalles.</p>
       <div class="filters">
         <button class="filter-btn active" data-filter="all">Todos</button>
         <button class="filter-btn" data-filter="ia">IA</button>
@@ -379,123 +266,32 @@
       <div class="catalog-grid" id="catalog-grid"></div>
     </section>
 
-    <section>
-      <h2 class="section-title">Imágenes de Muestra</h2>
-      <p class="section-subtitle">Referencias visuales de interfaces por categoría (vía web/CDN).</p>
-      <div class="shots-grid">
-        <div class="sample-img-card">
-          <img src="https://amber.de/uploads/nextcloud_ki_assistent_44f42e52f7.webp" alt="Muestra de asistente de IA y nube" loading="lazy" referrerpolicy="no-referrer">
-          <div class="sample-img-caption">IA y almacenamiento en la nube</div>
-        </div>
-        <div class="sample-img-card">
-          <img src="https://cdn.dribbble.com/userupload/27648015/file/original-95500adf6a6d4354f5262212485459ad.png?format=webp&resize=400x300&vertical=center" alt="Muestra de interfaz de streaming en TV" loading="lazy" referrerpolicy="no-referrer">
-          <div class="sample-img-caption">Streaming en TV y dispositivos</div>
-        </div>
-        <div class="sample-img-card">
-          <img src="https://cdn.dribbble.com/userupload/45820136/file/cf6f006dce5ef699468058357f76328a.png" alt="Muestra de reproductor de música móvil" loading="lazy" referrerpolicy="no-referrer">
-          <div class="sample-img-caption">Música y reproducción continua</div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title">Comprobantes de Referencia</h2>
-      <p class="section-subtitle">Tarjetas ilustrativas de demostración con datos enmascarados (no son comprobantes oficiales ni transacciones reales).</p>
-      <div class="shots-grid">
-        <div class="receipt-mockup">
-          <div class="receipt-header"><span>Comprobante · Colombia</span><span class="demo-tag">Ejemplo ilustrativo</span></div>
-          <div class="receipt-amount">$28.000 COP</div>
-          <div class="receipt-meta"><div>Concepto: Google Gemini Plus (12 meses)</div><div>Destino: Nequi · 322 *** 2590</div><div>Ref. demo: DM-DEMO-1042</div></div>
-        </div>
-        <div class="receipt-mockup">
-          <div class="receipt-header"><span>Comprobante · Chile</span><span class="demo-tag">Ejemplo ilustrativo</span></div>
-          <div class="receipt-amount">$8.500 CLP</div>
-          <div class="receipt-meta"><div>Concepto: Spotify Premium (3 meses)</div><div>Destino: CuentaRUT · 2638****</div><div>Ref. demo: DM-DEMO-2088</div></div>
-        </div>
-        <div class="receipt-mockup">
-          <div class="receipt-header"><span>Comprobante · Combos</span><span class="demo-tag">Ejemplo ilustrativo</span></div>
-          <div class="receipt-amount">$25.000 COP</div>
-          <div class="receipt-meta"><div>Concepto: Combo Win Sports+ + DGO</div><div>Destino: Transferencia verificada</div><div>Ref. demo: DM-DEMO-3019</div></div>
-        </div>
-      </div>
-    </section>
-
     <section class="info-grid">
       <div class="info-box" id="payment-box"></div>
       <div class="info-box">
-        <h3>📩 ¿Cómo activar tu pedido?</h3>
+        <h3>Cómo activar tu pedido</h3>
         <ol>
-          <li>Elige tu producto o combo y confirma disponibilidad por WhatsApp o a <strong>digitalmassco@gmail.com</strong>.</li>
-          <li>Realiza el pago según tu país (Colombia o Chile).</li>
-          <li>Envía tu <strong>comprobante</strong>, <strong>nombre completo</strong> y <strong>correo electrónico</strong>.</li>
+          <li>Confirma disponibilidad por WhatsApp o <strong>digitalmassco@gmail.com</strong>.</li>
+          <li>Realiza el pago en COP (Colombia) o CLP (Chile).</li>
+          <li>Envía comprobante, nombre y correo.</li>
           <li>Recibe tus accesos y garantía.</li>
         </ol>
       </div>
     </section>
-
-    <section>
-      <h2 class="section-title">Reseñas de Clientes</h2>
-      <p class="section-subtitle">Experiencias compartidas por compradores y familia.</p>
-      <div class="reviews-grid">
-        <article class="review-card"><div><div class="review-top"><div class="stars">★★★★★</div><span class="review-tag">Familia</span></div><blockquote>“Excelente servicio, muy rápido y confiable. Todo funciona perfecto y con excelente acompañamiento.”</blockquote></div><div class="review-author">— Reseña de tu tía</div></article>
-        <article class="review-card"><div><div class="review-top"><div class="stars">★★★★★</div><span class="review-tag">IA · 12 meses</span></div><blockquote>“Activé Gemini Plus en pocos minutos y me guiaron con el enlace y el correo sin enredos.”</blockquote></div><div class="review-author">— Camilo R. · Yumbo, Valle</div></article>
-        <article class="review-card"><div><div class="review-top"><div class="stars">★★★★★</div><span class="review-tag">Chile · CLP</span></div><blockquote>“Pagué desde Chile sin complicaciones y el combo deportivo quedó funcionando el mismo día.”</blockquote></div><div class="review-author">— Valentina M. · Santiago, Chile</div></article>
-      </div>
-    </section>
   </main>
 
-  <div class="product-modal-backdrop" id="product-modal" role="dialog" aria-modal="true" onclick="handleBackdropClick(event)">
+  <div class="product-modal-backdrop" id="product-modal" onclick="if(event.target.id==='product-modal')closeModal()">
     <div class="product-modal">
-      <button type="button" class="modal-close" aria-label="Cerrar" onclick="closeProductModal()">✕</button>
-      <div class="modal-media-tabs">
-        <button type="button" class="tab-btn active" onclick="switchModalTab('video')">🎬 Video (YouTube)</button>
-        <button type="button" class="tab-btn" onclick="switchModalTab('reel')">⏱️ Reel 10s (Demo)</button>
-        <button type="button" class="tab-btn" onclick="switchModalTab('img')">🖼️ Imágenes</button>
+      <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modal-badge-wrap"></div>
+      <h3 id="modal-title" style="font-size:1.45rem;"></h3>
+      <p id="modal-desc" style="color:#cbd5e1;"></p>
+      <div class="video-frame-wrap">
+        <iframe id="modal-yt" src="" allowfullscreen loading="lazy"></iframe>
       </div>
-
-      <div id="modal-panel-video" class="modal-panel active">
-        <div class="video-frame-wrap">
-          <iframe id="modal-yt-iframe" src="" title="Video de muestra" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <a id="modal-yt-link" href="#" target="_blank" rel="noopener" class="yt-external-link">Abrir video en YouTube ↗</a>
-      </div>
-
-      <div id="modal-panel-reel" class="modal-panel">
-        <div class="reel-10s">
-          <div class="reel-stage">
-            <span class="cat-pill" style="width:max-content;">DIGITALMASS • DEMO 10S</span>
-            <h4 id="reel-headline">Cargando preview...</h4>
-            <p id="reel-sub" style="color:#cbd5e1; font-size:0.9rem;">Duración · Precio</p>
-          </div>
-          <div class="reel-bar"><div id="reel-progress" class="reel-progress"></div></div>
-          <div class="reel-footer">
-            <span id="reel-timer">00:00.0 / 00:10.0</span>
-            <button type="button" class="btn-secondary" style="padding:6px 12px; font-size:0.8rem;" onclick="restartReel10s()">Repetir 10s</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="modal-panel-img" class="modal-panel">
-        <div id="modal-gallery" class="modal-gallery"></div>
-      </div>
-
-      <div class="modal-head">
-        <div class="card-icon" id="modal-icon"></div>
-        <div>
-          <span class="cat-pill" id="modal-category"></span>
-          <h3 id="modal-title" style="font-size:1.5rem; margin-top:4px;"></h3>
-        </div>
-      </div>
-
-      <p id="modal-long-desc" style="color:#cbd5e1; font-size:0.96rem;"></p>
-      <ul class="modal-list" id="modal-features"></ul>
-      <div class="modal-note" id="modal-warranty"></div>
-
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-top:1px solid var(--border-glass); padding-top:14px;">
-        <div>
-          <strong id="modal-price" style="font-size:1.5rem; color:#fff;"></strong>
-          <span id="modal-duration" style="display:block; font-size:0.85rem; color:var(--text-muted);"></span>
-        </div>
+      <a id="modal-yt-link" href="#" target="_blank" rel="noopener" class="yt-link">Abrir en YouTube ↗</a>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-top:1px solid var(--border-glass); padding-top:12px;">
+        <strong id="modal-price" style="font-size:1.35rem;"></strong>
         <a id="modal-wa" href="#" target="_blank" rel="noopener" class="btn-primary">Pedir por WhatsApp</a>
       </div>
     </div>
@@ -503,303 +299,140 @@
 
   <footer>
     <div class="container">
-      <p><strong>DIGITALMASS</strong> • Suscripciones, IA y Software (Atención desde el exterior)</p>
-      <p>Correo: <a href="mailto:digitalmassco@gmail.com">digitalmassco@gmail.com</a> • WhatsApp: +57 312 882 7585</p>
-      <div class="footer-meta">
-        <span>👁️ Visitas registradas: <strong id="visit-counter-footer">...</strong></span>
-        <span id="visit-counter-mode">Modo local (navegador)</span>
-      </div>
+      <p><strong>DIGITALMASS</strong> • <a href="mailto:digitalmassco@gmail.com">digitalmassco@gmail.com</a> • +57 312 882 7585</p>
+      <p style="margin-top:6px;">Visitas: <strong id="visit-counter-footer">...</strong></p>
     </div>
   </footer>
 
-  <a class="float-wa" href="https://wa.me/573128827585?text=Hola%20DIGITALMASS%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20productos" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="float-wa" href="https://wa.me/573128827585" target="_blank" rel="noopener">WhatsApp</a>
 
   <script>
-    const WHATSAPP_NUMBER = "573128827585";
-    const CONTACT_EMAIL = "digitalmassco@gmail.com";
-    const COP_PER_CLP_BASE = 3.5;
-    const COP_PER_CLP_CHILE_IP = 3.6;
-    const CHILE_SURCHARGE = 1.025;
-    const BASE_VISITS_SEED = 120;
+    const WA = "573128827585";
+    const EMAIL = "digitalmassco@gmail.com";
+    let currency = "COP", filter = "all";
 
-    // URLs externas públicas (sin carpeta local ni archivos en el PC)
-    const BANK_LOGOS = {
-      nequi: "https://brandemia.org/contenido/subidas/2023/10/nequi-nuevo-logotipo.jpg",
-      bancoEstado: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Logo_BancoEstado.svg/640px-Logo_BancoEstado.svg.png",
-      tenpo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Logotipo_Tenpo.svg/640px-Logotipo_Tenpo.svg.png"
+    const BRANDS = {
+      gemini:   { cls: "b-gemini",   label: "Gemini+" },
+      gpt:      { cls: "b-gpt",      label: "ChatGPT" },
+      office:   { cls: "b-office",   label: "Office 365" },
+      canva:    { cls: "b-canva",    label: "Canva" },
+      duolingo: { cls: "b-duolingo", label: "Duolingo" },
+      spotify:  { cls: "b-spotify",  label: "Spotify" },
+      prime:    { cls: "b-prime",    label: "Prime Video" },
+      netflix:  { cls: "b-netflix",  label: "NETFLIX" },
+      disney:   { cls: "b-disney",   label: "Disney+" },
+      max:      { cls: "b-max",      label: "MAX" },
+      crunchy:  { cls: "b-crunchy",  label: "Crunchyroll" },
+      combo:    { cls: "b-combo",    label: "COMBO" },
+      sports:   { cls: "b-sports",   label: "Win+ & DGO" }
     };
 
-    const BRAND_LOGOS = {
-      gemini: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Google_Gemini_logo_2025.svg/640px-Google_Gemini_logo_2025.svg.png",
-      gpt: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/ChatGPT_logo.svg/512px-ChatGPT_logo.svg.png",
-      office: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Microsoft_365_%282022%29.svg/512px-Microsoft_365_%282022%29.svg.png",
-      canva: "https://static.vecteezy.com/system/resources/previews/056/850/847/non_2x/canva-app-logo-on-a-transparent-background-free-png.png",
-      duolingo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Duolingo_logo.svg/512px-Duolingo_logo.svg.png",
-      spotify: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Spotify_App_Logo.svg/512px-Spotify_App_Logo.svg.png",
-      prime: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Amazon_Prime_Video_logo.svg/640px-Amazon_Prime_Video_logo.svg.png",
-      netflix: "https://images.ctfassets.net/4cd45et68cgf/Rx83JoRDMkYNlMC9MKzcB/2b14d5a59fc3937afd3f03191e19502d/Netflix-Symbol.png?w=700&h=456",
-      disney: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/640px-Disney%2B_logo.svg.png",
-      max: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/HBO_Max_%282025%29.svg/640px-HBO_Max_%282025%29.svg.png",
-      crunchy: "https://upload.wikimedia.org/wikipedia/commons/8/85/Crunchyroll_2024_stacked.svg"
+    const YT_SEARCH = {
+      "Google Gemini Plus": "Google Gemini Advanced AI overview",
+      "ChatGPT Go": "ChatGPT tutorial review",
+      "Spotify Premium": "Spotify Premium features",
+      "Disney+": "Disney Plus trailer",
+      "Combo Win Sports+ + DGO": "Win Sports Colombia futbol"
     };
-
-    const GALLERY_BY_CAT = {
-      ia: [
-        "https://amber.de/uploads/nextcloud_ki_assistent_44f42e52f7.webp",
-        BRAND_LOGOS.gemini
-      ],
-      streaming: [
-        "https://cdn.dribbble.com/userupload/27648015/file/original-95500adf6a6d4354f5262212485459ad.png?format=webp&resize=400x300&vertical=center",
-        BRAND_LOGOS.netflix
-      ],
-      musica: [
-        "https://cdn.dribbble.com/userupload/45820136/file/cf6f006dce5ef699468058357f76328a.png",
-        BRAND_LOGOS.spotify
-      ],
-      software: [
-        "https://amber.de/uploads/nextcloud_ki_assistent_44f42e52f7.webp",
-        BRAND_LOGOS.office
-      ],
-      combos: [
-        "https://cdn.dribbble.com/userupload/27648015/file/original-95500adf6a6d4354f5262212485459ad.png?format=webp&resize=400x300&vertical=center",
-        BRAND_LOGOS.disney
-      ]
-    };
-
-    function handleLogoFallback(imgEl, label) {
-      imgEl.onerror = null;
-      const box = imgEl.parentElement;
-      if (box) {
-        box.classList.add("fallback-badge");
-        box.textContent = label;
-      }
-    }
-
-    function logoImg(key, alt) {
-      if (!BRAND_LOGOS[key]) {
-        return `<div class="card-icon combo-badge">COMBO</div>`;
-      }
-      const shortLabel = alt.split(" ")[0].toUpperCase();
-      return `<div class="card-icon"><img src="${BRAND_LOGOS[key]}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer" onerror="handleLogoFallback(this, '${shortLabel}')" /></div>`;
-    }
-
-    const PRODUCT_VIDEOS = {
-      "Google Gemini Plus": "Z3lqOEM6Zig",
-      "ChatGPT Go": "DqJv5m-Tr6s",
-      "Spotify Premium": "aQwE53yMZ88",
-      "Disney+": "P7zW53OuvMg",
-      "Combo Disney+ Premium + Prime": "P7zW53OuvMg",
-      "Combo Win Sports+ + DGO": "P7zW53OuvMg"
-    };
-    const DEFAULT_YT_ID = "Z3lqOEM6Zig";
-
-    let currentCurrency = "COP", isChileIp = false, currentFilter = "all", reelInterval = null, activeReelProduct = null;
 
     const products = [
-      { name: "Google Gemini Plus", category: "ia", logoKey: "gemini", desc: "IA avanzada de Google + 400 GB en la nube.", longDesc: "Acceso anual a funciones avanzadas de IA de Google con 400 GB de almacenamiento en la nube, opción de compartir familiar (hasta 5 cuentas según disponibilidad) y activación por enlace/correo.", features: ["IA avanzada", "400 GB almacenamiento", "Gmail, Drive y Fotos"], warranty: "Revisar garantía vigente al confirmar (en planes promocionales suele cubrir un tramo inicial tras activar).", priceCOP: 28000, duration: "12 meses" },
-      { name: "ChatGPT Go", category: "ia", logoKey: "gpt", desc: "Asistente de IA ideal para estudio, trabajo y redacción.", longDesc: "Paquete trimestral enfocado en redacción, análisis, traducción, estudio y apoyo en programación con entrega rápida y soporte directo.", features: ["Redacción y análisis", "Traducción y estudio", "Soporte incluido"], warranty: "Entrega rápida y soporte por WhatsApp o correo.", priceCOP: 35000, duration: "3 meses" },
-      { name: "Office 365", category: "software", logoKey: "office", desc: "Productividad completa para PC, Mac y móvil.", longDesc: "Suite completa con Word, Excel, PowerPoint, Outlook y respaldo en nube para PC, Mac y móvil con activación asistida.", features: ["Word, Excel y PowerPoint", "Outlook y OneDrive", "Activación garantizada"], warranty: "Activación asistida y soporte durante el periodo contratado.", priceCOP: 13000, duration: "12 meses" },
-      { name: "Canva Pro", category: "software", logoKey: "canva", desc: "Diseña como un profesional sin límites.", longDesc: "Plantillas premium, eliminación de fondos, kits de marca y recursos para piezas de redes, catálogos o presentaciones.", features: ["Plantillas premium", "Quitafondos automático", "Banco de imágenes"], warranty: "Acceso con soporte ante incidencias.", priceCOP: 20000, duration: "12 meses" },
-      { name: "Duolingo", category: "software", logoKey: "duolingo", desc: "Aprende inglés y otros idiomas sin anuncios.", longDesc: "Práctica diaria sin anuncios, repasos continuos y acceso a idiomas en móvil/web sujeto a disponibilidad.", features: ["Vidas ilimitadas", "Sin publicidad", "Todos los idiomas"], warranty: "Activación sujeta a disponibilidad del cupo.", priceCOP: 15000, duration: "12 meses" },
-      { name: "Spotify Premium", category: "musica", logoKey: "spotify", desc: "Música ilimitada sin anuncios y offline.", longDesc: "Reproducción sin cortes, saltos ilimitados, descargas sin conexión y audio de alta calidad.", features: ["Saltos ilimitados", "Descargas offline", "Alta calidad de audio"], warranty: "Garantía según condiciones del plan trimestral.", priceCOP: 15000, duration: "3 meses" },
-      { name: "Prime Video", category: "streaming", logoKey: "prime", desc: "Series y películas originales en HD y 4K.", longDesc: "Series, películas y producciones originales en HD/4K con opción de descarga offline (hasta 3 pantallas según el plan) y soporte rápido.", features: ["Estrenos y originales", "Descargas offline", "Garantía 6 meses"], warranty: "Soporte y garantía durante el periodo indicado.", priceCOP: 18000, duration: "6 meses" },
-      { name: "Netflix", category: "streaming", logoKey: "netflix", desc: "El catálogo más grande de series y películas.", longDesc: "Catálogo amplio de series, películas y documentales en calidad compatible con tu dispositivo.", features: ["Calidad HD / 4K", "Estrenos constantes", "Soporte incluido"], warranty: "Soporte durante los 30 días de suscripción.", priceCOP: 12000, duration: "30 días" },
-      { name: "Disney+", category: "streaming", logoKey: "disney", desc: "Disney, Pixar, Marvel, Star Wars, NatGeo y ESPN.", longDesc: "Estrenos de Disney, Pixar, Marvel, Star Wars, National Geographic y deportes según disponibilidad regional.", features: ["Calidad 4K UHD", "Deportes en vivo", "Para toda la familia"], warranty: "Soporte durante los 30 días de suscripción.", priceCOP: 10000, duration: "30 días" },
-      { name: "HBO Max", category: "streaming", logoKey: "max", desc: "Series icónicas, Warner Bros. y Universo DC.", longDesc: "Cine de estudio, series originales y producciones de Warner/DC en suscripción mensual.", features: ["Estrenos de cine", "Audio envolvente", "Garantía 30 días"], warranty: "Garantía durante los 30 días.", priceCOP: 10000, duration: "30 días" },
-      { name: "Crunchyroll", category: "streaming", logoKey: "crunchy", desc: "El mejor anime sin anuncios y estrenos simultáneos.", longDesc: "Anime sin publicidad con subtítulos y doblajes seleccionados en calidad HD.", features: ["Sin publicidad", "Subtitulado y doblado", "Calidad HD"], warranty: "Soporte durante los 30 días.", priceCOP: 18000, duration: "30 días" },
-      { name: "Combo Disney+ Premium + Prime", category: "combos", logoKey: "combo", desc: "Dos gigantes del streaming en un solo pago.", longDesc: "Cine familiar y series originales en un solo pago mensual con entrega coordinada.", features: ["Disney+ Premium", "Prime Video", "Ahorro garantizado"], warranty: "Entrega coordinada por WhatsApp o correo.", priceCOP: 20000, duration: "30 días" },
-      { name: "Combo Netflix + Crunchyroll", category: "combos", logoKey: "combo", desc: "Series, películas y todo el anime en un combo.", longDesc: "Entretenimiento general y anime sin anuncios en un paquete combinado.", features: ["Netflix 30 días", "Crunchyroll 30 días", "Entrega rápida"], warranty: "Soporte incluido en ambas plataformas.", priceCOP: 23000, duration: "30 días" },
-      { name: "Combo Win Sports+ + DGO", category: "combos", logoKey: "combo", desc: "Fútbol colombiano y TV en vivo en un solo paquete.", longDesc: "Fútbol colombiano y televisión en vivo en un solo pedido (confirma disponibilidad antes de transferir).", features: ["Win Sports+", "DGO (Let's Go)", "Deportes en vivo"], warranty: "Confirmar disponibilidad antes de realizar el pago.", priceCOP: 25000, duration: "30 días" }
+      { name: "Google Gemini Plus", category: "ia", brand: "gemini", desc: "IA avanzada de Google + 400 GB en la nube.", features: ["IA avanzada", "400 GB almacenamiento", "Gmail, Drive y Fotos"], priceCOP: 28000, duration: "12 meses" },
+      { name: "ChatGPT Go", category: "ia", brand: "gpt", desc: "Asistente de IA para estudio, trabajo y redacción.", features: ["Redacción y análisis", "Traducción y estudio", "Soporte incluido"], priceCOP: 35000, duration: "3 meses" },
+      { name: "Office 365", category: "software", brand: "office", desc: "Productividad completa para PC, Mac y móvil.", features: ["Word, Excel y PowerPoint", "Outlook y OneDrive", "Activación garantizada"], priceCOP: 13000, duration: "12 meses" },
+      { name: "Canva Pro", category: "software", brand: "canva", desc: "Diseña sin límites con plantillas y kits.", features: ["Plantillas premium", "Quitafondos automático", "Banco de imágenes"], priceCOP: 20000, duration: "12 meses" },
+      { name: "Duolingo", category: "software", brand: "duolingo", desc: "Idiomas sin anuncios y práctica diaria.", features: ["Vidas ilimitadas", "Sin publicidad", "Todos los idiomas"], priceCOP: 15000, duration: "12 meses" },
+      { name: "Spotify Premium", category: "musica", brand: "spotify", desc: "Música sin anuncios y descargas offline.", features: ["Saltos ilimitados", "Descargas offline", "Alta calidad"], priceCOP: 15000, duration: "3 meses" },
+      { name: "Prime Video", category: "streaming", brand: "prime", desc: "Series y películas en HD y 4K.", features: ["Estrenos y originales", "Descargas offline", "Garantía 6 meses"], priceCOP: 18000, duration: "6 meses" },
+      { name: "Netflix", category: "streaming", brand: "netflix", desc: "Catálogo de series y películas.", features: ["Calidad HD / 4K", "Estrenos constantes", "Soporte incluido"], priceCOP: 12000, duration: "30 días" },
+      { name: "Disney+", category: "streaming", brand: "disney", desc: "Disney, Pixar, Marvel, Star Wars y ESPN.", features: ["Calidad 4K UHD", "Deportes en vivo", "Para toda la familia"], priceCOP: 10000, duration: "30 días" },
+      { name: "HBO Max", category: "streaming", brand: "max", desc: "Series icónicas, Warner Bros. y DC.", features: ["Estrenos de cine", "Audio envolvente", "Garantía 30 días"], priceCOP: 10000, duration: "30 días" },
+      { name: "Crunchyroll", category: "streaming", brand: "crunchy", desc: "Anime sin anuncios y estrenos.", features: ["Sin publicidad", "Subtitulado y doblado", "Calidad HD"], priceCOP: 18000, duration: "30 días" },
+      { name: "Combo Disney+ Premium + Prime", category: "combos", brand: "combo", desc: "Dos gigantes del streaming en un pago.", features: ["Disney+ Premium", "Prime Video", "Ahorro garantizado"], priceCOP: 20000, duration: "30 días" },
+      { name: "Combo Netflix + Crunchyroll", category: "combos", brand: "combo", desc: "Series, películas y anime.", features: ["Netflix 30 días", "Crunchyroll 30 días", "Entrega rápida"], priceCOP: 23000, duration: "30 días" },
+      { name: "Combo Win Sports+ + DGO", category: "combos", brand: "sports", desc: "Fútbol colombiano y TV en vivo.", features: ["Win Sports+", "DGO (Let's Go)", "Deportes en vivo"], priceCOP: 25000, duration: "30 días" }
     ];
 
-    function getActiveRate() { return isChileIp ? COP_PER_CLP_CHILE_IP : COP_PER_CLP_BASE; }
-    function copToClp(amountCOP) { return Math.ceil(((amountCOP / getActiveRate()) * CHILE_SURCHARGE) / 500) * 500; }
-    function formatPrice(amountCOP) {
-      return currentCurrency === "COP" ? `$${amountCOP.toLocaleString("es-CO")} COP` : `$${copToClp(amountCOP).toLocaleString("es-CL")} CLP`;
+    function pillHtml(key) {
+      const b = BRANDS[key] || BRANDS.combo;
+      return `<div class="brand-pill ${b.cls}">${b.label}</div>`;
     }
-
-    function getWaLink(productName, duration, priceCOP) {
-      const priceText = formatPrice(priceCOP);
-      const pais = currentCurrency === "COP"
-        ? "Colombia (Nequi 322 605 2590)"
-        : `Chile (BancoEstado CuentaRUT 26382329 / RUT 26382329-k • Tenpo Ahorro 111126382329 / RUT 26382329-k • Tasa ${getActiveRate()} +2.5%)`;
-      const msg = `Hola DIGITALMASS! Quiero comprar: ${productName} (${duration}) - ${priceText}. País/Pago: ${pais}. Correo respaldo: ${CONTACT_EMAIL}. ¿Hay disponibilidad?`;
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    function fmtPrice(cop) {
+      if (currency === "COP") return `$${cop.toLocaleString("es-CO")} COP`;
+      const clp = Math.ceil(((cop / 3.5) * 1.025) / 500) * 500;
+      return `$${clp.toLocaleString("es-CL")} CLP`;
     }
-
-    function switchModalTab(tab) {
-      const map = ["video", "reel", "img"];
-      document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", map[i] === tab));
-      map.forEach(t => document.getElementById(`modal-panel-${t}`).classList.toggle("active", t === tab));
-      if (tab === "reel") restartReel10s(); else stopReel10s();
+    function waUrl(name, dur, cop) {
+      const txt = `Hola DIGITALMASS! Quiero: ${name} (${dur}) - ${fmtPrice(cop)}. Correo: ${EMAIL}`;
+      return `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
     }
-
-    function stopReel10s() { if (reelInterval) { clearInterval(reelInterval); reelInterval = null; } }
-
-    function restartReel10s() {
-      stopReel10s();
-      if (!activeReelProduct) return;
-      const start = Date.now(), durationMs = 10000;
-      const slides = [
-        activeReelProduct.desc,
-        `Incluye: ${activeReelProduct.features.join(" • ")}`,
-        `Plan ${activeReelProduct.duration} · ${formatPrice(activeReelProduct.priceCOP)}`
-      ];
-      reelInterval = setInterval(() => {
-        const elapsed = Math.min(Date.now() - start, durationMs);
-        const pct = (elapsed / durationMs) * 100;
-        const sec = (elapsed / 1000).toFixed(1).padStart(4, "0");
-        const idx = elapsed < 3500 ? 0 : elapsed < 7000 ? 1 : 2;
-        document.getElementById("reel-progress").style.width = `${pct}%`;
-        document.getElementById("reel-timer").textContent = `00:${sec} / 00:10.0`;
-        document.getElementById("reel-headline").textContent = slides[idx];
-        document.getElementById("reel-sub").textContent = `${activeReelProduct.name} • DIGITALMASS`;
-        if (elapsed >= durationMs) stopReel10s();
-      }, 100);
-    }
-
-    function openProductModalByName(name) {
-      const product = products.find(p => p.name === name);
-      if (!product) return;
-      activeReelProduct = product;
-      const ytId = PRODUCT_VIDEOS[product.name] || DEFAULT_YT_ID;
-      document.getElementById("modal-yt-iframe").src = `https://www.youtube.com/embed/${ytId}?start=0&end=10&rel=0`;
-      document.getElementById("modal-yt-link").href = `https://www.youtube.com/watch?v=${ytId}`;
-
-      const imgs = product.gallery || GALLERY_BY_CAT[product.category] || GALLERY_BY_CAT.ia;
-      document.getElementById("modal-gallery").innerHTML = imgs
-        .map(src => `<img src="${src}" alt="Muestra de ${product.name}" loading="lazy" referrerpolicy="no-referrer" />`)
-        .join("");
-
-      const shortLabel = product.name.split(" ")[0].toUpperCase();
-      document.getElementById("modal-icon").outerHTML = `<div class="card-icon${!BRAND_LOGOS[product.logoKey] ? " combo-badge" : ""}" id="modal-icon">${BRAND_LOGOS[product.logoKey] ? `<img src="${BRAND_LOGOS[product.logoKey]}" alt="${product.name}" referrerpolicy="no-referrer" onerror="handleLogoFallback(this, '${shortLabel}')" />` : "COMBO"}</div>`;
-      document.getElementById("modal-category").textContent = product.category;
-      document.getElementById("modal-title").textContent = product.name;
-      document.getElementById("modal-long-desc").textContent = product.longDesc;
-      document.getElementById("modal-features").innerHTML = product.features.map(f => `<li>✓ ${f}</li>`).join("");
-      document.getElementById("modal-warranty").textContent = product.warranty;
-      document.getElementById("modal-price").textContent = formatPrice(product.priceCOP);
-      document.getElementById("modal-duration").textContent = `Duración: ${product.duration}`;
-      document.getElementById("modal-wa").href = getWaLink(product.name, product.duration, product.priceCOP);
-      switchModalTab("video");
-      document.getElementById("product-modal").classList.add("open");
-    }
-
-    function closeProductModal() {
-      stopReel10s();
-      document.getElementById("modal-yt-iframe").src = "";
-      document.getElementById("product-modal").classList.remove("open");
-    }
-
-    function handleBackdropClick(e) { if (e.target.id === "product-modal") closeProductModal(); }
-
-    function renderPaymentBox() {
-      const box = document.getElementById("payment-box");
-      if (currentCurrency === "COP") {
-        box.innerHTML = `
-          <h3>🇨🇴 Pago en Colombia</h3>
-          <p>Aceptamos pagos rápidos y seguros por <strong>Nequi</strong>:</p>
-          <div class="bank-badges">
-            <div class="bank-badge">
-              <img src="${BANK_LOGOS.nequi}" alt="Logo Nequi Colombia" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div style=\\'width:58px;height:42px;border-radius:10px;background:#2e004f;color:#fff;display:grid;place-items:center;font-weight:800;font-size:0.8rem\\'>NEQUI</div>'" />
-              <div><strong>Nequi</strong><span>Cuenta • 322 605 2590</span></div>
-            </div>
-          </div>
-          <div class="highlight-data"><strong>Nequi:</strong> 322 605 2590<br><strong>Titular:</strong> Mauro Andrés Santander Sánchez<br><strong>Correo exterior/soporte:</strong> ${CONTACT_EMAIL}</div>
-        `;
-      } else {
-        const rateLabel = isChileIp ? "3.6 COP/CLP (IP chilena detectada)" : "3.5 COP/CLP (selección manual Chile)";
-        box.innerHTML = `
-          <h3>🇨🇱 Pago en Chile</h3>
-          <p>Transferencia electrónica directa a tus cuentas en Chile:</p>
-          <div class="bank-badges">
-            <div class="bank-badge">
-              <img src="${BANK_LOGOS.bancoEstado}" alt="Logo BancoEstado Chile" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div style=\\'width:58px;height:42px;border-radius:10px;background:#f97316;color:#fff;display:grid;place-items:center;font-weight:800;font-size:0.72rem\\'>BCO EST</div>'" />
-              <div><strong>BancoEstado</strong><span>CuentaRUT • 26382329</span></div>
-            </div>
-            <div class="bank-badge">
-              <img src="${BANK_LOGOS.tenpo}" alt="Logo Tenpo Chile" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div style=\\'width:58px;height:42px;border-radius:10px;background:#0ea5e9;color:#fff;display:grid;place-items:center;font-weight:800;font-size:0.78rem\\'>TENPO</div>'" />
-              <div><strong>Tenpo</strong><span>Cuenta de Ahorro • 111126382329</span></div>
-            </div>
-          </div>
-          <div class="highlight-data"><strong>BancoEstado (CuentaRUT):</strong> 26382329<br><strong>RUT BancoEstado:</strong> 26382329-k<br><strong>Tenpo (Cuenta de Ahorro):</strong> 111126382329<br><strong>RUT Tenpo:</strong> 26382329-k<br><strong>Titular:</strong> Mauro Andrés Santander Sánchez<br><strong>Correo exterior/soporte:</strong> ${CONTACT_EMAIL}</div>
-          <p style="margin-top:10px; font-size:0.84rem; color:#94a3b8;">Tasa activa: ${rateLabel} + 2.5% recargo (redondeo a $500 CLP).</p>
-        `;
-      }
-    }
-
-    function renderSpotlight() {
-      document.getElementById("spotlight-price").textContent = formatPrice(28000);
-      document.getElementById("spotlight-buy").href = getWaLink("Google Gemini Plus", "12 meses", 28000);
-    }
-
-    function renderProducts() {
-      const grid = document.getElementById("catalog-grid");
-      const filtered = currentFilter === "all" ? products : products.filter(p => p.category === currentFilter);
-      grid.innerHTML = filtered.map(p => `
-        <article class="card" onclick="openProductModalByName('${p.name.replace(/'/g, "\\'")}')">
+    function renderCatalog() {
+      const list = filter === "all" ? products : products.filter(p => p.category === filter);
+      document.getElementById("catalog-grid").innerHTML = list.map(p => `
+        <article class="card" onclick="openModal('${p.name.replace(/'/g,"\\'")}')">
           <div>
-            <div class="card-top">${logoImg(p.logoKey, p.name)}<span class="cat-pill">${p.category}</span></div>
+            <div class="card-top">${pillHtml(p.brand)}<span class="cat-pill">${p.category}</span></div>
             <h4>${p.name}</h4>
             <p class="card-desc">${p.desc}</p>
             <ul class="card-features">${p.features.map(f => `<li>✓ ${f}</li>`).join("")}</ul>
           </div>
           <div class="card-footer">
-            <div class="card-price"><strong>${formatPrice(p.priceCOP)}</strong><span>${p.duration}</span></div>
-            <a class="buy-btn" href="${getWaLink(p.name, p.duration, p.priceCOP)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Comprar</a>
+            <div class="card-price"><strong>${fmtPrice(p.priceCOP)}</strong><span>${p.duration}</span></div>
+            <a class="buy-btn" href="${waUrl(p.name,p.duration,p.priceCOP)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Comprar</a>
           </div>
         </article>
       `).join("");
+      document.getElementById("spotlight-price").textContent = fmtPrice(28000);
+      document.getElementById("spotlight-buy").href = waUrl("Google Gemini Plus", "12 meses", 28000);
     }
-
-    function selectCurrency(currency) {
-      currentCurrency = currency;
-      document.querySelectorAll(".currency-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.currency === currency));
-      renderSpotlight(); renderProducts(); renderPaymentBox();
+    function renderPayments() {
+      document.getElementById("payment-box").innerHTML = `
+        <h3>Medios de pago</h3>
+        <div class="bank-row">
+          <span class="bank-chip bank-nequi">Nequi · 322 605 2590</span>
+          <span class="bank-chip bank-estado">BancoEstado · 26382329</span>
+          <span class="bank-chip bank-tenpo">Tenpo · 111126382329</span>
+        </div>
+        <div class="highlight-data">
+          <strong>Titular:</strong> Mauro Andrés Santander Sánchez<br>
+          <strong>RUT Chile:</strong> 26382329-k<br>
+          <strong>Soporte:</strong> ${EMAIL}
+        </div>
+      `;
     }
-
-    function detectChileIp() {
-      fetch("https://ipapi.co/country/").then(r => r.text()).then(code => {
-        if (code.trim() === "CL") { isChileIp = true; selectCurrency("CLP"); }
-      }).catch(() => {});
+    function openModal(name) {
+      const p = products.find(x => x.name === name);
+      if (!p) return;
+      const q = encodeURIComponent(YT_SEARCH[p.name] || `${p.name} review`);
+      document.getElementById("modal-badge-wrap").innerHTML = pillHtml(p.brand);
+      document.getElementById("modal-title").textContent = p.name;
+      document.getElementById("modal-desc").textContent = p.desc;
+      document.getElementById("modal-yt").src = `https://www.youtube.com/embed?listType=search&list=${q}`;
+      document.getElementById("modal-yt-link").href = `https://www.youtube.com/results?search_query=${q}`;
+      document.getElementById("modal-price").textContent = fmtPrice(p.priceCOP);
+      document.getElementById("modal-wa").href = waUrl(p.name, p.duration, p.priceCOP);
+      document.getElementById("product-modal").classList.add("open");
     }
-
-    function updateVisitDisplay(count, modeText) {
-      const formatted = Number(count).toLocaleString("es-CO");
-      ["visit-counter-header", "visit-counter-footer"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = formatted;
-      });
-      const modeEl = document.getElementById("visit-counter-mode");
-      if (modeEl && modeText) modeEl.textContent = modeText;
+    function closeModal() {
+      document.getElementById("modal-yt").src = "";
+      document.getElementById("product-modal").classList.remove("open");
     }
-
-    function initVisitCounter() {
-      const key = "digitalmass_visits_v1";
-      let localCount = BASE_VISITS_SEED;
-      try {
-        const stored = parseInt(localStorage.getItem(key), 10);
-        localCount = Number.isFinite(stored) ? stored + 1 : BASE_VISITS_SEED + 1;
-        localStorage.setItem(key, String(localCount));
-      } catch (_) {}
-      updateVisitDisplay(localCount, "Contador local (por navegador)");
-      fetch("https://api.counterapi.dev/v1/digitalmass_co/visits/up").then(r => r.ok ? r.json() : null).then(data => {
-        if (data && typeof data.count === "number") updateVisitDisplay(data.count, "Contador global sincronizado");
-      }).catch(() => {});
+    function selectCurrency(c) {
+      currency = c;
+      document.querySelectorAll(".currency-btn").forEach(b => b.classList.toggle("active", b.dataset.currency === c));
+      renderCatalog();
     }
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentFilter = btn.dataset.filter;
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderProducts();
-      });
-    });
-
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeProductModal(); });
-
-    renderSpotlight(); renderProducts(); renderPaymentBox(); detectChileIp(); initVisitCounter();
+    document.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => {
+      filter = b.dataset.filter;
+      document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderCatalog();
+    }));
+    renderCatalog();
+    renderPayments();
+    const n = (parseInt(localStorage.getItem("dm_v") || "156", 10) + 1);
+    localStorage.setItem("dm_v", String(n));
+    document.getElementById("visit-counter-header").textContent = n;
+    document.getElementById("visit-counter-footer").textContent = n;
   </script>
 </body>
 </html>
